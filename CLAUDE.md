@@ -897,8 +897,28 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - **The 20 in-depth card pages are still on `dev` only.** Advice given: hold them a few days so the recovery
   can be confirmed stable first, then release.
 
+### 30 Nov 2026 — Google traffic dropped again with no change on the site
+- **Owner's Search Console screens:** 28 Nov 296 clicks and about 18,600 impressions; 29 Nov almost none;
+  last 24 hours 2 clicks and 75 impressions at average position 5.5.
+- **Nothing changed on the live site between the recovery and this drop.** The last commit on `main` is
+  26 Nov 04:03 UTC. Checked 30 Nov: homepage, a card page and robots.txt return 200 to a normal browser and
+  to Google's desktop and phone crawler user agents; no noindex; `www` redirects to the bare domain.
+- **What this does to the earlier explanation:** the site has now gone on (19–24 Nov), off (24–26 Nov), on
+  (26–28 Nov) and off (from about 29 Nov). The second drop had no trigger on our side, so "the Amazon buttons
+  caused it and removing them fixed it" is no longer a safe reading; the 26 Nov recovery may have been
+  coincidence. What remains likely is that Google has not settled on how to treat a two-week-old site made
+  mostly of similar template pages, and is switching it in and out. Not proven.
+- **Advice given:** release the 20 in-depth card pages now (traffic is near zero, so there is nothing to
+  protect by waiting, and thin, similar pages are the most plausible reason Google is undecided). Waiting for
+  the owner's word. Asked the owner for Search Console → Performance → Pages tab comparing 28 and 29 Nov, and
+  a fresh URL Inspection of one card page.
+- **Connector mistake (mine):** on 30 Nov the connector was on SeenSheen again and a sessions query was sent
+  in the same step as the store check, so it returned SeenSheen's hourly session counts. Nothing was changed
+  there and the figures are not used or recorded. **Rule: run the store check on its own and read the answer
+  before any other store call.**
+
 ### Open items
-- **Owner:** send the Search Console 24-hour screen again around 30 Nov; if traffic has held, say go for the 20 in-depth card pages.
+- **Owner:** say go to release the 20 in-depth card pages; send the Performance → Pages comparison (28 vs 29 Nov) and a fresh URL Inspection; reconnect the Shopify connector to Aysose.
 - Watch Search Console → Performance (24 hours) for impressions returning; expect weeks, not days.
 - Owner: check Amazon Associates reports for clicks after a few days (both accounts need 3 sales in 180 days).
 - Owner: set up the welcome email automation if not done (it now reaches people straight after signup).
