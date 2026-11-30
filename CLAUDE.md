@@ -917,8 +917,16 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   there and the figures are not used or recorded. **Rule: run the store check on its own and read the answer
   before any other store call.**
 
+### 30 Nov 2026 — The 20 in-depth card pages are live
+- **Owner said "go, release the 20 pages".** `dev` merged to `main`. The 20 most-visited graphics card pages
+  now carry the in-depth notes (specifications, measured results with sources, written take, upscaling,
+  Rockstar comparison, laptop note). The other 49 card pages, the 50 processor pages and the guides are
+  unchanged.
+- Next check: Search Console → Performance in two to three days. If Google responds, do the remaining cards
+  the same way.
+
 ### Open items
-- **Owner:** say go to release the 20 in-depth card pages; send the Performance → Pages comparison (28 vs 29 Nov) and a fresh URL Inspection; reconnect the Shopify connector to Aysose.
+- **Owner:** send the Performance → Pages comparison (28 vs 29 Nov); reconnect the Shopify connector to Aysose; send the 24-hour Performance screen again around 3 Dec.
 - Watch Search Console → Performance (24 hours) for impressions returning; expect weeks, not days.
 - Owner: check Amazon Associates reports for clicks after a few days (both accounts need 3 sales in 180 days).
 - Owner: set up the welcome email automation if not done (it now reaches people straight after signup).
