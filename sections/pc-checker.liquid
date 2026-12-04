@@ -425,7 +425,7 @@
           <div class="pc-checker__article">{{ page.content }}</div>
         {% endif %}
         <p class="pc-checker__back">
-          <a href="{{ routes.root_url }}">Check a different PC</a>
+          <a href="{{ section.settings.checker_url | default: routes.root_url }}">Check a different PC</a>
         </p>
       {% else %}
         <h1 class="pc-checker__title">
@@ -806,6 +806,7 @@
 {% stylesheet %}
   /* One deliberate dark look: graphite surfaces, warm amber-to-coral accent, soft glow behind the hero. */
   .pc-checker-shell {
+    --font-heading--family: var(--font-body--family);
     --pc-bg: #0c0f16;
     --pc-surface: #141925;
     --pc-surface-2: #1b2231;
@@ -1705,6 +1706,11 @@
     padding: 0.625rem 0.75rem;
   }
 
+  .pc-checker :where(h1, h2, h3) {
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
   .pc-checker__cards {
     display: flex;
     flex-direction: column;
@@ -1821,6 +1827,13 @@
       "label": "Use the page's own title and text",
       "info": "For pages about one graphics card or processor. The heading and introduction above are then not used.",
       "default": false
+    },
+    {
+      "type": "text",
+      "id": "checker_url",
+      "label": "Address of the main checker page",
+      "info": "Used by the \"Check a different PC\" link on the part pages.",
+      "default": "/pages/can-my-pc-run-gta-6"
     },
     {
       "type": "checkbox",

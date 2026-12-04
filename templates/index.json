@@ -9,113 +9,136 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "pc-checker",
+    "hero": {
+      "type": "ay-hero",
+      "settings": {
+        "eyebrow": "AYSOSE activewear",
+        "heading": "Move in what fits",
+        "text": "Leggings, sports bras, tees and shorts for training days and rest days. For women and men.",
+        "button_label": "Shop women",
+        "button_2_label": "Shop men"
+      }
+    },
+    "tiles": {
+      "type": "ay-shop-tiles",
       "blocks": {
-        "faq_1": {
-          "type": "faq",
+        "women": {
+          "type": "tile",
           "settings": {
-            "question": "Is GTA 6 coming to PC?",
-            "answer": "Rockstar has not announced a PC version. Grand Theft Auto VI launches on 19 November 2026 on PlayStation 5 and Xbox Series X|S only. Rockstar's earlier games reached PC later: GTA IV after about 7 months, Red Dead Redemption 2 after about a year, and GTA V after about 19 months."
+            "title": "Women",
+            "label": "Shop women"
           }
         },
-        "faq_2": {
-          "type": "faq",
+        "men": {
+          "type": "tile",
           "settings": {
-            "question": "What are the GTA 6 PC system requirements?",
-            "answer": "There are no official GTA 6 PC requirements yet. Our estimate for the lowest level, 1080p at low settings, is a graphics card around a GTX 1660 Super or RX 5600 XT with 6 GB of video memory, a processor around a Core i5-10400 or Ryzen 5 3600, 16 GB of RAM and an SSD. The table above lists our estimate for each level."
-          }
-        },
-        "faq_3": {
-          "type": "faq",
-          "settings": {
-            "question": "Can an RTX 3050 or RTX 3060 run GTA 6?",
-            "answer": "On our estimate, both clear the lowest level, 1080p at low settings, if the processor and memory keep up. Both fall short of our estimate for 1080p at high settings, which is around an RTX 3060 Ti or RX 6700 XT."
-          }
-        },
-        "faq_4": {
-          "type": "faq",
-          "settings": {
-            "question": "Can I run GTA 6 on a laptop?",
-            "answer": "Possibly. Laptop versions of a graphics card are slower than the desktop card with the same name, so tick the laptop box in the checker and it lowers the score by about a fifth. A laptop with built-in graphics only is unlikely to run it."
-          }
-        },
-        "faq_5": {
-          "type": "faq",
-          "settings": {
-            "question": "Is 8 GB of RAM enough for GTA 6?",
-            "answer": "We do not expect so. Our estimate is 16 GB for every level up to 1440p and 32 GB for 4K. This is an estimate, not an official figure."
-          }
-        },
-        "faq_6": {
-          "type": "faq",
-          "settings": {
-            "question": "Will GTA 6 need an SSD on PC?",
-            "answer": "We expect so. Every console the game launches on uses an SSD, so the checker marks a hard drive as borderline at every level."
-          }
-        },
-        "faq_7": {
-          "type": "faq",
-          "settings": {
-            "question": "How accurate is this checker?",
-            "answer": "It is an estimate. We base the lowest level on the console hardware the game launches on, and the higher levels on how earlier console games from the same studio ran on PC. Part scores are approximate averages. We will replace the estimates with the official requirements as soon as they are published."
-          }
-        },
-        "faq_8": {
-          "type": "faq",
-          "settings": {
-            "question": "When will the official PC requirements be announced?",
-            "answer": "Nobody outside Rockstar knows. Requirements are normally published shortly before a PC release. Leave your email in the checker and we will tell you when a PC release date or official requirements are announced."
+            "title": "Men",
+            "label": "Shop men"
           }
         }
       },
       "block_order": [
-        "faq_1",
-        "faq_2",
-        "faq_3",
-        "faq_4",
-        "faq_5",
-        "faq_6",
-        "faq_7",
-        "faq_8"
+        "women",
+        "men"
       ],
       "settings": {
-        "landing_mode": true,
-        "heading": "Can my PC run",
-        "heading_highlight": "GTA 6?",
-        "eyebrow": "Unofficial estimate",
-        "intro": "Pick your graphics card and processor to see our estimate for Grand Theft Auto VI on PC at four quality levels.",
-        "notice": "No PC version has been announced and no official requirements exist. Everything on this page is our own estimate and will change when real requirements are published.",
-        "method": "The game launches on PlayStation 5 and Xbox Series X|S, including the less powerful Series S. We estimate the lowest level from that hardware and the higher levels from how earlier console games from the same studio ran on PC. Part scores are approximate averages, so two PCs with the same parts can still perform differently.",
-        "updated": "Estimates last reviewed November 2026.",
-        "disclaimer": "Unofficial fan-made tool. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto is a trademark of its owner.",
-        "use_page_content": false,
-        "show_card_links": true,
-        "cards_heading": "Check a specific graphics card",
-        "faq_heading": "Common questions",
-        "gate_result": true,
-        "gate_heading": "Your result is ready",
-        "gate_text": "Enter your email to see it. By entering your email you agree to receive emails from Aysose: news about the PC version and its official requirements, and occasional updates. Unsubscribe any time.",
-        "gate_button": "Show my result",
-        "show_signup": true,
-        "signup_heading": "Get an email when the PC version is announced",
-        "signup_text": "By entering your email you agree to receive emails from Aysose: news about the PC version and its official requirements, and occasional updates. Unsubscribe any time.",
-        "signup_button": "Notify me",
-        "gpu_link": "",
-        "cpu_link": "",
-        "ram_link": "",
-        "ssd_link": "",
-        "pc_link": "",
-        "amazon_tag": "aysoseus-20",
-        "amazon_tag_au": "aysose-22",
-        "amazon_note": "As an Amazon Associate I earn from qualifying purchases.",
-        "affiliate_note": "We may earn a commission if you buy through these links.",
-        "padding-block-start": 40,
-        "padding-block-end": 56
+        "heading": "Shop the range"
+      }
+    },
+    "new": {
+      "type": "ay-product-row",
+      "settings": {
+        "heading": "New arrivals",
+        "limit": 4,
+        "link_label": "View all"
+      }
+    },
+    "best": {
+      "type": "ay-product-row",
+      "settings": {
+        "heading": "Best sellers",
+        "limit": 8,
+        "link_label": "View all"
+      }
+    },
+    "trust": {
+      "type": "ay-trust",
+      "blocks": {
+        "size": {
+          "type": "promise",
+          "settings": {
+            "icon": "check",
+            "title": "A size chart on every product",
+            "text": "Real measurements, so you can check before you order."
+          }
+        },
+        "pay": {
+          "type": "promise",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "Pay safely through Shopify's checkout."
+          }
+        },
+        "help": {
+          "type": "promise",
+          "settings": {
+            "icon": "chat",
+            "title": "A real person replies",
+            "text": "Questions about fit or an order? Use the contact page."
+          }
+        }
+      },
+      "block_order": [
+        "size",
+        "pay",
+        "help"
+      ],
+      "settings": {}
+    },
+    "story": {
+      "type": "ay-story",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How do I choose my size?",
+            "answer": "Sizes differ from product to product, so every product page has its own size chart with measurements. Measure yourself, compare with the chart, and message us if you are between sizes."
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Is AYSOSE for women and men?",
+            "answer": "Yes. The range covers women's leggings, sports bras, training tees, shorts and jackets, and men's training tees, shorts and training pants."
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "How do I contact AYSOSE?",
+            "answer": "Use the contact page and we will reply by email."
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "settings": {
+        "heading": "Activewear that keeps up",
+        "text": "<p>AYSOSE is an Australian activewear label for training days and rest days. The range is small on purpose: leggings and sports bras that stay put, tees that breathe, and shorts you forget you are wearing.</p><p>Every product page lists the fabric, the fit and a size chart with real measurements.</p>",
+        "faq_heading": "Good to know"
       }
     }
   },
   "order": [
-    "main"
+    "hero",
+    "tiles",
+    "new",
+    "best",
+    "trust",
+    "story"
   ]
 }

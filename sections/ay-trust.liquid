@@ -1,0 +1,177 @@
+{% comment %}
+  AYSOSE trust strip: short promises about delivery, returns and payment.
+  Every line here must match how the store really runs.
+{% endcomment %}
+
+{% if section.blocks.size > 0 %}
+  <div class="ay-trust">
+    <ul class="ay-trust__list">
+      {% for block in section.blocks %}
+        <li
+          class="ay-trust__item"
+          {{ block.shopify_attributes }}
+        >
+          <span
+            class="ay-trust__icon"
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              focusable="false"
+            >
+              {% case block.settings.icon %}
+                {% when 'truck' %}
+                  <path d="M3 6h11v10H3zM14 9h4l3 3v4h-7M7.5 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" />
+                {% when 'swap' %}
+                  <path d="M4 8h14l-3-3M20 16H6l3 3" />
+                {% when 'lock' %}
+                  <path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3" />
+                {% when 'chat' %}
+                  <path d="M4 5h16v11H9l-5 4z" />
+                {% else %}
+                  <path d="M5 12l4 4 10-10" />
+              {% endcase %}
+            </svg>
+          </span>
+          <span class="ay-trust__body">
+            <strong>{{ block.settings.title | escape }}</strong>
+            {% if block.settings.text != blank %}
+              <span>{{ block.settings.text | escape }}</span>
+            {% endif %}
+          </span>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .ay-trust {
+    background: #f6f7f9;
+  }
+
+  .ay-trust__list {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 78rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+    list-style: none;
+  }
+
+  .ay-trust__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+  }
+
+  .ay-trust__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: #0059cf;
+    color: #fff;
+  }
+
+  .ay-trust__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    color: #0b0b0f;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .ay-trust__body span {
+    color: #4a4f5c;
+  }
+
+  @media screen and (min-width: 750px) {
+    .ay-trust__list {
+      grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+      padding: 2.5rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "AYSOSE trust strip",
+  "tag": "section",
+  "class": "ay-section",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "promise",
+      "name": "Promise",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "truck",
+              "label": "Delivery"
+            },
+            {
+              "value": "swap",
+              "label": "Exchange"
+            },
+            {
+              "value": "lock",
+              "label": "Secure payment"
+            },
+            {
+              "value": "chat",
+              "label": "Support"
+            },
+            {
+              "value": "check",
+              "label": "Tick"
+            }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Promise"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "info": "Only write what the store really does."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "AYSOSE trust strip",
+      "blocks": [
+        {
+          "type": "promise",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "Pay safely through Shopify's checkout."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -991,8 +991,39 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   Collective does not carry these items. The owner must say which app / supplier fulfilled them; without it
   the products cannot be sold, and the photos may only be used through that supplier.
 
+### 4 Dec 2026 — Activewear store redesign, first build (on `dev`, NOT live)
+- **Owner's answers:** the old products came through **DSers** (AliExpress suppliers); keep the PC checker
+  pages; redesign the store "in a better way and best in SEO". Shipping claim, returns and Afterpay not yet
+  confirmed, so none of them appear in the new design.
+- **New homepage built from five new sections (all text and photos editable in the theme editor):**
+  `ay-hero` (the page's one main heading; works with or without a photo), `ay-shop-tiles` (Women / Men picture
+  tiles plus category links), `ay-product-row` (first products of a chosen collection; hidden on the live site
+  while the collection is empty; a crossed-out price only shows when the product really has a higher
+  compare-at price), `ay-trust` (three promises, none about shipping) and `ay-story` (brand text plus
+  questions, also output as FAQ structured data).
+- **Brand settings on `dev`:** heading font Anton (uppercase), Inter body at 16px, near-black text, royal blue
+  (#0059CF) used inside the new sections, pill buttons, wider page. Announcement bar now reads "Activewear for
+  training days and rest days".
+- **PC checker moved off the homepage on `dev`:** `templates/page.pc-checker.json` now holds everything the
+  old homepage had (settings, Amazon IDs, eight questions). The checker keeps its own dark look and its own
+  fonts regardless of the store's brand settings. New setting "Address of the main checker page"
+  (`/pages/can-my-pc-run-gta-6`) feeds the "Check a different PC" link on the part pages.
+- **Tested outside Shopify only** (local render with sample products) at 380px and 1280px: one main heading,
+  no sideways scroll, no script errors. Not yet seen inside Shopify; the owner previews the `dev` theme.
+- **Theme Check:** the tool updated itself and now reports 50 findings in untouched stock Horizon files (was 7
+  with the older version). The new files add none.
+- **At go-live, in this order (store data, not theme files):** publish the checker page (id 116122124372)
+  with title "Can my PC run GTA 6?", handle `can-my-pc-run-gta-6`, template `pc-checker`; then merge `dev` to
+  `main`; then the owner changes the homepage title and description in Online Store → Preferences (they still
+  describe the PC checker) and uploads the stag logo and favicon in theme settings. Add a footer link to the
+  checker page so Google can still reach the 124 part pages.
+- **Still to build:** collections (Women, Men, New Arrivals, Best Sellers and the eight categories) and the
+  main menu; the 17 products once the owner imports them with DSers; rewritten product names and
+  descriptions; size charts from the suppliers' measurements; shipping, returns and terms policies once the
+  owner confirms them; 301 redirects from the old `/product/<slug>/` addresses.
+
 ### Open items
-- **Owner:** say which dropship app / supplier the 17 old products came from; decide what happens to the PC checker pages; confirm which shipping, returns and Afterpay claims are real.
+- **Owner:** preview the `dev` theme; install DSers on Aysose and push the 17 products; confirm the real shipping time and cost, the returns rule and whether Afterpay is switched on.
 - Watch Search Console → Performance (24 hours) for impressions returning; expect weeks, not days.
 - Owner: check Amazon Associates reports for clicks after a few days (both accounts need 3 sales in 180 days).
 - Owner: set up the welcome email automation if not done (it now reaches people straight after signup).
