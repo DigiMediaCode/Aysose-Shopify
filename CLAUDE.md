@@ -964,8 +964,35 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - **Next:** owner sends the products he had (screenshots or links); then match each to a supplier with real
   delivery times before anything is built.
 
+### 4 Dec 2026 — Old AYSOSE activewear site reviewed (copy at a Hostinger address)
+- **Owner supplied** `darkgreen-rhinoceros-891161.hostingersite.com`, a working copy of the old WordPress /
+  WooCommerce site, as the reference for design and products. Read through its public pages and public
+  product feed only.
+- **Catalogue: 17 products, all in AUD.** Women (11): FlowFlare bootcut leggings $45.99, Flexora leggings $45,
+  Sculpting Cross Crop Tee $29.99, FlowLite Training Tee $29.99, PulseForm High-Rise Shorts $35, Flexora
+  Sculpt Shorts $34.99, SculptFit Zip Jacket $64.99, and five sports bras $24.99–34.99 (MotionEase, SculptFit
+  Open-Back, Halo Support, FrontZip High-Impact, CurveFlex Plus L–3XL). Men (5): DriveFit Training Tee $27.99,
+  CoreMove Training Pants $44.99, CoreMove Performance Shorts $32, CoreMove AirLite Drawstring Shorts $34.99,
+  AirFlex Quick-Dry Training Shorts $34.99. One more women's item sits only in Best Sellers / New Arrival / Sale.
+  Every product shows a higher crossed-out price ($35.99–129.99).
+- **Categories / menu:** Women (Leggings, Training Tee, Shorts, Sports Bra, Jumpers), Men (Shorts, Training
+  Pants, Training Tee), New Arrivals, Sale, Community; plus Best Sellers, Performance, Lifestyle collections.
+- **Variants:** colour and size on every product; sizing is inconsistent between products (S–L, AU 8–12/14,
+  M–8XL, sizes given as body weight in kg), which points to several different overseas suppliers.
+- **Design:** white background, royal blue (#0059CF) announcement bar and accents, blue stag logo, black
+  heavy condensed headings (Anton), Inter for text, pill-shaped tabs, full-width photo banners ("Shop Men" /
+  "Shop Women"), "Trending now" and "Best sellers" product rows, a trust strip (shipping, returns, payment
+  security), newsletter, WhatsApp chat button, Afterpay banner.
+- **Problems on the old site to fix, not copy:** "Free shipping on all orders" in the bar but "over $50" lower
+  down; leftover template text in the menu ("Product analytics", "Customer stories", "Group analytics");
+  30-day returns, $10 account credit and Afterpay claims that must match how the new store really runs.
+- **Biggest open question — supply:** product SKUs are Shopify product IDs from the old frozen store, and the
+  photos are overseas-supplier images, so the range came through a dropship app on that old store. Shopify
+  Collective does not carry these items. The owner must say which app / supplier fulfilled them; without it
+  the products cannot be sold, and the photos may only be used through that supplier.
+
 ### Open items
-- **Owner:** send the activewear products he had; open Shopify Collective once to finish its setup; decide what happens to the PC checker pages.
+- **Owner:** say which dropship app / supplier the 17 old products came from; decide what happens to the PC checker pages; confirm which shipping, returns and Afterpay claims are real.
 - Watch Search Console → Performance (24 hours) for impressions returning; expect weeks, not days.
 - Owner: check Amazon Associates reports for clicks after a few days (both accounts need 3 sales in 180 days).
 - Owner: set up the welcome email automation if not done (it now reaches people straight after signup).
