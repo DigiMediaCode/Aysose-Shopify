@@ -937,8 +937,21 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   puts into the store (products, prices, collections, descriptions) can then be worked on through the connector.
   Dropshipzone (Australian warehouses, account already created on 15 Nov) remains the supplier found earlier.
 
+### 4 Dec 2026 — Connector on Aysose; Shopify Collective checked
+- Connector switched by the owner; store check run first and alone: Aysose (aysose.com, Advanced plan).
+- **Shopify Collective works for this store's market:** a search for PC gaming gear returned products priced
+  in AUD from three suppliers: Simply Wholesale (brand-name gear: Logitech, Asus ROG, Corsair, Deepcool,
+  Brateck), Primebay and Salelink (unbranded headsets, keyboards, mouse pads). Retail prices seen: mouse pads
+  about $19–110, keyboards about $70–440, headsets about $106–360.
+- **Not known yet:** the margin on any product (the search returned no margin figure), each supplier's
+  shipping time and cost, and their return terms. These show only after the Collective app is installed.
+- **Importing needs the Shopify Collective app installed** (the result said "install required"). Installing
+  and importing are the owner's taps; products cannot be imported from here.
+- **Caution given:** the brand-name items are the same ones big Australian retailers sell, so price comparison
+  is easy for shoppers; check the margin on a few items before building anything around them.
+
 ### Open items
-- **Owner:** decide what AYSOSE becomes; switch the Shopify connector to Aysose (it is still on SeenSheen).
+- **Owner:** decide what AYSOSE becomes; if Collective is the route, install the Shopify Collective app so margins and shipping terms can be read.
 - Watch Search Console → Performance (24 hours) for impressions returning; expect weeks, not days.
 - Owner: check Amazon Associates reports for clicks after a few days (both accounts need 3 sales in 180 days).
 - Owner: set up the welcome email automation if not done (it now reaches people straight after signup).
