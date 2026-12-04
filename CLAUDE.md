@@ -950,8 +950,22 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - **Caution given:** the brand-name items are the same ones big Australian retailers sell, so price comparison
   is easy for shoppers; check the margin on a few items before building anything around them.
 
+### 4 Dec 2026 — Owner's decision: AYSOSE goes back to an activewear store
+- **Owner:** he has installed Shopify Collective, wants AYSOSE converted back to the activewear store it was,
+  and will show exactly which products he had. Sections 1–3 of this file (activewear brand, business rules)
+  apply again. Nothing has been changed in the store or theme yet.
+- **Collective activewear supply is thin (one search, store confirmed as Aysose first):** women's gym
+  leggings returned nothing; sports bras and men's training shorts returned 7 items in total, 5 of them
+  unbranded pieces from one supplier (Primebay) at $91–107 retail, far above what the old AYSOSE site charged
+  (about $45 after its "sale"). Margins, shipping and return terms still not visible. The search result still
+  reported "install required" for importing, so the Collective install may not be finished.
+- **Not decided yet:** what happens to the PC checker pages and the 105 subscribers who signed up for PC
+  release news (they did not sign up for activewear emails); where the products actually come from.
+- **Next:** owner sends the products he had (screenshots or links); then match each to a supplier with real
+  delivery times before anything is built.
+
 ### Open items
-- **Owner:** decide what AYSOSE becomes; if Collective is the route, install the Shopify Collective app so margins and shipping terms can be read.
+- **Owner:** send the activewear products he had; open Shopify Collective once to finish its setup; decide what happens to the PC checker pages.
 - Watch Search Console → Performance (24 hours) for impressions returning; expect weeks, not days.
 - Owner: check Amazon Associates reports for clicks after a few days (both accounts need 3 sales in 180 days).
 - Owner: set up the welcome email automation if not done (it now reaches people straight after signup).
