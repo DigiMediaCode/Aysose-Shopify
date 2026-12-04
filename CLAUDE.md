@@ -925,8 +925,20 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - Next check: Search Console → Performance in two to three days. If Google responds, do the remaining cards
   the same way.
 
+### 4 Dec 2026 — Traffic still down after the 20 pages; owner weighing dropshipping
+- **Owner's Search Console screen (last 24 hours, 3–4 Dec):** 2 clicks, 125 impressions, average position 5.6.
+  Four days after the 20 in-depth card pages went live there is no recovery.
+- **Connector:** the owner said he had reconnected, but the store check (run on its own, first) returned
+  SeenSheen again. Nothing else was read or changed. Aysose store data is not reachable until it is switched.
+- **Owner asked which dropshipping apps can be reached through Shopify, and said he will now decide what to
+  do with AYSOSE.** Answer given: no dropshipping app can be operated from here and apps cannot be installed
+  from here; the one supply source the Shopify connector can search directly is Shopify Collective (its
+  eligibility for an Australian store on this plan is unverified). Anything a dropship app the owner installs
+  puts into the store (products, prices, collections, descriptions) can then be worked on through the connector.
+  Dropshipzone (Australian warehouses, account already created on 15 Nov) remains the supplier found earlier.
+
 ### Open items
-- **Owner:** send the Performance → Pages comparison (28 vs 29 Nov); reconnect the Shopify connector to Aysose; send the 24-hour Performance screen again around 3 Dec.
+- **Owner:** decide what AYSOSE becomes; switch the Shopify connector to Aysose (it is still on SeenSheen).
 - Watch Search Console → Performance (24 hours) for impressions returning; expect weeks, not days.
 - Owner: check Amazon Associates reports for clicks after a few days (both accounts need 3 sales in 180 days).
 - Owner: set up the welcome email automation if not done (it now reaches people straight after signup).
