@@ -1240,8 +1240,17 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   this works without the owner) and pointed `config/settings_data.json` at them: `logo` = `aysose-logo.png`,
   `logo_inverse` = `aysose-logo-white.png`, `favicon` = `aysose-favicon.png`. Pushed to `dev` and `main`.
 
+### 5 Dec 2026 — Owner's three admin changes did NOT reach Aysose
+- Checked on the Aysose store after the owner reported them done: **no return and refund policy exists**
+  (only the privacy policy), the **homepage title is still the PC checker one**, and no logo files had been
+  uploaded. Most likely they were made in the admin of his other store, or not saved. The other store was
+  not looked at. **After any "done" from the owner for an admin-only step, verify it on Aysose.**
+- Still to do in the Aysose admin: returns policy (text in `drafts/policies.md`), homepage title and
+  description (Online Store -> Preferences).
+
 ### Open items
-- **Owner:** resubmit the sitemap;
+- **Owner:** in the AYSOSE admin (check the store name at the top): paste the returns policy, set the
+  homepage title and description; resubmit the sitemap;
   legal business
   name and public address; Dropshipzone's delivery time after dispatch and cancellation rule; whether
   Dropshipzone adds GST on top of its listed prices; the
