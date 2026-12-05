@@ -11,8 +11,8 @@ The rule behind every line: we only promise what Dropshipzone and the supplier a
 enclosures are large and heavy.
 
 **Cost.**
-- NSW, VIC, ACT, QLD, SA and TAS: free delivery. **[CONFIRM]**
-- WA and NT: flat $149 per enclosure. **[CONFIRM]**
+- NSW, VIC, ACT, QLD, SA and TAS: free delivery. (Agreed, set in Shopify.)
+- WA and NT: flat $149 per order. (Agreed, set in Shopify.)
 - Some remote postcodes cost much more to reach. If your address is one of them we will contact you
   before the order is sent, and you can pay the difference or have a full refund. **[CONFIRM]**
 
@@ -30,29 +30,40 @@ product or a refund, as set out in the returns policy.
 
 ---
 
-## 2. Refund and returns policy
+## 2. Refund and returns policy — FINAL, ready to paste
 
-**Faulty, damaged or not as described.** You are covered by the Australian Consumer Law. Our goods
-come with guarantees that cannot be excluded. For a major problem you can choose a replacement or a
-refund. For a minor problem we will fix it, usually by sending the replacement part. We pay the
-freight for these.
+Paste into Shopify admin -> Settings -> Policies -> Return and refund policy (I am not permitted to
+write policies from here).
 
-**Change of mind.** **[CONFIRM: choose one]**
-- Option A (recommended): we do not offer change-of-mind returns on enclosures, because of their size
-  and freight cost. Please check the measurements against your space before ordering.
-- Option B: change-of-mind returns within 14 days of delivery, unopened in the original boxes, and
-  you pay the return freight (often $80-250 for these items).
+**If something is faulty, damaged or not as described**
 
-*Why A: I have not seen Dropshipzone's own returns terms. If the supplier does not take change-of-mind
-returns, option B means you pay for the item and the freight yourself.*
+Our goods come with guarantees that cannot be excluded under the Australian Consumer Law. For a major
+problem you can choose a replacement or a refund. For a minor problem we will fix it within a
+reasonable time, usually by sending a replacement part. We pay the freight in these cases.
 
-**How to ask.** Email staff@aysose.com with your order number, what is wrong and photos. We reply
-within 2 business days. **[CONFIRM]**
+If your order arrives damaged or with a part missing, email staff@aysose.com as soon as you can with
+your order number and photos of the box and the part, so we can sort it out quickly.
 
-**Refunds.** Paid back to the original payment method, normally within 5-10 business days of approval.
+**Change of mind**
 
-**Cancelling.** You can cancel for a full refund any time before the order is sent. **[CONFIRM: check
-Dropshipzone lets you cancel before dispatch]**
+We do not offer returns or refunds for change of mind on cat enclosures, because of their size and
+the cost of freight. Please check the measurements on the product page against your space before you
+order. This does not affect your rights under the Australian Consumer Law described above.
+
+**Cancelling an order**
+
+Contact us as soon as possible if you want to cancel. If the order has not been sent yet, we will
+cancel it and refund you in full.
+
+**How to ask for a remedy**
+
+Email staff@aysose.com with your order number, what is wrong and photos. We aim to reply within
+2 business days.
+
+**Refunds**
+
+Approved refunds are paid back to your original payment method. Your bank may take several business
+days to show it.
 
 ---
 
@@ -79,10 +90,8 @@ Dropshipzone lets you cancel before dispatch]**
 
 ---
 
-## What I need from you (short answers are fine)
+## What I still need from you
 
-1. Free delivery to the six eastern / southern states and $149 to WA and NT: yes or no?
-2. Change of mind: A or B?
-3. Legal business name and the address to show.
-4. From Dropshipzone's help pages or support: delivery time after dispatch, whether they accept
-   change-of-mind returns, and whether an order can be cancelled before dispatch.
+1. Legal business name and the address to show.
+2. From Dropshipzone's help pages or support: delivery time after dispatch, and whether an order can
+   be cancelled before dispatch.

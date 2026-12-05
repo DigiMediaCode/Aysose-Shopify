@@ -1190,8 +1190,20 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   to WA / NT, no change-of-mind returns. Shopify's shipping zones go by state, not by metro / regional, so
   remote postcodes inside a free state are a known loss risk.
 
+### 5 Dec 2026 — Shipping rates set; returns policy agreed
+- **Owner agreed:** free delivery to NSW, VIC, ACT, QLD, SA, TAS; $149 to WA and NT; no change-of-mind
+  returns on enclosures.
+- **Shipping rates changed in the General profile (id 97804386388):** the default rates (Standard $11, free
+  over a threshold, Express $15) are removed. Zone "NSW, VIC, ACT, QLD, SA, TAS": "Free delivery" $0. New zone
+  "WA and NT": "Delivery to WA and NT" $149 per order. Read back and correct. **Not tested with a real cart**
+  (all products are Draft); test at go-live, and check Settings -> Markets shows the same rates.
+- The profile covers every product, so the roof cover would also ship free; its shipping cost is not known.
+- **The connector cannot write policies** (`write_legal_policies` scope missing). The final returns policy
+  text is in `drafts/policies.md` for the owner to paste into Settings -> Policies.
+
 ### Open items
-- **Owner:** answer the four questions at the end of `drafts/policies.md`; whether
+- **Owner:** paste the returns policy from `drafts/policies.md` into Settings -> Policies; legal business
+  name and public address; Dropshipzone's delivery time after dispatch and cancellation rule; whether
   Dropshipzone adds GST on top of its listed prices; the
   Dropshipzone app's price sync setting; preview the `dev` theme.
 - **Before the catio can go on sale:** shipping rates by zone (or free metro delivery built into the price),
