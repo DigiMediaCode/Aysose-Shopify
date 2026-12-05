@@ -2,7 +2,9 @@
   "sections": {
     "main": {
       "type": "cat-checker",
-      "settings": {}
+      "settings": {
+        "checker_url": "/"
+      }
     }
   },
   "order": ["main"]
