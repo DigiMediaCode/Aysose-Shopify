@@ -1248,16 +1248,27 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - Still to do in the Aysose admin: returns policy (text in `drafts/policies.md`), homepage title and
   description (Online Store -> Preferences).
 
+### 5 Dec 2026 — Owner's answers; policies now in the store (verified on Aysose)
+- **Owner's answers:** legal name AYSOSE (registered business name under his ABN 88 998 902 729); public
+  address Campbelltown, NSW; Dropshipzone dispatches in 1-2 days, delivery within a week (his statement, not
+  checked against Dropshipzone); GST on Dropshipzone prices still unknown (the first order total will show it).
+- **Verified on the Aysose store:** returns, shipping, terms and contact information policies all exist
+  (updated 5 Dec 11:35-11:43 UTC). The live homepage title is now "Does My Council Have a Cat Curfew? Check by
+  Council | Aysose". The store contact email is now **support@aysose.com** (was staff@aysose.com).
+- **Still wrong, owner only:** (1) the shipping policy in the store still contains the internal notes
+  "(Agreed, set in Shopify.)" and "5-7 days" without "business"; corrected text is in `drafts/policies.md`
+  section 1. (2) The contact policy shows a United States phone number (+1 712 ...) on an Australian store.
+  (3) The homepage has no meta description (Online Store -> Preferences).
+- More councils: research running (see next entry when merged).
+
 ### Open items
-- **Owner:** in the AYSOSE admin (check the store name at the top): paste the returns policy, set the
-  homepage title and description; resubmit the sitemap;
-  legal business
-  name and public address; Dropshipzone's delivery time after dispatch and cancellation rule; whether
-  Dropshipzone adds GST on top of its listed prices; the
-  Dropshipzone app's price sync setting; preview the `dev` theme.
-- **Before the catio can go on sale:** shipping rates by zone (or free metro delivery built into the price),
-  an honest delivery time from Dropshipzone, refund / shipping / terms policies, the contact information
-  policy (business name and address), a "Catios" collection and the homepage row on `dev`.
+- **Owner:** replace the shipping policy text (drafts/policies.md section 1); fix or remove the US phone
+  number in the contact policy; add the homepage meta description in Preferences; resubmit the sitemap;
+  whether Dropshipzone adds GST on top of its listed prices.
+- **Before the enclosures go Active:** shipping policy corrected; re-check prices and compare-at prices;
+  test a real cart for the shipping rates (and Settings -> Markets); publish the products to the sales
+  channels; add a delivery and returns summary to the product pages; decide $799 or $849 for the second
+  enclosure once the GST answer is known.
 - Done at go-live (kept for reference): `seo.hidden` removed from the council pages, republish
   the PC checker page at its own address, new logo, homepage title and description in Preferences.
 - Watch Search Console → Performance for the PC pages; AdSense review still pending.
