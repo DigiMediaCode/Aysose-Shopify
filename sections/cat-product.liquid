@@ -1,0 +1,970 @@
+{% comment %}
+  Cat store product page: photo gallery, buy box with delivery facts, the description in a card,
+  a bar that follows the visitor on phones, and a link back to the council checker.
+  Every promise shown here is a setting or a block, so it can be kept in step with the policies.
+{% endcomment %}
+
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
+
+{% liquid
+  assign current = product.selected_or_first_available_variant
+  assign home_collection = collection | default: section.settings.collection
+  assign form_id = 'cat-buy-' | append: section.id
+%}
+
+<div class="cat-pdp">
+  <div class="cat-pdp__inner">
+    <nav
+      class="cat-pdp__crumbs"
+      aria-label="Breadcrumb"
+    >
+      <a href="{{ routes.root_url }}">Home</a>
+      {% if home_collection != blank %}
+        <span aria-hidden="true">/</span>
+        <a href="{{ home_collection.url }}">{{ home_collection.title | escape }}</a>
+      {% endif %}
+    </nav>
+
+    <div class="cat-pdp__top">
+      <div
+        class="cat-pdp__gallery"
+        data-cat-gallery
+      >
+        <ul
+          class="cat-pdp__stage"
+          data-cat-stage
+          tabindex="0"
+          aria-label="Product photos"
+        >
+          {% for media in product.media %}
+            {% if media.media_type == 'image' %}
+              <li>
+                {{
+                  media
+                  | image_url: width: 1600
+                  | image_tag:
+                    widths: '480, 720, 960, 1280, 1600',
+                    sizes: '(min-width: 990px) 55vw, 100vw',
+                    loading: forloop.first
+                    | default: false,
+                    alt: media.alt
+                    | default: product.title
+                }}
+              </li>
+            {% endif %}
+          {% else %}
+            <li class="cat-pdp__nophoto">{% render 'cat-mascot', pose: 'sit' %}</li>
+          {% endfor %}
+        </ul>
+        {% if product.media.size > 1 %}
+          <p
+            class="cat-pdp__count"
+            aria-hidden="true"
+          >
+            <span data-cat-index>1</span> / {{ product.media.size }}
+          </p>
+          <ul class="cat-pdp__thumbs">
+            {% for media in product.media %}
+              {% if media.media_type == 'image' %}
+                <li>
+                  <button
+                    type="button"
+                    data-cat-thumb="{{ forloop.index0 }}"
+                    {% if forloop.first %}
+                      aria-current="true"
+                    {% endif %}
+                    aria-label="Show photo {{ forloop.index }}"
+                  >
+                    {{ media | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}
+                  </button>
+                </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+
+      <div class="cat-pdp__buy">
+        <div class="cat-pdp__peek">{% render 'cat-mascot', pose: 'peek' %}</div>
+        <div class="cat-pdp__card">
+          {% if section.settings.eyebrow != blank %}
+            <p class="cat-pdp__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {% endif %}
+          <h1 class="cat-pdp__title">{{ product.title | escape }}</h1>
+
+          <p class="cat-pdp__price">
+            <span data-cat-price>{{ current.price | money }}</span>
+            {% if current.compare_at_price > current.price %}
+              <s>
+                <span class="visually-hidden">Was</span>
+                {{ current.compare_at_price | money }}
+              </s>
+            {% endif %}
+            {% if section.settings.price_note != blank %}
+              <small>{{ section.settings.price_note | escape }}</small>
+            {% endif %}
+          </p>
+
+          {% if product.available and section.settings.stock_note != blank %}
+            <p class="cat-pdp__stock">
+              <span aria-hidden="true"></span>
+              {{ section.settings.stock_note | escape }}
+            </p>
+          {% endif %}
+
+          {% form 'product', product, id: form_id, class: 'cat-pdp__form' %}
+            {% if product.has_only_default_variant %}
+              <input
+                type="hidden"
+                name="id"
+                value="{{ current.id }}"
+              >
+            {% else %}
+              <label
+                class="cat-pdp__label"
+                for="{{ form_id }}-variant"
+              >
+                Choose an option
+              </label>
+              <select
+                class="cat-pdp__select"
+                id="{{ form_id }}-variant"
+                name="id"
+              >
+                {% for variant in product.variants %}
+                  <option
+                    value="{{ variant.id }}"
+                    {% if variant == current %}
+                      selected
+                    {% endif %}
+                    {% unless variant.available %}
+                      disabled
+                    {% endunless %}
+                  >
+                    {{ variant.title | escape }} - {{ variant.price | money }}
+                  </option>
+                {% endfor %}
+              </select>
+            {% endif %}
+            <button
+              class="cat-pdp__add"
+              type="submit"
+              data-cat-add
+              {% unless product.available %}
+                disabled
+              {% endunless %}
+            >
+              {% if product.available %}
+                {{ section.settings.button_label | default: 'Add to cart' | escape }}
+              {% else %}
+                Sold out
+              {% endif %}
+            </button>
+            {% if product.available and section.settings.show_quick_pay %}
+              <div class="cat-pdp__quick">{{ form | payment_button }}</div>
+            {% endif %}
+          {% endform %}
+
+          {% if section.blocks.size > 0 %}
+            <ul class="cat-pdp__facts">
+              {% for block in section.blocks %}
+                <li {{ block.shopify_attributes }}>
+                  <span
+                    class="cat-pdp__icon"
+                    aria-hidden="true"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      {% case block.settings.icon %}
+                        {% when 'truck' %}
+                          <path d="M2 6h11v10H2zM13 9h5l4 4v3h-9z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>
+                        {% when 'box' %}
+                          <path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>
+                        {% when 'ruler' %}
+                          <path d="M3 17 17 3l4 4L7 21z"/><path d="M8 12l2 2M11 9l2 2M14 6l2 2"/>
+                        {% when 'shield' %}
+                          <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>
+                        {% else %}
+                          <path d="M4 5h16v11H9l-5 4z"/>
+                      {% endcase %}
+                    </svg>
+                  </span>
+                  <span>
+                    <strong>{{ block.settings.title | escape }}</strong>
+                    {{ block.settings.text }}
+                  </span>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    {% if product.description != blank %}
+      <div class="cat-pdp__details">
+        <div class="cat-pdp__details-head">
+          <p class="cat-pdp__eyebrow">{{ section.settings.details_eyebrow | escape }}</p>
+          <h2>{{ section.settings.details_heading | escape }}</h2>
+        </div>
+        <div class="cat-pdp__prose">{{ product.description }}</div>
+      </div>
+    {% endif %}
+
+    {% if section.settings.checker_heading != blank %}
+      <aside class="cat-pdp__checker">
+        <div>
+          <h2>{{ section.settings.checker_heading | escape }}</h2>
+          <p>{{ section.settings.checker_text | escape }}</p>
+        </div>
+        <a href="{{ section.settings.checker_link | default: routes.root_url }}">
+          {{- section.settings.checker_button | default: 'Check my council' | escape -}}
+        </a>
+      </aside>
+    {% endif %}
+  </div>
+
+  {% if product.available %}
+    <div
+      class="cat-pdp__bar"
+      data-cat-bar
+      hidden
+    >
+      <span>
+        <strong>{{ current.price | money }}</strong>
+        <small>{{ section.settings.bar_note | escape }}</small>
+      </span>
+      <button
+        type="submit"
+        form="{{ form_id }}"
+      >
+        {{ section.settings.button_label | default: 'Add to cart' | escape }}
+      </button>
+    </div>
+  {% endif %}
+</div>
+
+<script>
+  (function () {
+    var root = document.currentScript.previousElementSibling;
+    if (!root) return;
+    var stage = root.querySelector('[data-cat-stage]');
+    var thumbs = root.querySelectorAll('[data-cat-thumb]');
+    var index = root.querySelector('[data-cat-index]');
+    if (stage && thumbs.length) {
+      thumbs.forEach(function (thumb) {
+        thumb.addEventListener('click', function () {
+          stage.scrollTo({ left: stage.clientWidth * Number(thumb.dataset.catThumb), behavior: 'smooth' });
+        });
+      });
+      var waiting = null;
+      stage.addEventListener('scroll', function () {
+        if (waiting) return;
+        waiting = requestAnimationFrame(function () {
+          waiting = null;
+          var now = Math.round(stage.scrollLeft / stage.clientWidth);
+          if (index) index.textContent = now + 1;
+          thumbs.forEach(function (thumb, position) {
+            if (position === now) thumb.setAttribute('aria-current', 'true');
+            else thumb.removeAttribute('aria-current');
+          });
+        });
+      });
+    }
+    var bar = root.querySelector('[data-cat-bar]');
+    var add = root.querySelector('[data-cat-add]');
+    if (bar && add && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        var entry = entries[0];
+        bar.hidden = entry.isIntersecting || entry.boundingClientRect.top > 0;
+      }).observe(add);
+    }
+  })();
+</script>
+
+{% stylesheet %}
+  .cat-pdp {
+    background: #faf5ec;
+    color: #14161f;
+  }
+
+  .cat-pdp__inner {
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: 1rem 1.25rem 3.5rem;
+  }
+
+  .cat-pdp__crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    color: #555b6b;
+    font-size: 0.875rem;
+  }
+
+  .cat-pdp__crumbs a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .cat-pdp__crumbs a:hover {
+    color: #0059cf;
+  }
+
+  .cat-pdp__top {
+    display: grid;
+    gap: 2.75rem;
+  }
+
+  .cat-pdp__gallery {
+    position: relative;
+    min-width: 0;
+  }
+
+  .cat-pdp__stage {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    border-radius: 1.5rem;
+    background: #fff;
+    box-shadow: 0 1.5rem 3rem -2rem rgb(13 18 48 / 45%);
+    list-style: none;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .cat-pdp__stage::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cat-pdp__stage li {
+    flex: 0 0 100%;
+    aspect-ratio: 1;
+    scroll-snap-align: start;
+  }
+
+  .cat-pdp__stage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .cat-pdp__nophoto {
+    display: grid;
+    place-items: center;
+  }
+
+  .cat-pdp__nophoto svg {
+    width: 40%;
+  }
+
+  .cat-pdp__count {
+    position: absolute;
+    top: 0.875rem;
+    right: 0.875rem;
+    margin: 0;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: rgb(13 18 48 / 78%);
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .cat-pdp__thumbs {
+    display: flex;
+    gap: 0.625rem;
+    margin: 0.75rem 0 0;
+    padding: 0.125rem;
+    overflow-x: auto;
+    list-style: none;
+    scrollbar-width: none;
+  }
+
+  .cat-pdp__thumbs button {
+    display: block;
+    width: 4.25rem;
+    height: 4.25rem;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 0.875rem;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .cat-pdp__thumbs button:hover {
+    transform: translateY(-2px);
+  }
+
+  .cat-pdp__thumbs button[aria-current] {
+    border-color: #0059cf;
+  }
+
+  .cat-pdp__thumbs img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cat-pdp__buy {
+    position: relative;
+    min-width: 0;
+  }
+
+  .cat-pdp__peek {
+    position: absolute;
+    top: -2.9rem;
+    right: 1.5rem;
+    width: 4.5rem;
+    pointer-events: none;
+  }
+
+  .cat-pdp__peek .cat-mascot__rise {
+    animation: cat-pdp-peek 7s ease-in-out infinite;
+  }
+
+  @keyframes cat-pdp-peek {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    45%,
+    60% {
+      transform: translateY(14px);
+    }
+  }
+
+  .cat-pdp__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem 1.25rem;
+    border-radius: 1.5rem;
+    background: #fff;
+    box-shadow: 0 1.5rem 3rem -2rem rgb(13 18 48 / 45%);
+  }
+
+  .cat-pdp__card > * {
+    margin: 0;
+  }
+
+  .cat-pdp__eyebrow {
+    margin: 0;
+    color: #0059cf;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .cat-pdp__title {
+    font-family: var(--font-heading--family);
+    font-size: clamp(1.75rem, 6.5vw, 2.75rem);
+    font-weight: var(--font-heading--weight, 400);
+    line-height: 1.04;
+    text-transform: uppercase;
+  }
+
+  .cat-pdp__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    font-size: 1.875rem;
+    font-weight: 800;
+  }
+
+  .cat-pdp__price s {
+    color: #555b6b;
+    font-size: 1.125rem;
+    font-weight: 400;
+  }
+
+  .cat-pdp__price small {
+    color: #555b6b;
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+
+  .cat-pdp__stock {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #1d6b3a;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .cat-pdp__stock span {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: #2e9d57;
+    animation: cat-pdp-pulse 2.4s ease-out infinite;
+  }
+
+  @keyframes cat-pdp-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgb(46 157 87 / 55%);
+    }
+
+    100% {
+      box-shadow: 0 0 0 0.625rem rgb(46 157 87 / 0%);
+    }
+  }
+
+  .cat-pdp__form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .cat-pdp__label {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .cat-pdp__select {
+    min-height: 3rem;
+    padding: 0 1rem;
+    border: 1px solid #d8d2c4;
+    border-radius: 0.875rem;
+    background: #fff;
+    font: inherit;
+  }
+
+  .cat-pdp__add,
+  .cat-pdp__bar button {
+    min-height: 3.5rem;
+    padding: 0 2rem;
+    border: 0;
+    border-radius: 999px;
+    background: #0059cf;
+    color: #fff;
+    font: inherit;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+  }
+
+  .cat-pdp__add:hover,
+  .cat-pdp__bar button:hover {
+    background: #0d1230;
+    box-shadow: 0 0.75rem 1.5rem -0.75rem rgb(13 18 48 / 70%);
+    transform: translateY(-2px);
+  }
+
+  .cat-pdp__add[disabled] {
+    background: #b9bcc6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .cat-pdp__quick .shopify-payment-button__button {
+    min-height: 3.25rem;
+    overflow: hidden;
+    border-radius: 999px;
+  }
+
+  .cat-pdp__quick .shopify-payment-button__more-options {
+    margin-top: 0.5rem;
+    color: #555b6b;
+    font-size: 0.875rem;
+  }
+
+  .cat-pdp__facts {
+    display: grid;
+    gap: 0.875rem;
+    padding: 1.125rem 0 0;
+    border-top: 1px solid #ece6d8;
+    list-style: none;
+  }
+
+  .cat-pdp__facts li {
+    display: flex;
+    gap: 0.875rem;
+    color: #555b6b;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .cat-pdp__facts strong {
+    display: block;
+    color: #14161f;
+  }
+
+  .cat-pdp__facts p {
+    margin: 0;
+  }
+
+  .cat-pdp__facts a {
+    color: #0059cf;
+  }
+
+  .cat-pdp__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.875rem;
+    background: #e8f0fd;
+    color: #0059cf;
+  }
+
+  .cat-pdp__icon svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .cat-pdp__details {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    padding: 2rem 1.25rem;
+    border-radius: 1.5rem;
+    background: #fff;
+  }
+
+  .cat-pdp__details-head h2,
+  .cat-pdp__checker h2 {
+    margin: 0.375rem 0 0;
+    font-family: var(--font-heading--family);
+    font-size: clamp(1.875rem, 7vw, 3rem);
+    font-weight: var(--font-heading--weight, 400);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .cat-pdp__prose {
+    max-width: 44rem;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  .cat-pdp__prose > :first-child {
+    margin-top: 0;
+  }
+
+  .cat-pdp__prose h3 {
+    margin: 2rem 0 0.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #ece6d8;
+    font-family: var(--font-heading--family);
+    font-size: 1.5rem;
+    font-weight: var(--font-heading--weight, 400);
+    text-transform: uppercase;
+  }
+
+  .cat-pdp__prose ul {
+    display: grid;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cat-pdp__prose li {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+
+  .cat-pdp__prose li::before {
+    content: '';
+    position: absolute;
+    top: 0.55em;
+    left: 0.25rem;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: #ffb238;
+  }
+
+  .cat-pdp__prose a {
+    color: #0059cf;
+  }
+
+  .cat-pdp__checker {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+    padding: 2rem 1.25rem;
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(30rem 18rem at 100% 0%, rgb(0 89 207 / 55%), transparent 65%), #0d1230;
+    color: #fff;
+  }
+
+  .cat-pdp__checker p {
+    max-width: 36rem;
+    margin: 0.75rem 0 0;
+    color: rgb(255 255 255 / 78%);
+    line-height: 1.6;
+  }
+
+  .cat-pdp__checker a {
+    justify-self: start;
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    min-height: 3.25rem;
+    padding: 0 1.75rem;
+    border-radius: 999px;
+    background: #ffb238;
+    color: #14161f;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.25s, transform 0.25s;
+  }
+
+  .cat-pdp__checker a:hover {
+    background: #fff;
+    transform: translateY(-2px);
+  }
+
+  .cat-pdp__bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom));
+    background: #fff;
+    box-shadow: 0 -0.5rem 1.5rem rgb(13 18 48 / 14%);
+    animation: cat-pdp-bar 0.3s ease-out;
+  }
+
+  .cat-pdp__bar[hidden] {
+    display: none;
+  }
+
+  .cat-pdp__bar span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+
+  .cat-pdp__bar strong {
+    font-size: 1.125rem;
+  }
+
+  .cat-pdp__bar small {
+    color: #555b6b;
+    font-size: 0.75rem;
+  }
+
+  .cat-pdp__bar button {
+    min-height: 3rem;
+    padding: 0 1.5rem;
+    font-size: 1rem;
+  }
+
+  @keyframes cat-pdp-bar {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .cat-pdp__inner {
+      padding: 1.5rem 2.5rem 5rem;
+    }
+
+    .cat-pdp__card,
+    .cat-pdp__details,
+    .cat-pdp__checker {
+      padding: 2.5rem;
+    }
+
+    .cat-pdp__checker {
+      grid-template-columns: 1fr auto;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .cat-pdp__top {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 3rem;
+    }
+
+    .cat-pdp__buy {
+      position: sticky;
+      top: 5.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .cat-pdp__details {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+
+    .cat-pdp__bar {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cat-pdp__peek .cat-mascot__rise,
+    .cat-pdp__stock span,
+    .cat-pdp__bar {
+      animation: none;
+    }
+
+    .cat-pdp__add,
+    .cat-pdp__bar button,
+    .cat-pdp__thumbs button,
+    .cat-pdp__checker a {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Cat product page",
+  "tag": "section",
+  "class": "cat-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small line above the name",
+      "default": "Outdoor cat enclosure"
+    },
+    {
+      "type": "text",
+      "id": "price_note",
+      "label": "Note beside the price",
+      "default": "GST included"
+    },
+    {
+      "type": "text",
+      "id": "stock_note",
+      "label": "In-stock line",
+      "info": "Only shown while the product can be bought. Keep it true.",
+      "default": "In stock in an Australian warehouse"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text",
+      "default": "Add to cart"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_pay",
+      "label": "Show the quick pay button (Shop Pay, Apple Pay, PayPal)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "bar_note",
+      "label": "Small line in the phone buy bar",
+      "default": "GST included"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection for the breadcrumb"
+    },
+    {
+      "type": "header",
+      "content": "Description card"
+    },
+    {
+      "type": "text",
+      "id": "details_eyebrow",
+      "label": "Small line",
+      "default": "The details"
+    },
+    {
+      "type": "text",
+      "id": "details_heading",
+      "label": "Heading",
+      "default": "Everything you should know first"
+    },
+    {
+      "type": "header",
+      "content": "Council checker panel"
+    },
+    {
+      "type": "text",
+      "id": "checker_heading",
+      "label": "Heading",
+      "info": "Leave empty to hide the panel.",
+      "default": "Does your council have a cat curfew?"
+    },
+    {
+      "type": "text",
+      "id": "checker_text",
+      "label": "Text",
+      "default": "Look up your council's rule, with the hours and a link to the council's own page."
+    },
+    {
+      "type": "text",
+      "id": "checker_button",
+      "label": "Button text",
+      "default": "Check my council"
+    },
+    {
+      "type": "url",
+      "id": "checker_link",
+      "label": "Button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Fact",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "truck", "label": "Truck" },
+            { "value": "box", "label": "Box" },
+            { "value": "ruler", "label": "Ruler" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "chat", "label": "Speech bubble" }
+          ],
+          "default": "truck"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Free delivery"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Keep this in step with the shipping policy.</p>"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

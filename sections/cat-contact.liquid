@@ -1,0 +1,550 @@
+{% comment %}
+  Cat store contact page: a friendly banner with Dusk, the message form in a card, and cards
+  with the business details and quick links (blocks). Uses Shopify's own contact form.
+{% endcomment %}
+
+<div class="cat-contact">
+  <header class="cat-contact__hero">
+    <div class="cat-contact__hero-inner">
+      <div>
+        {% if section.settings.eyebrow != blank %}
+          <p class="cat-contact__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {% endif %}
+        <h1>{{ section.settings.heading | default: page.title | escape }}</h1>
+        {% if section.settings.text != blank %}
+          <p class="cat-contact__lead">{{ section.settings.text | escape }}</p>
+        {% endif %}
+      </div>
+      <div
+        class="cat-contact__art"
+        aria-hidden="true"
+      >
+        <span class="cat-contact__bubble">{{ section.settings.bubble | escape }}</span>
+        {% render 'cat-mascot', pose: 'sit' %}
+      </div>
+    </div>
+  </header>
+
+  <div class="cat-contact__body">
+    <div class="cat-contact__form-card">
+      {% if page.content != blank %}
+        <div class="cat-contact__page-text">{{ page.content }}</div>
+      {% endif %}
+      {% form 'contact', class: 'cat-contact__form' %}
+        {% if form.posted_successfully? %}
+          <p
+            class="cat-contact__ok"
+            role="status"
+          >
+            {{ section.settings.success | escape }}
+          </p>
+        {% endif %}
+        {% if form.errors %}
+          <div
+            class="cat-contact__error"
+            role="alert"
+          >
+            {{ form.errors | default_errors }}
+          </div>
+        {% endif %}
+        <h2>{{ section.settings.form_heading | escape }}</h2>
+        <div class="cat-contact__pair">
+          <label>
+            <span>Your name</span>
+            <input
+              type="text"
+              name="contact[name]"
+              autocomplete="name"
+              value="{{ form.name }}"
+            >
+          </label>
+          <label>
+            <span>Email <b aria-hidden="true">*</b></span>
+            <input
+              type="email"
+              name="contact[email]"
+              autocomplete="email"
+              required
+              value="{{ form.email }}"
+            >
+          </label>
+        </div>
+        <label>
+          <span>What is it about?</span>
+          <select name="contact[topic]">
+            {% assign topics = section.settings.topics | newline_to_br | split: '<br />' %}
+            {% for topic in topics %}
+              {% assign clean = topic | strip %}
+              {% if clean != blank %}
+                <option>{{ clean | escape }}</option>
+              {% endif %}
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          <span>Order number <small>(if you have one)</small></span>
+          <input
+            type="text"
+            name="contact[order number]"
+          >
+        </label>
+        <label>
+          <span>Message <b aria-hidden="true">*</b></span>
+          <textarea
+            name="contact[body]"
+            rows="6"
+            required
+          >{{ form.body }}</textarea>
+        </label>
+        <button type="submit">{{ section.settings.button | default: 'Send message' | escape }}</button>
+        {% if section.settings.form_note != blank %}
+          <p class="cat-contact__note">{{ section.settings.form_note | escape }}</p>
+        {% endif %}
+      {% endform %}
+    </div>
+
+    <div class="cat-contact__side">
+      {% for block in section.blocks %}
+        <div
+          class="cat-contact__card{% if block.settings.dark %} cat-contact__card--dark{% endif %}"
+          data-reveal="{{ forloop.index0 }}"
+          {{ block.shopify_attributes }}
+        >
+          <h2>{{ block.settings.title | escape }}</h2>
+          <div class="cat-contact__card-text">{{ block.settings.text }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script
+  src="{{ 'cat-motion.js' | asset_url }}"
+  defer
+></script>
+
+{% stylesheet %}
+  .cat-contact {
+    background: #faf5ec;
+    color: #14161f;
+  }
+
+  .cat-contact__hero {
+    overflow: hidden;
+    background:
+      radial-gradient(46rem 26rem at 100% 0%, rgb(0 89 207 / 60%), transparent 65%),
+      radial-gradient(30rem 20rem at 0% 100%, rgb(255 178 56 / 16%), transparent 60%), #0d1230;
+    color: #fff;
+  }
+
+  .cat-contact__hero-inner {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: 2.75rem 1.25rem 0;
+  }
+
+  .cat-contact__eyebrow {
+    margin: 0 0 0.875rem;
+    color: #ffb238;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .cat-contact__hero h1 {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-size: clamp(2.75rem, 12vw, 5.5rem);
+    font-weight: var(--font-heading--weight, 400);
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .cat-contact__lead {
+    max-width: 36rem;
+    margin: 1rem 0 0;
+    color: rgb(255 255 255 / 80%);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .cat-contact__art {
+    position: relative;
+    justify-self: end;
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+    margin-right: 0.5rem;
+  }
+
+  .cat-contact__art .cat-mascot {
+    width: 6.5rem;
+    margin-bottom: -0.5rem;
+  }
+
+  .cat-contact__art .cat-mascot__tail {
+    transform-origin: 104px 168px;
+    animation: cat-contact-tail 4s ease-in-out infinite;
+  }
+
+  @keyframes cat-contact-tail {
+    50% {
+      transform: rotate(9deg);
+    }
+  }
+
+  .cat-contact__bubble {
+    position: relative;
+    margin-bottom: 5.5rem;
+    padding: 0.5rem 0.875rem;
+    border-radius: 1rem 1rem 0.25rem 1rem;
+    background: #fff;
+    color: #14161f;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    animation: cat-contact-bubble 5s ease-in-out infinite;
+  }
+
+  .cat-contact__bubble:empty {
+    display: none;
+  }
+
+  @keyframes cat-contact-bubble {
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  .cat-contact__body {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: 2rem 1.25rem 3.5rem;
+  }
+
+  .cat-contact__form-card,
+  .cat-contact__card {
+    padding: 1.5rem 1.25rem;
+    border-radius: 1.5rem;
+    background: #fff;
+    box-shadow: 0 1.5rem 3rem -2rem rgb(13 18 48 / 45%);
+  }
+
+  .cat-contact__page-text {
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .cat-contact__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .cat-contact h2 {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-size: 1.75rem;
+    font-weight: var(--font-heading--weight, 400);
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  .cat-contact__pair {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .cat-contact__form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .cat-contact__form label b {
+    color: #0059cf;
+  }
+
+  .cat-contact__form label small {
+    color: #555b6b;
+    font-weight: 400;
+  }
+
+  .cat-contact__form input,
+  .cat-contact__form select,
+  .cat-contact__form textarea {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid #e2dccd;
+    border-radius: 0.875rem;
+    background: #fdfbf6;
+    color: inherit;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+
+  .cat-contact__form textarea {
+    resize: vertical;
+  }
+
+  .cat-contact__form input:focus,
+  .cat-contact__form select:focus,
+  .cat-contact__form textarea:focus {
+    border-color: #0059cf;
+    outline: none;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgb(0 89 207 / 15%);
+  }
+
+  .cat-contact__form button {
+    align-self: flex-start;
+    min-height: 3.5rem;
+    padding: 0 2.25rem;
+    border: 0;
+    border-radius: 999px;
+    background: #0059cf;
+    color: #fff;
+    font: inherit;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.25s;
+  }
+
+  .cat-contact__form button:hover {
+    background: #0d1230;
+    transform: translateY(-2px);
+  }
+
+  .cat-contact__note {
+    margin: 0;
+    color: #555b6b;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .cat-contact__ok,
+  .cat-contact__error {
+    margin: 0;
+    padding: 0.875rem 1rem;
+    border-radius: 0.875rem;
+    font-weight: 600;
+  }
+
+  .cat-contact__ok {
+    background: #e4f4ea;
+    color: #1d6b3a;
+  }
+
+  .cat-contact__error {
+    background: #fdeaea;
+    color: #a12323;
+  }
+
+  .cat-contact__error ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  .cat-contact__side {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+  }
+
+  .cat-contact__card {
+    transition: opacity 0.7s, transform 0.7s;
+  }
+
+  .cat-contact__card h2 {
+    font-size: 1.375rem;
+  }
+
+  .cat-contact__card-text {
+    margin-top: 0.625rem;
+    color: #555b6b;
+    line-height: 1.6;
+  }
+
+  .cat-contact__card-text p {
+    margin: 0 0 0.5rem;
+  }
+
+  .cat-contact__card-text p:last-child {
+    margin-bottom: 0;
+  }
+
+  .cat-contact__card-text a {
+    color: #0059cf;
+    font-weight: 600;
+  }
+
+  .cat-contact__card--dark {
+    background: #0d1230;
+    color: #fff;
+  }
+
+  .cat-contact__card--dark .cat-contact__card-text {
+    color: rgb(255 255 255 / 80%);
+  }
+
+  .cat-contact__card--dark a {
+    color: #ffb238;
+  }
+
+  @media screen and (min-width: 750px) {
+    .cat-contact__hero-inner {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      padding: 4rem 2.5rem 0;
+    }
+
+    .cat-contact__hero-inner > div:first-child {
+      padding-bottom: 3.5rem;
+    }
+
+    .cat-contact__art .cat-mascot {
+      width: 10rem;
+    }
+
+    .cat-contact__bubble {
+      margin-bottom: 9rem;
+    }
+
+    .cat-contact__body {
+      padding: 2.5rem 2.5rem 5rem;
+    }
+
+    .cat-contact__form-card {
+      padding: 2.5rem;
+    }
+
+    .cat-contact__card {
+      padding: 1.75rem;
+    }
+
+    .cat-contact__pair {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .cat-contact__body {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cat-contact__art .cat-mascot__tail,
+    .cat-contact__bubble {
+      animation: none;
+    }
+
+    .cat-contact__card,
+    .cat-contact__form button {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Cat contact page",
+  "tag": "section",
+  "class": "cat-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small line above the heading",
+      "default": "Contact"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Leave empty to use the page title.",
+      "default": "Talk to us"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Introduction",
+      "default": "A question about an enclosure, an order or a council rule we should add? Send it here."
+    },
+    {
+      "type": "text",
+      "id": "bubble",
+      "label": "Speech bubble beside the cat",
+      "default": "Hello!"
+    },
+    {
+      "type": "text",
+      "id": "form_heading",
+      "label": "Form heading",
+      "default": "Send a message"
+    },
+    {
+      "type": "textarea",
+      "id": "topics",
+      "label": "Topics, one per line",
+      "default": "A question before I buy\nMy order\nA council rule to add or correct\nSomething else"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button text",
+      "default": "Send message"
+    },
+    {
+      "type": "text",
+      "id": "form_note",
+      "label": "Small line under the button",
+      "default": "We reply by email. Your details are only used to answer you."
+    },
+    {
+      "type": "text",
+      "id": "success",
+      "label": "Message after sending",
+      "default": "Thanks, your message is on its way to us. We will reply by email."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Email"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Add your details here.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "dark",
+          "label": "Dark card",
+          "default": false
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

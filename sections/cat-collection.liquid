@@ -1,0 +1,638 @@
+{% comment %}
+  Cat store collection page: a night-sky banner with Dusk, large product cards, and a help panel.
+  Works for any collection. Promises on the cards are settings so they can match the policies.
+{% endcomment %}
+
+{% paginate collection.products by 24 %}
+  <div class="cat-coll">
+    <header class="cat-coll__hero">
+      <div class="cat-coll__hero-inner">
+        <div class="cat-coll__hero-text">
+          {% if section.settings.eyebrow != blank %}
+            <p class="cat-coll__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {% endif %}
+          <h1>{{ collection.title | escape }}</h1>
+          {% if collection.description != blank %}
+            <div class="cat-coll__intro">{{ collection.description }}</div>
+          {% endif %}
+          {% if section.blocks.size > 0 %}
+            <ul class="cat-coll__chips">
+              {% for block in section.blocks %}
+                <li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+        <div
+          class="cat-coll__art"
+          aria-hidden="true"
+        >
+          <span class="cat-coll__moon"></span>
+          {% for star in (1..9) %}
+            <i style="--i: {{ forloop.index }}"></i>
+          {% endfor %}
+          {% render 'cat-mascot', pose: 'sit' %}
+        </div>
+      </div>
+    </header>
+
+    <div class="cat-coll__body">
+      {% if collection.products.size > 0 %}
+        <p class="cat-coll__count">
+          {{ collection.products_count }}
+          {{ collection.products_count | pluralize: 'product', 'products' }}
+        </p>
+        <ul class="cat-coll__grid">
+          {% for product in collection.products %}
+            <li
+              class="cat-coll__card"
+              data-reveal="{{ forloop.index0 | modulo: 3 }}"
+            >
+              <a href="{{ product.url | within: collection }}">
+                <span class="cat-coll__media">
+                  {% if product.featured_media != blank %}
+                    {{
+                      product.featured_media
+                      | image_url: width: 1200
+                      | image_tag:
+                        widths: '360, 540, 720, 960, 1200',
+                        sizes: '(min-width: 990px) 38vw, (min-width: 750px) 48vw, 100vw',
+                        loading: 'lazy',
+                        alt: product.featured_media.alt
+                        | default: product.title
+                    }}
+                  {% endif %}
+                  {% unless product.available %}
+                    <span class="cat-coll__badge">Sold out</span>
+                  {% endunless %}
+                </span>
+                <span class="cat-coll__text">
+                  <span class="cat-coll__name">{{ product.title | escape }}</span>
+                  <span class="cat-coll__row">
+                    <span class="cat-coll__price">
+                      {% if product.price_varies %}
+                        <small>From</small>
+                      {% endif %}
+                      {{ product.price | money }}
+                      {% if product.compare_at_price > product.price %}
+                        <s>
+                          <span class="visually-hidden">Was</span>
+                          {{ product.compare_at_price | money }}
+                        </s>
+                      {% endif %}
+                    </span>
+                    <span class="cat-coll__go">
+                      {{ section.settings.card_button | default: 'View' | escape }}
+                      <span aria-hidden="true">&rarr;</span>
+                    </span>
+                  </span>
+                  {% if section.settings.card_note != blank %}
+                    <span class="cat-coll__note">{{ section.settings.card_note | escape }}</span>
+                  {% endif %}
+                </span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+        {% if paginate.pages > 1 %}
+          <nav
+            class="cat-coll__pages"
+            aria-label="Pages"
+          >
+            {% if paginate.previous %}
+              <a href="{{ paginate.previous.url }}">&larr; Previous</a>
+            {% endif %}
+            <span>Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+            {% if paginate.next %}
+              <a href="{{ paginate.next.url }}">Next &rarr;</a>
+            {% endif %}
+          </nav>
+        {% endif %}
+      {% else %}
+        <p class="cat-coll__empty">{{ section.settings.empty_text | escape }}</p>
+      {% endif %}
+
+      {% if section.settings.help_heading != blank %}
+        <aside
+          class="cat-coll__help"
+          data-reveal
+        >
+          <div class="cat-coll__help-cat">{% render 'cat-mascot', pose: 'head' %}</div>
+          <div>
+            <h2>{{ section.settings.help_heading | escape }}</h2>
+            <p>{{ section.settings.help_text | escape }}</p>
+          </div>
+          <div class="cat-coll__help-links">
+            {% if section.settings.help_button != blank %}
+              <a
+                class="cat-coll__help-main"
+                href="{{ section.settings.help_link | default: routes.root_url }}"
+              >
+                {{- section.settings.help_button | escape -}}
+              </a>
+            {% endif %}
+            {% if section.settings.help_button_2 != blank %}
+              <a href="{{ section.settings.help_link_2 | default: '/pages/contact' }}">
+                {{- section.settings.help_button_2 | escape -}}
+              </a>
+            {% endif %}
+          </div>
+        </aside>
+      {% endif %}
+    </div>
+  </div>
+{% endpaginate %}
+
+<script
+  src="{{ 'cat-motion.js' | asset_url }}"
+  defer
+></script>
+
+{% stylesheet %}
+  .cat-coll {
+    background: #faf5ec;
+    color: #14161f;
+  }
+
+  .cat-coll__hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(46rem 26rem at 100% 0%, rgb(0 89 207 / 60%), transparent 65%),
+      radial-gradient(30rem 20rem at 0% 100%, rgb(255 178 56 / 16%), transparent 60%), #0d1230;
+    color: #fff;
+  }
+
+  .cat-coll__hero-inner {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: 2.75rem 1.25rem 0;
+  }
+
+  .cat-coll__hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .cat-coll__hero-text > * {
+    margin: 0;
+  }
+
+  .cat-coll__eyebrow {
+    color: #ffb238;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .cat-coll__hero h1 {
+    font-family: var(--font-heading--family);
+    font-size: clamp(2.75rem, 12vw, 5.5rem);
+    font-weight: var(--font-heading--weight, 400);
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .cat-coll__intro {
+    max-width: 38rem;
+    color: rgb(255 255 255 / 80%);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .cat-coll__intro p {
+    margin: 0;
+  }
+
+  .cat-coll__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cat-coll__chips li {
+    padding: 0.4rem 0.9rem;
+    border: 1px solid rgb(255 255 255 / 22%);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 8%);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .cat-coll__art {
+    position: relative;
+    justify-self: end;
+    width: 9.5rem;
+    height: 9rem;
+    margin-right: 0.5rem;
+  }
+
+  .cat-coll__art .cat-mascot {
+    position: absolute;
+    right: 0;
+    bottom: -0.5rem;
+    width: 6.5rem;
+  }
+
+  .cat-coll__art .cat-mascot__tail {
+    transform-origin: 104px 168px;
+    animation: cat-coll-tail 4s ease-in-out infinite;
+  }
+
+  @keyframes cat-coll-tail {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+
+    50% {
+      transform: rotate(9deg);
+    }
+  }
+
+  .cat-coll__moon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    box-shadow: inset -0.7rem -0.25rem 0 0 #fff1cf;
+    transform: rotate(-20deg);
+  }
+
+  .cat-coll__art i {
+    position: absolute;
+    top: calc(var(--i) * 9%);
+    left: calc(var(--i) * 37% - (var(--i) * var(--i) * 3%));
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #fff;
+    animation: cat-coll-star 3s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.4s);
+  }
+
+  @keyframes cat-coll-star {
+    50% {
+      opacity: 0.2;
+    }
+  }
+
+  .cat-coll__body {
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: 2rem 1.25rem 3.5rem;
+  }
+
+  .cat-coll__count {
+    margin: 0 0 1rem;
+    color: #555b6b;
+    font-size: 0.9375rem;
+  }
+
+  .cat-coll__grid {
+    display: grid;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cat-coll__card {
+    transition: opacity 0.7s, transform 0.7s;
+  }
+
+  .cat-coll__card a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background: #fff;
+    box-shadow: 0 1.5rem 3rem -2rem rgb(13 18 48 / 45%);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .cat-coll__card a:hover {
+    box-shadow: 0 2rem 3.5rem -1.75rem rgb(13 18 48 / 60%);
+    transform: translateY(-4px);
+  }
+
+  .cat-coll__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .cat-coll__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s;
+  }
+
+  .cat-coll__card a:hover img {
+    transform: scale(1.04);
+  }
+
+  .cat-coll__badge {
+    position: absolute;
+    top: 0.875rem;
+    left: 0.875rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: #14161f;
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  .cat-coll__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border-top: 1px solid #f1ecdf;
+  }
+
+  .cat-coll__name {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .cat-coll__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: auto;
+  }
+
+  .cat-coll__price {
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+
+  .cat-coll__price small,
+  .cat-coll__price s {
+    color: #555b6b;
+    font-size: 0.9375rem;
+    font-weight: 400;
+  }
+
+  .cat-coll__go {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: 999px;
+    background: #0059cf;
+    color: #fff;
+    font-weight: 700;
+    transition: background 0.25s;
+  }
+
+  .cat-coll__card a:hover .cat-coll__go {
+    background: #0d1230;
+  }
+
+  .cat-coll__note {
+    color: #1d6b3a;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .cat-coll__pages {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .cat-coll__pages a {
+    color: #0059cf;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .cat-coll__empty {
+    padding: 2rem 0;
+    color: #555b6b;
+    font-size: 1.0625rem;
+  }
+
+  .cat-coll__help {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+    padding: 1.75rem 1.25rem;
+    border: 1px solid #ece6d8;
+    border-radius: 1.5rem;
+    background: #fff;
+    transition: opacity 0.7s, transform 0.7s;
+  }
+
+  .cat-coll__help-cat {
+    width: 4.5rem;
+  }
+
+  .cat-coll__help h2 {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-size: clamp(1.75rem, 6.5vw, 2.5rem);
+    font-weight: var(--font-heading--weight, 400);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .cat-coll__help p {
+    max-width: 38rem;
+    margin: 0.625rem 0 0;
+    color: #555b6b;
+    line-height: 1.6;
+  }
+
+  .cat-coll__help-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .cat-coll__help-links a {
+    color: #0059cf;
+    font-weight: 700;
+  }
+
+  .cat-coll__help-links .cat-coll__help-main {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 1.5rem;
+    border-radius: 999px;
+    background: #ffb238;
+    color: #14161f;
+    text-decoration: none;
+    transition: background 0.25s, transform 0.25s;
+  }
+
+  .cat-coll__help-links .cat-coll__help-main:hover {
+    background: #14161f;
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  @media screen and (min-width: 750px) {
+    .cat-coll__hero-inner {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      padding: 4rem 2.5rem 0;
+    }
+
+    .cat-coll__hero-text {
+      padding-bottom: 3.5rem;
+    }
+
+    .cat-coll__art {
+      width: 15rem;
+      height: 15rem;
+    }
+
+    .cat-coll__art .cat-mascot {
+      width: 10.5rem;
+    }
+
+    .cat-coll__body {
+      padding: 2.5rem 2.5rem 5rem;
+    }
+
+    .cat-coll__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cat-coll__help {
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      padding: 2rem 2.5rem;
+    }
+  }
+
+  @media screen and (min-width: 1200px) {
+    .cat-coll__grid--many {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cat-coll__art .cat-mascot__tail,
+    .cat-coll__art i {
+      animation: none;
+    }
+
+    .cat-coll__card,
+    .cat-coll__card a,
+    .cat-coll__media img,
+    .cat-coll__help {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Cat collection page",
+  "tag": "section",
+  "class": "cat-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small line above the name",
+      "default": "Shop"
+    },
+    {
+      "type": "text",
+      "id": "card_button",
+      "label": "Button text on each product",
+      "default": "View"
+    },
+    {
+      "type": "text",
+      "id": "card_note",
+      "label": "Small line on each product",
+      "info": "Keep it in step with the shipping policy. Leave empty to hide."
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Text when the collection is empty",
+      "default": "Nothing here yet. Check back soon."
+    },
+    {
+      "type": "header",
+      "content": "Help panel"
+    },
+    {
+      "type": "text",
+      "id": "help_heading",
+      "label": "Heading",
+      "info": "Leave empty to hide the panel."
+    },
+    {
+      "type": "textarea",
+      "id": "help_text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "help_button",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "help_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "help_button_2",
+      "label": "Second link text"
+    },
+    {
+      "type": "url",
+      "id": "help_link_2",
+      "label": "Second link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "chip",
+      "name": "Point",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Sent from Australian stock"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
