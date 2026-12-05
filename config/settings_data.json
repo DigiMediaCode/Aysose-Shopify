@@ -9,11 +9,11 @@
  */
 {
   "current": {
-    "logo": "shopify://shop_images/AYSOSE_GAMING_LOGO_fde722ca-dc36-4d0a-b20d-bf5d313af6cd.png",
-    "logo_inverse": "shopify://shop_images/AYSOSE_GAMING_LOGO.png",
+    "logo": "shopify://shop_images/aysose-logo.png",
+    "logo_inverse": "shopify://shop_images/aysose-logo-white.png",
     "logo_height": 36,
     "logo_height_mobile": 28,
-    "favicon": "shopify://shop_images/Aysose_Gaming_Favicon.png",
+    "favicon": "shopify://shop_images/aysose-favicon.png",
     "type_body_font": "inter_n4",
     "type_subheading_font": "inter_n5",
     "type_heading_font": "anton_n4",

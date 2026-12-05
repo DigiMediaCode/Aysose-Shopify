@@ -1234,8 +1234,14 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   backgrounds; the PC checker pages use the inverse logo) and `aysose-favicon.png` (icon only, 512px).
   The owner uploads them in the theme editor -> Theme settings -> Logo and favicon (connector cannot).
 
+### 5 Dec 2026 — New logo live
+- The owner said he had uploaded the logo, but the live site still showed the gaming logo and no new files
+  were in the store. Uploaded the three files to Shopify Files from here (staged upload, then `fileCreate`;
+  this works without the owner) and pointed `config/settings_data.json` at them: `logo` = `aysose-logo.png`,
+  `logo_inverse` = `aysose-logo-white.png`, `favicon` = `aysose-favicon.png`. Pushed to `dev` and `main`.
+
 ### Open items
-- **Owner:** upload the three logo files in theme settings, resubmit the sitemap;
+- **Owner:** resubmit the sitemap;
   legal business
   name and public address; Dropshipzone's delivery time after dispatch and cancellation rule; whether
   Dropshipzone adds GST on top of its listed prices; the
