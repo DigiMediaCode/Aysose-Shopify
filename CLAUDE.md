@@ -1376,11 +1376,16 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - **Gotcha:** on desktop Horizon scrolls `.page-wrapper`, not the window; automated screenshots must scroll
   that element or everything below the first screen comes out blank.
 
+### 5 Dec 2026 — LIVE: new product, collection and contact pages
+- **Owner said "go ahead, merge it to main".** `dev` merged to `main` (commit 65681d5).
+- **Verified on aysose.com at 380px:** product page, collection page and contact page load the new designs,
+  one main heading each, no sideways scroll, no script errors. Contact form sending and add-to-cart were
+  not submitted from here.
+
 ### Open items
 - **Owner:** one real checkout test for a NSW and a WA address (expect Free / $149 only); change "28" to
   "52" in the homepage meta description (Online Store -> Preferences); resubmit the sitemap; whether
   Dropshipzone adds GST on top of its listed prices (decides $799 or $849 for the second enclosure).
-- **Waiting for the owner's word:** merge the product, collection and contact page designs to `main`.
 - Remote postcodes inside the free states are still a loss risk (flat free rate by state).
 - Sales channels (Facebook & Instagram, Google & YouTube) are not installed; products are on Online Store
   and Shop only. Roof cover is still Draft.
