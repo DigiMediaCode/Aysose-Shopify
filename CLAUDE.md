@@ -1177,8 +1177,21 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   include GST, about $169 if GST is added on top; second enclosure about $147 or about $91. The first
   Dropshipzone invoice will show which.
 
+### 5 Dec 2026 — Collection, homepage row and policy drafts
+- Owner: the Dropshipzone app has no switch to turn price sync off. Prices and removed "was" prices held on
+  a re-check the same day. **Re-check prices and compare-at prices before go-live and after any rule change.**
+- **Collection "Cat enclosures"**, handle `catios`, id 308841939028, published to Online Store, holds the two
+  enclosures (both still Draft, so it shows empty to the public). Manual: a re-pushed product gets a new id
+  and must be added again.
+- `templates/index.json` on `dev`: the "Walk-in cat enclosures" row now points at `catios`. It appears once
+  the products are Active.
+- `drafts/policies.md`: shipping, returns, terms and contact drafts with the open questions marked. Nothing
+  is in the store. Proposed and awaiting the owner: free delivery to NSW / VIC / ACT / QLD / SA / TAS, $149
+  to WA / NT, no change-of-mind returns. Shopify's shipping zones go by state, not by metro / regional, so
+  remote postcodes inside a free state are a known loss risk.
+
 ### Open items
-- **Owner:** turn off the Dropshipzone app's price sync (or it overwrites hand-set prices); whether
+- **Owner:** answer the four questions at the end of `drafts/policies.md`; whether
   Dropshipzone adds GST on top of its listed prices; the
   Dropshipzone app's price sync setting; preview the `dev` theme.
 - **Before the catio can go on sale:** shipping rates by zone (or free metro delivery built into the price),

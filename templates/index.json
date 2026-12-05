@@ -53,7 +53,8 @@
       "settings": {
         "heading": "Walk-in cat enclosures",
         "limit": 4,
-        "link_label": "View all"
+        "link_label": "View all",
+        "collection": "catios"
       }
     }
   },
