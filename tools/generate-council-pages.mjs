@@ -54,26 +54,30 @@ const councils = data.councils
 function summary(council) {
   const name = council.short_name;
   if (council.rule === '24-hour') {
-    return `${name} has a 24-hour cat curfew: cats must stay on their owner's property at all times.`;
+    return `${name} requires cats to stay on their owner's property at all times, day and night.`;
   }
   if (council.rule === 'night') {
     return `${name} has an overnight cat curfew${council.hours ? ` (${council.hours})` : ''}: cats must stay on their owner's property during those hours.`;
   }
   if (council.rule === 'partial') {
-    return `${name} has cat containment rules that apply only in some cases${council.hours ? ` (${council.hours})` : ''}.`;
+    return `${name} has cat containment rules that apply only to some cats or some areas.`;
+  }
+  if (council.upcoming) {
+    return `${name} has no cat curfew in force yet, but one has been adopted and is due to start.`;
   }
   return `${name} does not have a cat curfew, going by the council's own page.`;
 }
 
 function article(council) {
-  const rule = RULES[council.rule];
+  const rule = council.rule === 'none' && council.upcoming ? { answer: 'Not yet' } : RULES[council.rule];
   const state = STATE_NAMES[council.state] || council.state;
   const stateNote = data.states?.[council.state];
   const rows = [
     ['Hours', council.hours],
     ['In force since', council.in_force_since],
     ['Enforcement', council.enforcement_note],
-    ['Fine', council.fine || 'Not stated on the council page we read'],
+    ['Coming up', council.upcoming],
+    ['Fine', council.fine || (council.rule === 'none' ? null : 'Not stated on the council page we read')],
     ["What's allowed", council.allowed],
     ['Registration', council.registration],
   ].filter(([, value]) => value);
@@ -134,7 +138,7 @@ meta += '{%- endcase -%}\n';
 
 let links = header('One list item per council, for the checker list.');
 for (const council of councils) {
-  links += `<li data-council="${esc(`${council.short_name} ${council.council} ${council.state}`.toLowerCase())}"><a href="/pages/${handleFor(council)}"><span>${esc(council.short_name)}</span><small>${esc(council.state)} &middot; ${esc(RULES[council.rule].badge)}${council.rule === 'night' && council.hours ? `, ${esc(council.hours)}` : ''}</small></a></li>\n`;
+  links += `<li data-council="${esc(`${council.short_name} ${council.council} ${council.state}`.toLowerCase())}"><a href="/pages/${handleFor(council)}"><span>${esc(council.short_name)}</span><small>${esc(council.state)} &middot; ${esc(council.rule === 'none' && council.upcoming ? 'Not yet in force' : RULES[council.rule].badge)}${council.rule === 'night' && council.hours ? `, ${esc(council.hours)}` : ''}</small></a></li>\n`;
 }
 
 writeFileSync(join(root, 'snippets/cat-council-article.liquid'), articles);
