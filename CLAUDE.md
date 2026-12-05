@@ -1315,6 +1315,13 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - **Checked on the `dev` preview at 380px and 1280px:** no sideways scroll, no script errors. Theme Check 50.
 - The PC checker pages use the inverse logo, so they will show the white Dusk logo after the merge.
 
+### 5 Dec 2026 — LIVE: Dusk logo, announcement bar and footer
+- **Owner said "go ahead, merge it to main".** `dev` merged to `main` (commit 430b972).
+- **Verified on aysose.com at 380px:** homepage, a council page (Knox) and the PC checker page load the new
+  logo and favicon, the announcement bar and the new footer; no sideways scroll; no script errors.
+- Next design jobs proposed: product and collection pages; a "Cat enclosures" menu link once the products
+  are Active.
+
 ### Open items
 - **Owner:** replace the shipping policy text (drafts/policies.md section 1); fix or remove the US phone
   number in the contact policy; add the homepage meta description in Preferences; resubmit the sitemap;
