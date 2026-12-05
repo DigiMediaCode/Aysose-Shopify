@@ -1,0 +1,101 @@
+{%- comment -%}
+  Dusk, the Aysose cat: the brand character. One drawing, four poses, so the same cat appears in the
+  logo, header, hero and footer.
+
+  Accepts:
+  - pose: 'head' (default), 'sit', 'peek' or 'sleep'
+  - class: extra class names (optional)
+  - attrs: extra attributes for the sit pose, e.g. x, y, width and height inside another drawing
+
+  Colours: ginger #e8964a, stripe #c9742c, cream #fde7cc, pink #f7b7a3, ink #14161f, collar #0059cf,
+  tag #ffb238, moon mark #fff1cf. The crescent moon on the forehead is the character's signature.
+{%- endcomment -%}
+{%- capture mascot_head -%}
+  <g class="cat-mascot__head">
+    <g class="cat-mascot__ear cat-mascot__ear--left">
+      <path d="M21 54 25 13l31 22z" fill="#e8964a" stroke="#e8964a" stroke-width="6" stroke-linejoin="round"/>
+      <path d="m30 44 2-20 15 11z" fill="#f7b7a3"/>
+    </g>
+    <g class="cat-mascot__ear cat-mascot__ear--right">
+      <path d="M99 54 95 13 64 35z" fill="#e8964a" stroke="#e8964a" stroke-width="6" stroke-linejoin="round"/>
+      <path d="m90 44-2-20-15 11z" fill="#f7b7a3"/>
+    </g>
+    <ellipse cx="60" cy="68" rx="46" ry="39" fill="#e8964a"/>
+    <path d="M14 62q8 2 13 7M15 75q8-1 13 2M106 62q-8 2-13 7M105 75q-8-1-13 2" fill="none" stroke="#c9742c" stroke-width="4" stroke-linecap="round"/>
+    <path d="M66 36a11 11 0 1 0 5 16 9 9 0 0 1-5-16z" fill="#fff1cf"/>
+    <ellipse cx="60" cy="86" rx="23" ry="16" fill="#fde7cc"/>
+    {%- if mascot_asleep -%}
+      <path d="M33 68q8 7 16 0M71 68q8 7 16 0" fill="none" stroke="#14161f" stroke-width="3.5" stroke-linecap="round"/>
+    {%- else -%}
+      <g class="cat-mascot__eyes">
+        <ellipse cx="41" cy="66" rx="7.5" ry="9.5" fill="#14161f"/>
+        <ellipse cx="79" cy="66" rx="7.5" ry="9.5" fill="#14161f"/>
+        <circle cx="44" cy="62" r="2.8" fill="#fff"/>
+        <circle cx="82" cy="62" r="2.8" fill="#fff"/>
+      </g>
+    {%- endif -%}
+    <path d="M55 78h10l-5 6z" fill="#f08c8c" stroke="#f08c8c" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M60 85v3m0 0c-3 5-9 5-11 1m11-1c3 5 9 5 11 1" fill="none" stroke="#14161f" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+{%- endcapture -%}
+{%- case pose -%}
+  {%- when 'sit' -%}
+    <svg class="cat-mascot cat-mascot--sit {{ class }}" {{ attrs }} viewBox="0 0 150 190" aria-hidden="true" focusable="false">
+      <g class="cat-mascot__tail">
+        <path d="M104 168c34 4 44-26 30-52" fill="none" stroke="#e8964a" stroke-width="15" stroke-linecap="round"/>
+        <path d="M136 124c-1-3-2-6-4-8" fill="none" stroke="#c9742c" stroke-width="15" stroke-linecap="round"/>
+      </g>
+      <path d="M30 150c0-40 14-62 42-62s42 22 42 62c0 22-14 32-42 32s-42-10-42-32z" fill="#e8964a"/>
+      <path d="M52 142c0-22 8-36 20-36s20 14 20 36c0 20-8 30-20 30s-20-10-20-30z" fill="#fde7cc"/>
+      <ellipse cx="54" cy="176" rx="15" ry="9" fill="#fde7cc"/>
+      <ellipse cx="90" cy="176" rx="15" ry="9" fill="#fde7cc"/>
+      <g transform="translate(12 -6)">{{ mascot_head }}</g>
+      <path d="M44 99q28 14 56 0" fill="none" stroke="#0059cf" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="72" cy="111" r="7" fill="#ffb238" stroke="#14161f" stroke-width="2"/>
+    </svg>
+  {%- when 'peek' -%}
+    <svg class="cat-mascot cat-mascot--peek {{ class }}" viewBox="0 0 120 92" aria-hidden="true" focusable="false">
+      <g class="cat-mascot__rise">
+        {{ mascot_head }}
+      </g>
+      <ellipse cx="30" cy="90" rx="13" ry="9" fill="#fde7cc" stroke="#e8964a" stroke-width="3"/>
+      <ellipse cx="90" cy="90" rx="13" ry="9" fill="#fde7cc" stroke="#e8964a" stroke-width="3"/>
+    </svg>
+  {%- when 'sleep' -%}
+    {%- assign mascot_asleep = true -%}
+    {%- capture mascot_head -%}
+      <g class="cat-mascot__head">
+        <path d="M21 54 25 13l31 22z" fill="#e8964a" stroke="#e8964a" stroke-width="6" stroke-linejoin="round"/>
+        <path d="m30 44 2-20 15 11z" fill="#f7b7a3"/>
+        <path d="M99 54 95 13 64 35z" fill="#e8964a" stroke="#e8964a" stroke-width="6" stroke-linejoin="round"/>
+        <path d="m90 44-2-20-15 11z" fill="#f7b7a3"/>
+        <ellipse cx="60" cy="68" rx="46" ry="39" fill="#e8964a"/>
+        <path d="M14 62q8 2 13 7M15 75q8-1 13 2M106 62q-8 2-13 7M105 75q-8-1-13 2" fill="none" stroke="#c9742c" stroke-width="4" stroke-linecap="round"/>
+        <path d="M66 36a11 11 0 1 0 5 16 9 9 0 0 1-5-16z" fill="#fff1cf"/>
+        <ellipse cx="60" cy="86" rx="23" ry="16" fill="#fde7cc"/>
+        <path d="M33 68q8 7 16 0M71 68q8 7 16 0" fill="none" stroke="#14161f" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M55 78h10l-5 6z" fill="#f08c8c" stroke="#f08c8c" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M60 85v3m0 0c-3 5-9 5-11 1m11-1c3 5 9 5 11 1" fill="none" stroke="#14161f" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+    {%- endcapture -%}
+    <svg class="cat-mascot cat-mascot--sleep {{ class }}" viewBox="0 0 240 120" aria-hidden="true" focusable="false">
+      <g class="cat-mascot__breath">
+        <path d="M58 118c-4-44 26-72 82-72s92 26 88 72z" fill="#e8964a"/>
+        <path d="M120 56q10 10 8 26M150 50q10 12 8 30M180 54q10 12 6 30" fill="none" stroke="#c9742c" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <path d="M226 112c8-22-6-40-22-40" fill="none" stroke="#e8964a" stroke-width="14" stroke-linecap="round"/>
+      <path d="M96 112h126" stroke="#e8964a" stroke-width="16" stroke-linecap="round"/>
+      <path d="M120 112h20" stroke="#c9742c" stroke-width="16" stroke-linecap="round"/>
+      <g transform="translate(4 14) rotate(-6 60 68)">{{ mascot_head }}</g>
+      <ellipse cx="104" cy="112" rx="15" ry="8" fill="#fde7cc"/>
+      <g class="cat-mascot__zzz" fill="#ffb238" font-family="var(--font-heading--family), sans-serif" font-weight="700">
+        <text x="112" y="34" font-size="20">z</text>
+        <text x="128" y="20" font-size="15">z</text>
+        <text x="140" y="10" font-size="11">z</text>
+      </g>
+    </svg>
+  {%- else -%}
+    <svg class="cat-mascot cat-mascot--head {{ class }}" viewBox="0 0 120 112" aria-hidden="true" focusable="false">
+      {{ mascot_head }}
+    </svg>
+{%- endcase -%}

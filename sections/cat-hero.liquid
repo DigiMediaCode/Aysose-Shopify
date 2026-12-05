@@ -144,35 +144,7 @@
         <rect x="246" y="262" width="70" height="7" rx="3.5" fill="#9a6b3f"/>
 
         {%- comment -%} Cat {%- endcomment -%}
-        <g class="cat-scene__cat">
-          <path
-            class="cat-scene__tail"
-            d="M372 304c30 2 36-22 26-42"
-            fill="none"
-            stroke="#e8964a"
-            stroke-width="10"
-            stroke-linecap="round"
-          />
-          <ellipse cx="350" cy="284" rx="27" ry="29" fill="#e8964a"/>
-          <ellipse cx="346" cy="294" rx="13" ry="18" fill="#fde7cc"/>
-          <g class="cat-scene__head">
-            <path class="cat-scene__ear" d="m325 232 4-24 18 14z" fill="#e8964a"/>
-            <path d="m369 232-4-24-18 14z" fill="#e8964a"/>
-            <path d="m329 226 2-11 8 7z" fill="#f7b7a3"/>
-            <path d="m365 226-2-11-8 7z" fill="#f7b7a3"/>
-            <circle cx="347" cy="242" r="23" fill="#e8964a"/>
-            <path d="M340 222l2 9M347 220v10M354 222l-2 9" stroke="#c9742c" stroke-width="3" stroke-linecap="round"/>
-            <g class="cat-scene__eyes" fill="#14161f">
-              <ellipse cx="338" cy="242" rx="3.4" ry="4.6"/>
-              <ellipse cx="356" cy="242" rx="3.4" ry="4.6"/>
-            </g>
-            <path d="m344 250 3 3 3-3z" fill="#f08c8c"/>
-            <path d="M347 253v3m0 0c-2 3-5 3-7 1m7-1c2 3 5 3 7 1" fill="none" stroke="#14161f" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M330 250h-14M331 254l-13 4M364 250h14M363 254l13 4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity="0.9"/>
-          </g>
-          <ellipse cx="338" cy="311" rx="9" ry="5" fill="#fde7cc"/>
-          <ellipse cx="358" cy="311" rx="9" ry="5" fill="#fde7cc"/>
-        </g>
+        {% render 'cat-mascot', pose: 'sit', attrs: 'x="300" y="197" width="93" height="118"' %}
 
         {%- comment -%} Night: everything below is drawn over the dark layer so it glows {%- endcomment -%}
         <rect class="cat-scene__night" width="480" height="400" fill="#0d1440"/>
@@ -194,8 +166,8 @@
         <g class="cat-scene__glow">
           <rect x="82" y="238" width="48" height="48" rx="3" fill="#ffd66b"/>
           <path d="M106 238v48M82 262h48" stroke="#b98a1e" stroke-width="3"/>
-          <ellipse cx="338" cy="242" rx="3.6" ry="4.8" fill="#ffe27a"/>
-          <ellipse cx="356" cy="242" rx="3.6" ry="4.8" fill="#ffe27a"/>
+          <ellipse cx="332.9" cy="234.2" rx="4.2" ry="5.4" fill="#ffe27a"/>
+          <ellipse cx="356.4" cy="234.2" rx="4.2" ry="5.4" fill="#ffe27a"/>
           <g fill="#ffe27a">
             <circle cx="250" cy="228" r="3"/>
             <circle cx="286" cy="226" r="3"/>
@@ -448,28 +420,22 @@
     animation: cat-drift 34s linear infinite alternate-reverse;
   }
 
-  .cat-scene__tail {
+  .cat-mascot__tail {
     transform-box: fill-box;
     transform-origin: 0% 100%;
     animation: cat-tail 2.6s ease-in-out infinite;
   }
 
-  .cat-scene__head {
-    transform-box: fill-box;
-    transform-origin: 50% 90%;
-    animation: cat-head 7s ease-in-out infinite;
-  }
-
-  .cat-scene__ear {
-    transform-box: fill-box;
-    transform-origin: 80% 100%;
-    animation: cat-ear 5s infinite;
-  }
-
-  .cat-scene__eyes ellipse {
+  .cat-mascot__eyes {
     transform-box: fill-box;
     transform-origin: center;
     animation: cat-blink 4.5s infinite;
+  }
+
+  .cat-mascot__ear--left {
+    transform-box: fill-box;
+    transform-origin: 80% 100%;
+    animation: cat-ear 5s infinite;
   }
 
   .cat-hero__chip {
@@ -667,23 +633,6 @@
 
     50% {
       transform: rotate(9deg);
-    }
-  }
-
-  @keyframes cat-head {
-    0%,
-    40%,
-    100% {
-      transform: rotate(0);
-    }
-
-    50%,
-    70% {
-      transform: rotate(-7deg);
-    }
-
-    80% {
-      transform: rotate(4deg);
     }
   }
 
