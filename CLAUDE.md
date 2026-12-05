@@ -1022,6 +1022,15 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   descriptions; size charts from the suppliers' measurements; shipping, returns and terms policies once the
   owner confirms them; 301 redirects from the old `/product/<slug>/` addresses.
 
+### 5 Dec 2026 — DSers connector added but blocked by the DSers plan
+- The owner installed DSers on the Aysose store and added the DSers connector (`https://ai.dsers.com/mcp`).
+  Shopify connector checked first, on its own: Aysose.
+- **Every DSers connector call is refused:** "MCP access requires an Advance or higher plan on DSers." Nothing
+  in DSers could be read (stores, import list, plan), so nothing was pushed.
+- **Advice given:** do not pay for the DSers upgrade just for this. Pushing 17 products is a one-off job the
+  owner can do inside the DSers app on its free plan (Import List → Push to Shopify, as draft); everything
+  after that (names, descriptions, prices, collections, menu, redirects) is done through the Shopify connector.
+
 ### Open items
 - **Owner:** preview the `dev` theme; install DSers on Aysose and push the 17 products; confirm the real shipping time and cost, the returns rule and whether Afterpay is switched on.
 - Watch Search Console → Performance (24 hours) for impressions returning; expect weeks, not days.
