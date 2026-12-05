@@ -1322,6 +1322,27 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - Next design jobs proposed: product and collection pages; a "Cat enclosures" menu link once the products
   are Active.
 
+### 5 Dec 2026 — ON SALE: both cat enclosures are Active
+- **Owner said "go ahead, make them active".** Checked first: prices $1,299 (`V1060-DCT2441`) and $799
+  (`V1060-DCT2513`), no crossed-out prices, tax on, stock 15 and 30. Added a "Delivery and returns" part
+  to both descriptions (free to six states, $149 WA / NT, 1-2 business days to dispatch, up to 7 business
+  days after, no change-of-mind returns, ACL remedy, links to the policies). Both set to Active and
+  published to Online Store and Shop. The spare roof cover stays Draft.
+- Main menu now: Cat curfew checker, Cat enclosures (`/collections/catios`), Contact.
+- **Seen on the live site at 380px:** product row on the homepage shows both with the right prices, the
+  "Shop cat enclosures" and "See the enclosures" buttons appear, both product pages load with an add-to-cart
+  button, no sideways scroll.
+- **NOT tested: shipping rates in a real checkout.** The automated browser was rate-limited (HTTP 429) by
+  Shopify after a few requests and the cart shipping-rate address returned no data. The delivery profile
+  read back correctly ($0 for NSW/VIC/ACT/QLD/SA/TAS, $149 for WA/NT). Owner to run one checkout to the
+  shipping step for a NSW and a WA address without paying.
+- **Gotcha:** go easy on automated requests to the live store; a burst triggers 429 for a while.
+- **My mistake, corrected:** on 5 Dec I twice reported the homepage meta description as empty. It was
+  there; my check only matched a one-line meta tag and the theme prints it over several lines. It said
+  "28 Australian councils"; owner asked to change it to 52.
+- Not on sale yet in Facebook / Google channels (not installed). Product and collection pages are stock
+  Horizon design.
+
 ### Open items
 - **Owner:** replace the shipping policy text (drafts/policies.md section 1); fix or remove the US phone
   number in the contact policy; add the homepage meta description in Preferences; resubmit the sitemap;
