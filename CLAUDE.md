@@ -1292,6 +1292,29 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   errors, filters / search / show-all work, a council page (Port Phillip) renders. Theme Check: 50, all stock.
 - A push of the council data to `main` was blocked by the permission system; nothing new is live.
 
+### 5 Dec 2026 — LIVE: animated homepage and 52 councils; brand character "Dusk" built on `dev`
+- **Owner said "go ahead, merge it to main".** `dev` merged to `main` (commit e9b465e): the animated
+  homepage and all 52 councils are live. `seo.hidden` removed from the 24 new council pages.
+- **Brand character (owner asked for one, used in the logo too):** "Dusk", a ginger cat with a pale crescent
+  moon on the forehead and a blue collar with an amber tag. Drawn as vector in the theme
+  (`snippets/cat-mascot.liquid`, poses `head`, `sit`, `peek`, `sleep`) so the same cat is used everywhere
+  and can be animated. Name is a suggestion; the owner can rename it.
+  Colours: ginger #e8964a, stripe #c9742c, cream #fde7cc, moon #fff1cf, collar #0059cf, tag #ffb238.
+- **Files:** `drafts/logo/aysose-dusk-logo.png`, `-logo-white.png`, `-favicon.png`, `dusk-sit / peek / sleep /
+  head.png`. All uploaded to Shopify Files and to the owner's Canva uploads (asset ids MAHc3C5P2_I sit,
+  MAHc3NNMqIM peek, MAHc3IVBvcw asleep, MAHc3DSkAuY face, MAHc3EaZSEY logo).
+- **On `dev` only, NOT live:**
+  - New logo in theme settings (logo, inverse logo, favicon); logo height 46px desktop, 36px mobile.
+  - `sections/cat-announcement.liquid` replaces the stock announcement bar: dark bar, Dusk's face, three
+    lines that take turns (editable blocks).
+  - `sections/cat-footer.liquid` replaces the stock footer and utilities: night-sky panel, Dusk asleep on
+    the top edge, white logo, columns (main menu, new menu `popular-councils` id 238473085012 shown under
+    the heading "Councils", store policies + support email), outlined wordmark, ABN line, payment icons.
+  - The hero now uses Dusk (same drawing as the logo).
+  - Header menu text is 1rem. The stock header file itself was not edited.
+- **Checked on the `dev` preview at 380px and 1280px:** no sideways scroll, no script errors. Theme Check 50.
+- The PC checker pages use the inverse logo, so they will show the white Dusk logo after the merge.
+
 ### Open items
 - **Owner:** replace the shipping policy text (drafts/policies.md section 1); fix or remove the US phone
   number in the contact policy; add the homepage meta description in Preferences; resubmit the sitemap;
