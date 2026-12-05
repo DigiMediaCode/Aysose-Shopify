@@ -46,7 +46,9 @@
         "q4",
         "q5"
       ],
-      "settings": {}
+      "settings": {
+        "show_head": false
+      }
     },
     "catios": {
       "type": "ay-product-row",
@@ -56,10 +58,129 @@
         "link_label": "View all",
         "collection": "catios"
       }
+    },
+    "hero": {
+      "type": "cat-hero",
+      "settings": {
+        "collection": "catios"
+      }
+    },
+    "strip": {
+      "type": "cat-marquee",
+      "blocks": {
+        "l1": {
+          "type": "line",
+          "settings": {
+            "text": "Every rule read on the council's own website"
+          }
+        },
+        "l2": {
+          "type": "line",
+          "settings": {
+            "text": "Source link and date on every page"
+          }
+        },
+        "l3": {
+          "type": "line",
+          "settings": {
+            "text": "Enclosures sent from an Australian warehouse"
+          }
+        },
+        "l4": {
+          "type": "line",
+          "settings": {
+            "text": "Australian Consumer Law guarantees apply"
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l2",
+        "l3",
+        "l4"
+      ],
+      "settings": {}
+    },
+    "steps": {
+      "type": "cat-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "icon": "search",
+            "title": "Find your council",
+            "text": "Search the list and open your council's page. It takes a few seconds and needs no sign-up."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "icon": "clock",
+            "title": "Read the rule",
+            "text": "See the curfew hours, when the rule started and what the council allows, with a link to the council's own page."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "icon": "home",
+            "title": "Keep your cat on your property",
+            "text": "Indoors, cat-proof fencing or a cat enclosure. Check your council's page for exactly what it accepts."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "heading": "Three steps to a cat that stays home"
+      }
+    },
+    "feature": {
+      "type": "cat-feature",
+      "blocks": {
+        "p1": {
+          "type": "point",
+          "settings": {
+            "title": "Room to climb",
+            "text": "Platforms, ramps and room to climb. The walk-in model is tall enough to step inside."
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "title": "Sent from Australia",
+            "text": "Flat-packed and sent from an Australian warehouse. You assemble it at home."
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "title": "Your rights are protected",
+            "text": "Faulty, damaged or not as described? You get a remedy under the Australian Consumer Law."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "collection": "catios",
+        "heading": "Outdoor time, on your property",
+        "text": "A cat enclosure gives your cat fresh air and sun without leaving your property."
+      }
     }
   },
   "order": [
+    "hero",
+    "strip",
     "checker",
+    "steps",
+    "feature",
     "catios"
   ]
 }

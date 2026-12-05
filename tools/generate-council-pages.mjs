@@ -138,7 +138,7 @@ meta += '{%- endcase -%}\n';
 
 let links = header('One list item per council, for the checker list.');
 for (const council of councils) {
-  links += `<li data-council="${esc(`${council.short_name} ${council.council} ${council.state}`.toLowerCase())}"><a href="/pages/${handleFor(council)}"><span>${esc(council.short_name)}</span><small>${esc(council.state)} &middot; ${esc(council.rule === 'none' && council.upcoming ? 'Not yet in force' : RULES[council.rule].badge)}${council.rule === 'night' && council.hours ? `, ${esc(council.hours)}` : ''}</small></a></li>\n`;
+  links += `<li data-council="${esc(`${council.short_name} ${council.council} ${council.state}`.toLowerCase())}" data-rule="${esc(council.rule)}"><a href="/pages/${handleFor(council)}"><span>${esc(council.short_name)}</span><small>${esc(council.state)} &middot; ${esc(council.rule === 'none' && council.upcoming ? 'Not yet in force' : RULES[council.rule].badge)}${council.rule === 'night' && council.hours ? `, ${esc(council.hours)}` : ''}</small></a></li>\n`;
 }
 
 writeFileSync(join(root, 'snippets/cat-council-article.liquid'), articles);

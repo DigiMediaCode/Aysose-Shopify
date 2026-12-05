@@ -16,6 +16,7 @@
   assign questions = section.blocks | where: 'type', 'question'
 %}
 
+<div class="cat-check-wrap{% if council_article != '' %} cat-check-wrap--article{% endif %}">
 <div class="cat-check">
   {% if council_article != '' %}
     <article class="cat-check__article">
@@ -31,7 +32,7 @@
         </p>
       {% endif %}
     </article>
-  {% else %}
+  {% elsif section.settings.show_head %}
     <header class="cat-check__head">
       {% if section.settings.eyebrow != blank %}
         <p class="cat-check__eyebrow">{{ section.settings.eyebrow | escape }}</p>
@@ -45,7 +46,10 @@
 
   <div
     class="cat-check__finder"
+    id="find-council"
     data-cat-finder
+    data-cat-limit="{% if council_article != '' %}6{% else %}10{% endif %}"
+    data-reveal
   >
     <h2 class="cat-check__h2">
       {%- if council_article != '' -%}
@@ -68,6 +72,17 @@
       placeholder="{{ section.settings.search_label | default: 'Type your council name' | escape }}"
       data-cat-search
     >
+    <div
+      class="cat-check__chips"
+      role="group"
+      aria-label="{{ section.settings.filter_label | default: 'Show' | escape }}"
+    >
+      <button type="button" data-cat-rule="" aria-pressed="true">{{ section.settings.filter_all | default: 'All' | escape }}</button>
+      <button type="button" data-cat-rule="24-hour" aria-pressed="false">{{ section.settings.filter_24 | default: '24-hour' | escape }}</button>
+      <button type="button" data-cat-rule="night" aria-pressed="false">{{ section.settings.filter_night | default: 'Overnight' | escape }}</button>
+      <button type="button" data-cat-rule="partial" aria-pressed="false">{{ section.settings.filter_partial | default: 'Partly' | escape }}</button>
+      <button type="button" data-cat-rule="none" aria-pressed="false">{{ section.settings.filter_none | default: 'No curfew' | escape }}</button>
+    </div>
     <ul class="cat-check__list">
       {% render 'cat-council-links' %}
     </ul>
@@ -78,10 +93,21 @@
     >
       {{ section.settings.none_text | escape }}
     </p>
+    <button
+      class="cat-check__more"
+      type="button"
+      data-cat-more
+      hidden
+    >
+      {{ section.settings.more_label | default: 'Show all councils' | escape }}
+    </button>
   </div>
 
   {% if council_article == '' and questions.size > 0 %}
-    <div class="cat-check__faq">
+    <div
+      class="cat-check__faq"
+      data-reveal
+    >
       {% if section.settings.faq_heading != blank %}
         <h2 class="cat-check__h2">{{ section.settings.faq_heading | escape }}</h2>
       {% endif %}
@@ -114,6 +140,12 @@
     <p class="cat-check__footnote">{{ section.settings.footnote | escape }}</p>
   {% endif %}
 </div>
+</div>
+
+<script
+  src="{{ 'cat-motion.js' | asset_url }}"
+  defer
+></script>
 
 <script>
   (function () {
@@ -122,27 +154,61 @@
       finder.dataset.ready = 'true';
       var input = finder.querySelector('[data-cat-search]');
       var none = finder.querySelector('[data-cat-none]');
+      var more = finder.querySelector('[data-cat-more]');
+      var chips = finder.querySelectorAll('[data-cat-rule]');
       var items = finder.querySelectorAll('li[data-council]');
-      input.addEventListener('input', function () {
+      var limit = parseInt(finder.dataset.catLimit, 10) || 10;
+      var rule = '';
+      var open = false;
+
+      function draw() {
         var term = input.value.trim().toLowerCase();
-        var shown = 0;
+        var narrowed = term !== '' || rule !== '';
+        var matched = 0;
         items.forEach(function (item) {
-          var match = term === '' || item.dataset.council.indexOf(term) !== -1;
-          item.hidden = !match;
-          if (match) shown += 1;
+          var match =
+            (term === '' || item.dataset.council.indexOf(term) !== -1) &&
+            (rule === '' || item.dataset.rule === rule);
+          if (match) matched += 1;
+          item.hidden = !match || (!narrowed && !open && matched > limit);
         });
-        none.hidden = shown > 0;
+        none.hidden = matched > 0;
+        more.hidden = narrowed || open || matched <= limit;
+      }
+
+      input.addEventListener('input', draw);
+      more.addEventListener('click', function () {
+        open = true;
+        draw();
       });
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          rule = chip.dataset.catRule;
+          chips.forEach(function (other) {
+            other.setAttribute('aria-pressed', other === chip ? 'true' : 'false');
+          });
+          draw();
+        });
+      });
+      draw();
     });
   })();
 </script>
 
 {% stylesheet %}
+  .cat-check-wrap {
+    background: #faf5ec;
+  }
+
+  .cat-check-wrap--article {
+    background: linear-gradient(#faf5ec, #fff 32rem);
+  }
+
   .cat-check {
-    --cat-ink: #0b0b0f;
-    --cat-muted: #4a4f5c;
+    --cat-ink: #14161f;
+    --cat-muted: #555b6b;
     --cat-blue: #0059cf;
-    --cat-line: #dfe2e8;
+    --cat-line: #e6dfd1;
 
     display: flex;
     flex-direction: column;
@@ -264,7 +330,7 @@
   .cat-check__quote {
     padding: 1rem 1.25rem;
     border-left: 4px solid var(--cat-blue);
-    background: #f6f7f9;
+    background: #fff;
   }
 
   .cat-check__quote blockquote {
@@ -330,8 +396,77 @@
     border: 2px solid var(--cat-ink);
     border-radius: 999px;
     background: #fff;
+    box-shadow: 0 0.75rem 1.75rem -1rem rgb(20 22 31 / 40%);
     color: var(--cat-ink);
     font-size: 1rem;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+
+  .cat-check__search:focus {
+    border-color: var(--cat-blue);
+    outline: none;
+    box-shadow: 0 0 0 4px rgb(0 89 207 / 18%);
+  }
+
+  .cat-check__chips {
+    display: flex;
+    gap: 0.5rem;
+    margin-inline: -1.25rem;
+    padding: 0.125rem 1.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .cat-check__chips button {
+    flex: none;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    border: 1px solid var(--cat-line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--cat-ink);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s,
+      transform 0.2s;
+  }
+
+  .cat-check__chips button:active {
+    transform: scale(0.96);
+  }
+
+  .cat-check__chips button[aria-pressed='true'] {
+    border-color: var(--cat-ink);
+    background: var(--cat-ink);
+    color: #fff;
+  }
+
+  .cat-check__more {
+    align-self: center;
+    min-height: 3rem;
+    padding: 0 1.5rem;
+    border: 2px solid var(--cat-ink);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--cat-ink);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+
+  .cat-check__more:hover {
+    background: var(--cat-ink);
+    color: #fff;
   }
 
   .cat-check__list {
@@ -346,15 +481,56 @@
     display: flex;
     flex-direction: column;
     padding: 0.75rem 1rem;
+    position: relative;
+    padding-right: 2.75rem;
     border: 1px solid var(--cat-line);
-    border-radius: 0.875rem;
+    border-radius: 1rem;
+    background: #fff;
     color: var(--cat-ink);
     font-weight: 700;
     text-decoration: none;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.25s,
+      transform 0.25s;
+  }
+
+  .cat-check__list a::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 1.125rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-top: 2px solid var(--cat-blue);
+    border-right: 2px solid var(--cat-blue);
+    transform: translateY(-50%) rotate(45deg);
+    transition: right 0.2s;
   }
 
   .cat-check__list a:hover {
     border-color: var(--cat-blue);
+    box-shadow: 0 1rem 2rem -1.25rem rgb(0 89 207 / 55%);
+    transform: translateY(-2px);
+  }
+
+  .cat-check__list a:hover::after {
+    right: 0.875rem;
+  }
+
+  .cat-check__faq details {
+    padding-inline: 1.125rem;
+    border: 1px solid var(--cat-line);
+    border-radius: 1rem;
+    background: #fff;
+  }
+
+  .cat-check__faq details[open] {
+    border-color: var(--cat-ink);
+  }
+
+  .cat-check__faq summary::marker {
+    color: var(--cat-blue);
   }
 
   .cat-check__list small {
@@ -366,10 +542,6 @@
   .cat-check__none {
     margin: 0;
     color: var(--cat-muted);
-  }
-
-  .cat-check__faq details {
-    border-bottom: 1px solid var(--cat-line);
   }
 
   .cat-check__faq summary {
@@ -396,6 +568,11 @@
     .cat-check__list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .cat-check__chips {
+      margin-inline: 0;
+      padding-inline: 0;
+    }
   }
 {% endstylesheet %}
 
@@ -406,6 +583,19 @@
   "class": "ay-section",
   "max_blocks": 12,
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_head",
+      "label": "Show the heading and introduction",
+      "info": "Untick when a hero section above already carries the page's main heading.",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "more_label",
+      "label": "Button that shows the full list",
+      "default": "Show all councils"
+    },
     {
       "type": "text",
       "id": "eyebrow",

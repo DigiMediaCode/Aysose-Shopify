@@ -1,0 +1,318 @@
+{% comment %}
+  Dark feature panel: a heading, short points (blocks) and a button to a collection, beside a trail
+  of paw prints that walks across the panel. The button only shows when the collection has products
+  on sale, so nothing points at an empty shop.
+{% endcomment %}
+
+<div class="cat-feature">
+  <div class="cat-feature__inner">
+    <div
+      class="cat-feature__trail"
+      aria-hidden="true"
+    >
+      {% for step in (1..7) %}
+        <svg
+          viewBox="0 0 64 64"
+          style="--i: {{ forloop.index0 }}"
+        >
+          <g fill="currentColor">
+            <ellipse cx="32" cy="42" rx="12" ry="10"/>
+            <ellipse cx="14" cy="30" rx="5" ry="7"/>
+            <ellipse cx="25" cy="19" rx="5" ry="7"/>
+            <ellipse cx="39" cy="19" rx="5" ry="7"/>
+            <ellipse cx="50" cy="30" rx="5" ry="7"/>
+          </g>
+        </svg>
+      {% endfor %}
+    </div>
+    <div class="cat-feature__text">
+      {% if section.settings.eyebrow != blank %}
+        <p
+          class="cat-feature__eyebrow"
+          data-reveal
+        >
+          {{- section.settings.eyebrow | escape -}}
+        </p>
+      {% endif %}
+      <h2
+        class="cat-feature__title"
+        data-reveal="1"
+      >
+        {{- section.settings.heading | escape -}}
+      </h2>
+      {% if section.settings.text != blank %}
+        <p
+          class="cat-feature__lead"
+          data-reveal="2"
+        >
+          {{- section.settings.text | escape -}}
+        </p>
+      {% endif %}
+      {% if section.settings.collection != blank
+        and section.settings.collection.products_count > 0
+        and section.settings.button_label != blank
+      %}
+        <a
+          class="cat-feature__button"
+          href="{{ section.settings.collection.url }}"
+          data-reveal="3"
+        >
+          {{- section.settings.button_label | escape -}}
+        </a>
+      {% endif %}
+    </div>
+    {% if section.blocks.size > 0 %}
+      <ul class="cat-feature__points">
+        {% for block in section.blocks %}
+          <li
+            data-reveal="{{ forloop.index }}"
+            {{ block.shopify_attributes }}
+          >
+            <strong>{{ block.settings.title | escape }}</strong>
+            <span>{{ block.settings.text | escape }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</div>
+
+<script
+  src="{{ 'cat-motion.js' | asset_url }}"
+  defer
+></script>
+
+{% stylesheet %}
+  .cat-feature {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(50rem 28rem at 100% 0%, rgb(0 89 207 / 55%), transparent 65%),
+      radial-gradient(36rem 24rem at 0% 100%, rgb(255 178 56 / 18%), transparent 60%), #0d1230;
+    color: #fff;
+  }
+
+  .cat-feature__inner {
+    position: relative;
+    display: grid;
+    gap: 2rem;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: 3.5rem 1.25rem;
+  }
+
+  .cat-feature__text {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .cat-feature__text > * {
+    margin: 0;
+  }
+
+  .cat-feature__eyebrow {
+    color: #ffb238;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .cat-feature__title {
+    font-family: var(--font-heading--family);
+    font-size: clamp(2.25rem, 9vw, 4.25rem);
+    font-weight: var(--font-heading--weight, 400);
+    line-height: 0.98;
+    text-transform: uppercase;
+  }
+
+  .cat-feature__lead {
+    max-width: 34rem;
+    color: rgb(255 255 255 / 78%);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .cat-feature__button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3.5rem;
+    padding: 0 1.75rem;
+    border-radius: 999px;
+    background: #ffb238;
+    color: #14161f;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      opacity 0.7s,
+      transform 0.25s,
+      background 0.25s;
+  }
+
+  .cat-feature__button:hover {
+    background: #fff;
+    transform: translateY(-2px);
+  }
+
+  .cat-feature__points {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cat-feature__points li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.25rem 1.375rem;
+    border: 1px solid rgb(255 255 255 / 14%);
+    border-radius: 1.25rem;
+    background: rgb(255 255 255 / 6%);
+    backdrop-filter: blur(8px);
+  }
+
+  .cat-feature__points strong {
+    font-family: var(--font-heading--family);
+    font-size: 1.25rem;
+    font-weight: var(--font-heading--weight, 400);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .cat-feature__points span {
+    color: rgb(255 255 255 / 76%);
+    line-height: 1.5;
+  }
+
+  .cat-feature__trail {
+    position: absolute;
+    inset: 0;
+    color: rgb(255 255 255 / 9%);
+    pointer-events: none;
+  }
+
+  .cat-feature__trail svg {
+    position: absolute;
+    top: calc(8% + var(--i) * 13%);
+    right: calc(4% + var(--i) * 9%);
+    width: 2.75rem;
+    opacity: 0;
+    transform: rotate(-150deg);
+    animation: cat-trail 7s calc(var(--i) * 0.55s) infinite;
+  }
+
+  .cat-feature__trail svg:nth-child(2n) {
+    margin-right: 2.75rem;
+  }
+
+  @keyframes cat-trail {
+    0% {
+      opacity: 0;
+    }
+
+    8%,
+    45% {
+      opacity: 1;
+    }
+
+    70%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @media screen and (min-width: 900px) {
+    .cat-feature__inner {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      align-items: center;
+      gap: 4rem;
+      padding: 6rem 2.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cat-feature__trail svg {
+      opacity: 1;
+      animation: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Cat feature panel",
+  "tag": "section",
+  "class": "ay-section",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small line above the heading",
+      "default": "Cat enclosures"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Outdoor time, on your property"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "info": "Only write what is true for the store today.",
+      "default": "A cat enclosure gives your cat fresh air and sun without leaving your property."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection for the button",
+      "info": "The button only shows when this collection has products on sale."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button",
+      "default": "See the enclosures"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Point"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "info": "Only write what is true for the store today.",
+          "default": "Describe this point."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cat feature panel",
+      "blocks": [
+        { "type": "point" },
+        { "type": "point" },
+        { "type": "point" }
+      ]
+    }
+  ]
+}
+{% endschema %}

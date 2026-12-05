@@ -1,0 +1,144 @@
+{% comment %}
+  A moving strip of short lines separated by paw prints. Lines are blocks the owner edits in the
+  theme editor. With reduced motion the strip stands still and wraps.
+{% endcomment %}
+
+{% if section.blocks.size > 0 %}
+  <div class="cat-marquee">
+    <div class="cat-marquee__track">
+      {% for copy in (1..2) %}
+        <ul
+          class="cat-marquee__group"
+          {% if copy == 2 %}
+            aria-hidden="true"
+          {% endif %}
+        >
+          {% for block in section.blocks %}
+            <li
+              {% if copy == 1 %}
+                {{ block.shopify_attributes }}
+              {% endif %}
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 64 64"
+                width="20"
+                height="20"
+              >
+                <g fill="currentColor">
+                  <ellipse cx="32" cy="42" rx="12" ry="10"/>
+                  <ellipse cx="14" cy="30" rx="5" ry="7"/>
+                  <ellipse cx="25" cy="19" rx="5" ry="7"/>
+                  <ellipse cx="39" cy="19" rx="5" ry="7"/>
+                  <ellipse cx="50" cy="30" rx="5" ry="7"/>
+                </g>
+              </svg>
+              <span>{{ block.settings.text | escape }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .cat-marquee {
+    overflow: hidden;
+    background: #14161f;
+    color: #fff;
+  }
+
+  .cat-marquee__track {
+    display: flex;
+    width: max-content;
+    animation: cat-marquee 38s linear infinite;
+  }
+
+  .cat-marquee:hover .cat-marquee__track {
+    animation-play-state: paused;
+  }
+
+  .cat-marquee__group {
+    display: flex;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cat-marquee__group li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    font-family: var(--font-heading--family);
+    font-size: 1.125rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .cat-marquee__group svg {
+    flex: none;
+    color: #ffb238;
+  }
+
+  @keyframes cat-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cat-marquee__track {
+      width: auto;
+      animation: none;
+    }
+
+    .cat-marquee__group {
+      flex-wrap: wrap;
+    }
+
+    .cat-marquee__group[aria-hidden='true'] {
+      display: none;
+    }
+
+    .cat-marquee__group li {
+      white-space: normal;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Cat moving strip",
+  "tag": "section",
+  "class": "ay-section",
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "line",
+      "name": "Line",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "info": "Only write what is true for the store today.",
+          "default": "Checked against council websites"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cat moving strip",
+      "blocks": [
+        { "type": "line" },
+        { "type": "line" }
+      ]
+    }
+  ]
+}
+{% endschema %}
