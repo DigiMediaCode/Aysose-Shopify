@@ -1118,12 +1118,40 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - At go-live, set the checker section's "Address of the main checker page" to `/` on the `council-cat`
   template so council pages link back to the homepage.
 
+### 5 Dec 2026 — First catio in Shopify; more Dropshipzone enclosures found
+- **Dropshipzone is connected to Aysose.** The owner pushed two products; both arrived **Active** (live),
+  priced at cost plus 10% with the supplier RRP as a crossed-out price:
+  - Large Samland walk-in catio, product id 10505805332564, variant 48889990578260, SKU `V1060-DCT2441`,
+    cost $901.55, arrived at $991.50 (below the delivered cost of about $986 metro), 15 in stock.
+  - Its spare roof cover, product id 10505805267028, SKU `V1060-DCT2441COVER`, cost $46.55, arrived at
+    $51.50 with "was" $69.83. Still Active and unchanged; waiting for the owner's yes to fix it.
+- **Catio fixed and set to Draft:** price $1,299.00, crossed-out price removed (it never sold at the RRP),
+  title "Walk-In Cat Enclosure 2.66 m x 1.9 m, Wooden Catio with Platforms and Ramps", handle
+  `walk-in-cat-enclosure-wooden-catio-266cm`, vendor Samland, new description and search title /
+  description. Dropshipzone's two hidden tracking images were kept at the end of the description. No
+  delivery time or shipping price is stated on the listing yet.
+- **Gotchas:** the Dropshipzone app publishes straight to Active with a 10% markup and the RRP as compare-at
+  price; check every push. It may also overwrite prices on its next sync (owner to check the app's price
+  sync setting). No Dropshipzone stock location was created; stock sits on "Shop location". Variants arrive
+  with "charge tax" off.
+- **Not known:** whether Dropshipzone adds GST on top of the listed price (the 10% markup is not evidence
+  either way); the shipping rates customers will be charged (the catio costs $84 metro, up to $362 remote).
+- **Other enclosures over $500 in stock (owner's Dropshipzone search, 5 Dec):** Samland walk-in cat cage
+  `V1060-DCT2413` $521.60 (RRP $782.30); Samland large indoor / outdoor enclosure `V1060-DCT2513` $569.05
+  (RRP $853.58); YES4PETS XXXXL enclosure `V278-CT547` $742 (YES4PETS sells direct on Bunnings, so check
+  before listing). Comparable retail: Flyline 180x97x180cm walk-in $549 and 280x188cm $999 at Harvey Norman.
+  Samland itself was not found at any retailer in a search.
+- **Reading the owner's screenshots:** full-page captures arrive too small. PDFs work: extract the page
+  images with `pdfimages` and crop them.
+
 ### Open items
-- **Owner:** preview the `dev` theme; install DSers on Aysose and push the 17 products; confirm the real shipping time and cost, the returns rule and whether Afterpay is switched on.
-- Watch Search Console → Performance (24 hours) for impressions returning; expect weeks, not days.
-- Owner: check Amazon Associates reports for clicks after a few days (both accounts need 3 sales in 180 days).
-- Owner: set up the welcome email automation if not done (it now reaches people straight after signup).
-- Owner: Search Console clean-up steps; resubmit the sitemap (55 new pages since 22 Nov).
-- Later: budget pages with live prices once the Amazon product API is available to the account.
-- Owner to supply the business name and address for the contact information policy.
-- Parked: all earlier niche ideas above.
+- **Owner:** yes / no on fixing the roof cover listing; shipping costs for `V1060-DCT2413` and
+  `V1060-DCT2513`; whether Dropshipzone adds GST at checkout and whether he is registered for GST; the
+  Dropshipzone app's price sync setting; preview the `dev` theme.
+- **Before the catio can go on sale:** shipping rates by zone (or free metro delivery built into the price),
+  an honest delivery time from Dropshipzone, refund / shipping / terms policies, the contact information
+  policy (business name and address), a "Catios" collection and the homepage row on `dev`.
+- At go-live: create the other 27 council pages, remove `seo.hidden` from the two preview pages, republish
+  the PC checker page at its own address, new logo, homepage title and description in Preferences.
+- Watch Search Console → Performance for the PC pages; AdSense review still pending.
+- Parked: activewear, DSers, and all earlier niche ideas above.
