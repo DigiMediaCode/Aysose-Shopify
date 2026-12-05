@@ -1031,6 +1031,28 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   owner can do inside the DSers app on its free plan (Import List → Push to Shopify, as draft); everything
   after that (names, descriptions, prices, collections, menu, redirects) is done through the Shopify connector.
 
+### 5 Dec 2026 — Owner opened the niche again; recommendation: cat containment with a council rules checker
+- **Owner's brief:** the 17 activewear products were only what he had already tried; any niche or product is
+  fine, the goal is a store that works.
+- **Recommendation given:** drop AliExpress activewear (crowded, slow delivery, nothing of our own). Reuse the
+  one thing this store has proven it can do, search pages that pull visitors, in a niche where the visitor
+  must buy something: a "Does my council have a cat curfew?" checker with one page per council, leading to
+  catios and cat enclosures shipped from Australian stock through Dropshipzone (found on 15 Nov: about 62% of
+  cat enclosures locally stocked; competitors sell at about $300-800).
+- **Checked on 5 Dec (web search, summaries only, official pages not yet read one by one):** no national
+  lookup tool was found; results are individual council pages. Several Victorian councils start fining right
+  now: Glen Eira from 20 Nov 2026, Mount Alexander from Nov 2026, Wyndham 24-hour rule with fines from
+  Dec 2026; Boroondara approved a sunset-to-sunrise order in July 2026. Others with rules: Port Phillip,
+  Surf Coast, Yarra Ranges, Wellington, Hepburn, Maribyrnong, Moorabool, Bayside, Melbourne. WA passed a law
+  letting councils make cat local laws (Cockburn adopted one). NSW councils appear not to be allowed to
+  impose curfews (no law found passed in 2026).
+- **Risks told to the owner:** Google has already switched this young site on and off for similar template
+  pages, so each council page needs real, sourced detail (hours, start date, fine, link to the council page);
+  margins are unknown until Dropshipzone wholesale prices are seen; the name AYSOSE does not say "cats".
+- **Rule for these pages:** every council fact comes from that council's own page, with the link and the date
+  checked shown on the page. No "you will be fined" scare wording.
+- **Waiting on the owner:** yes / no, and the Dropshipzone wholesale price of three catios.
+
 ### Open items
 - **Owner:** preview the `dev` theme; install DSers on Aysose and push the 17 products; confirm the real shipping time and cost, the returns rule and whether Afterpay is switched on.
 - Watch Search Console → Performance (24 hours) for impressions returning; expect weeks, not days.
