@@ -1226,8 +1226,16 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   Preferences still describe the PC checker; the header logo is still the PC-gaming "Will it run?" one.
 - Homepage has two top-level headings (the stock header outputs the shop name as one). Known, left alone.
 
+### 5 Dec 2026 — New logo made in Canva
+- Owner updated the homepage title and description in Preferences.
+- **Logo:** blue (#0059CF) line drawing of a cat inside a house outline, with "AYSOSE" in heavy condensed
+  black capitals. Canva design id `DAHc2ZySa2A` (editable master; the logo is on page 2, page 1 is blank).
+  Upload-ready files in `drafts/logo/`: `aysose-logo.png` (transparent), `aysose-logo-white.png` (for dark
+  backgrounds; the PC checker pages use the inverse logo) and `aysose-favicon.png` (icon only, 512px).
+  The owner uploads them in the theme editor -> Theme settings -> Logo and favicon (connector cannot).
+
 ### Open items
-- **Owner:** homepage title and description in Preferences (text given in chat), resubmit the sitemap, new logo;
+- **Owner:** upload the three logo files in theme settings, resubmit the sitemap;
   legal business
   name and public address; Dropshipzone's delivery time after dispatch and cancellation rule; whether
   Dropshipzone adds GST on top of its listed prices; the
