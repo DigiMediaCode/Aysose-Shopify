@@ -1210,15 +1210,32 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - **Go-live order proposed to the owner:** (1) council checker goes live first, without products, on his
   word; (2) products switch to Active once the delivery time, legal name / address and the GST answer are in.
 
+### 5 Dec 2026 — LIVE: cat curfew checker is the aysose.com homepage
+- **Owner said "go ahead, merge it to main".** `dev` merged into `main` (fast-forward, commit a387596).
+- **Store data changed for go-live:** PC checker page (id 116122124372) republished as "Can my PC run GTA 6?"
+  at `/pages/can-my-pc-run-gta-6`, template `pc-checker`, with its own search title and description;
+  `seo.hidden` removed from the 28 council pages; main menu is now "Cat curfew checker" and "Contact" (the
+  empty Catalog link is gone); footer menu is Search, Contact and "PC checker for GTA 6".
+- `/pages/cat-curfew-checker` (id 116943749204) is the same content as the homepage, so it **stays hidden**
+  from search engines on purpose. Council pages link back to `/`.
+- **Verified on aysose.com at 380px in a real browser:** homepage shows the cat checker with 28 councils;
+  a council page (Knox) has its search description and links back to `/`; the PC checker page and a part
+  page (RTX 3050) still work; no noindex anywhere; no sideways scroll; no script errors. The product row is
+  hidden because both enclosures are still Draft.
+- **Still wrong on the live site, owner only:** the homepage title and description in Online Store ->
+  Preferences still describe the PC checker; the header logo is still the PC-gaming "Will it run?" one.
+- Homepage has two top-level headings (the stock header outputs the shop name as one). Known, left alone.
+
 ### Open items
-- **Owner:** say go on making the checker live; legal business
+- **Owner:** homepage title and description in Preferences (text given in chat), resubmit the sitemap, new logo;
+  legal business
   name and public address; Dropshipzone's delivery time after dispatch and cancellation rule; whether
   Dropshipzone adds GST on top of its listed prices; the
   Dropshipzone app's price sync setting; preview the `dev` theme.
 - **Before the catio can go on sale:** shipping rates by zone (or free metro delivery built into the price),
   an honest delivery time from Dropshipzone, refund / shipping / terms policies, the contact information
   policy (business name and address), a "Catios" collection and the homepage row on `dev`.
-- At go-live: remove `seo.hidden` from all 29 cat pages, republish
+- Done at go-live (kept for reference): `seo.hidden` removed from the council pages, republish
   the PC checker page at its own address, new logo, homepage title and description in Preferences.
 - Watch Search Console → Performance for the PC pages; AdSense review still pending.
 - Parked: activewear, DSers, and all earlier niche ideas above.
