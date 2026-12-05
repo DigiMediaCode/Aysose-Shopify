@@ -1343,15 +1343,48 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - Not on sale yet in Facebook / Google channels (not installed). Product and collection pages are stock
   Horizon design.
 
+### 5 Dec 2026 — Checkout shipping fixed; product, collection and contact pages redesigned (on `dev`, NOT live)
+- **Owner's checkout screenshots showed the wrong rates:** "Standard FREE, 3 to 5 business days", "Express
+  $15, 1 to 2 business days" and "Standard-Shipping $50.55 / $63.46" for both NSW and WA. Cause: checkout
+  uses the **market's own shipping options** (Settings -> Markets -> Australia -> Shipping), not the delivery
+  profile. The Australia market (id 39782416468) held three options: Standard ($11, free over $100), Express
+  ($15) and a carrier-calculated one from Dropshipzone's carrier service "Standard-Shipping".
+- **Market shipping options have no state condition,** so WA / NT needed its own market.
+- **Fixed through the API (live):**
+  - Australia market: "Standard" renamed "Free delivery", $0, shown as 3 to 9 days; "Express" and the
+    Dropshipzone calculated option switched off (not deleted).
+  - New market **"WA and NT"** (id 40246050900, regions Western Australia and Northern Territory) with one
+    option "Delivery to WA and NT" $149 (option id 763355234388).
+  - Turning market shipping off altogether leaves checkout with no rates at all; do not do that.
+- **Tested with the Admin API's delivery-options query** (`draftOrderAvailableDeliveryOptions`, a reliable
+  stand-in for checkout: it reproduced the owner's screenshots before the fix): Campbelltown NSW and
+  Melbourne VIC -> only "Free delivery" $0; Perth WA and Darwin NT -> only "Delivery to WA and NT" $149.
+  Owner to confirm once in the real checkout, and that products still show as available from a WA address.
+- **New page designs, same look as the homepage (cream, night-sky banners, Dusk, Anton headings):**
+  - `sections/cat-product.liquid` + `templates/product.json`: swipe gallery with thumbnails, buy card with
+    Dusk peeking over it, price with "GST included", in-stock line, Add to cart, quick-pay button, four
+    editable fact blocks (delivery, dispatch, measure first, consumer law), description in a card, council
+    checker panel, "More cat enclosures" row, and a buy bar that follows the visitor on phones.
+    Add to cart is a plain form: it goes to the cart page.
+  - `sections/cat-collection.liquid` + `templates/collection.json`: banner with the collection name and
+    text, three editable chips, large product cards, "Not sure it will fit?" help panel.
+  - `sections/cat-contact.liquid` + `templates/page.contact.json`: banner with Dusk saying hello, message
+    form (name, email, topic, order number, message) on Shopify's contact form, four editable cards.
+  - Every promise on these pages is a setting or block; keep them in step with the policies.
+- **Checked on the `dev` preview at 380px and 1280px:** all three load, one main heading each, no sideways
+  scroll, no script errors. Theme Check 50, all stock. Contact form sending and add-to-cart not submitted.
+- **Gotcha:** on desktop Horizon scrolls `.page-wrapper`, not the window; automated screenshots must scroll
+  that element or everything below the first screen comes out blank.
+
 ### Open items
-- **Owner:** replace the shipping policy text (drafts/policies.md section 1); fix or remove the US phone
-  number in the contact policy; add the homepage meta description in Preferences; resubmit the sitemap;
-  whether Dropshipzone adds GST on top of its listed prices.
-- **Before the enclosures go Active:** shipping policy corrected; re-check prices and compare-at prices;
-  test a real cart for the shipping rates (and Settings -> Markets); publish the products to the sales
-  channels; add a delivery and returns summary to the product pages; decide $799 or $849 for the second
-  enclosure once the GST answer is known.
-- Done at go-live (kept for reference): `seo.hidden` removed from the council pages, republish
-  the PC checker page at its own address, new logo, homepage title and description in Preferences.
+- **Owner:** one real checkout test for a NSW and a WA address (expect Free / $149 only); change "28" to
+  "52" in the homepage meta description (Online Store -> Preferences); resubmit the sitemap; whether
+  Dropshipzone adds GST on top of its listed prices (decides $799 or $849 for the second enclosure).
+- **Waiting for the owner's word:** merge the product, collection and contact page designs to `main`.
+- Remote postcodes inside the free states are still a loss risk (flat free rate by state).
+- Sales channels (Facebook & Instagram, Google & YouTube) are not installed; products are on Online Store
+  and Shop only. Roof cover is still Draft.
+- More products from Dropshipzone local stock (owner sends searches as PDF).
+- Re-check the dated council facts (Wyndham, Banyule, Frankston, Manningham, Merri-bek, Boroondara).
 - Watch Search Console → Performance for the PC pages; AdSense review still pending.
 - Parked: activewear, DSers, and all earlier niche ideas above.
