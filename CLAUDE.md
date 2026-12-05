@@ -1076,6 +1076,36 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   into the snippets `cat-council-article`, `cat-council-meta`, `cat-council-links` and the page list
   `tools/council-pages.json`. Council data is still being verified from council websites.
 
+### 5 Dec 2026 — Council cat-curfew checker on `dev` with 28 verified councils (NOT live)
+- **Data:** `tools/councils.json`, 28 councils / jurisdictions, each read on the council's or government's own
+  site on 5 Dec 2026. 13 at all times (Wyndham, Knox, Greater Bendigo, Manningham, Mornington Peninsula,
+  Yarra Ranges, Surf Coast, Casey, Mount Alexander, Wellington, Indigo, Adelaide Hills, Brisbane), 9 overnight
+  (Glen Eira, Monash, Whitehorse, Melbourne, Kingston, Frankston, Darebin, Banyule, Maribyrnong), 2 partial
+  (ACT, Cockburn), 4 with nothing in force (Boroondara from 10 Apr 2027, Merri-bek from 1 Apr 2027,
+  Campbelltown NSW, Blue Mountains).
+- **Limits of the data:** 11 councils block direct download and were read through a page-reading tool, so
+  their quotes are not shown on the page (`quote_checked: false`). Start dates and fines are left empty
+  where the council page does not state them. Not verified and left out: Port Phillip, Bayside, Greater
+  Geelong (sites blocked), Hepburn, Moorabool (not attempted). NT state note missing.
+- **Corrections to earlier notes:** Boroondara has no curfew in force yet; Cockburn has no general curfew,
+  only cat-prohibited reserves; Glen Eira's curfew started 20 Nov 2025 and is enforced from 20 Nov 2026.
+- **Dates to re-check:** Wyndham (daytime fines "in December 2026"), Banyule (rule stated until 31 Jan
+  2027), Frankston (24-hour curfew adopted, no start date), Manningham (pilot outcome), Merri-bek and
+  Boroondara (April 2027 starts).
+- **To add or change a council:** edit `tools/councils.json`, run `node tools/generate-council-pages.mjs`,
+  commit, push; a new council also needs a page with handle `cat-curfew-<slug>` and template `council-cat`
+  (the list is written to `tools/council-pages.json`).
+- **Preview pages created in Shopify (published, but hidden from search engines and the sitemap with the
+  `seo.hidden` metafield):** checker `cat-curfew-checker` (id 116943749204, template `cat-checker`) and
+  `cat-curfew-wyndham` (id 116943781972, template `council-cat`). On the live theme they show only a title.
+  At go-live: remove `seo.hidden` from both and create the other 27 council pages.
+- **Verified inside Shopify on the `dev` theme at 380px:** both pages render, 28 councils listed, one main
+  heading, no sideways scroll, no script errors, search description present on the council page.
+  Files confirmed synced to theme 147642581076. Theme Check: still 50, all in stock files.
+- **Not done yet:** the homepage on `dev` is still the activewear design; the header logo is still the
+  PC-gaming one; no catio products, collection or guide page; `dev` announcement bar now reads "Cat curfew
+  rules by council, checked against council websites".
+
 ### Open items
 - **Owner:** preview the `dev` theme; install DSers on Aysose and push the 17 products; confirm the real shipping time and cost, the returns rule and whether Afterpay is switched on.
 - Watch Search Console → Performance (24 hours) for impressions returning; expect weeks, not days.
