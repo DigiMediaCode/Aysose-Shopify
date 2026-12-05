@@ -1261,6 +1261,37 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   (3) The homepage has no meta description (Online Store -> Preferences).
 - More councils: research running (see next entry when merged).
 
+### 5 Dec 2026 — 24 more councils (52) and premium animated homepage, both on `dev`, NOT live
+- **Owner's three fixes verified on Aysose:** shipping policy text corrected, contact policy updated.
+  The homepage meta description was still empty when checked (Online Store -> Preferences).
+- **Councils:** 24 added to `tools/councils.json` (52 in total), each read on the council's own site on
+  5 Dec: Port Phillip, Hepburn, Moorabool, Nillumbik, Macedon Ranges, Whittlesea, Greater Dandenong,
+  Maroondah, Yarra, Ballarat, Southern Grampians, Baw Baw, Swan Hill, Greater Shepparton, Latrobe,
+  Mount Barker, Marion, Mitcham, Campbelltown (SA), Gawler, Fremantle, Sunshine Coast, Moreton Bay, Logan.
+  15 were read through a page-reading tool, so no quote is shown for them.
+- **Researched but left out (rule inferred or source weak):** Gold Coast, Darwin, Stirling, City of Sydney,
+  Warrnambool, Kingborough. **Not verified:** Bayside, Greater Geelong (blocked), Bass Coast, Mitchell,
+  Cardinia, Hume, Hobsons Bay, Brimbank, Melton, Moonee Valley, Golden Plains, Port Adelaide Enfield,
+  Onkaparinga, Joondalup, Hobart, Parramatta, Stonnington. No NT state note.
+- **24 Shopify pages created** (ids 116948697172 to 116949450836), template `council-cat`, published but
+  hidden with `seo.hidden` = 1 because the live theme does not have their data yet.
+  **At go-live: merge `dev` to `main`, then remove `seo.hidden` from these 24 pages.**
+- **New homepage on `dev`** (order: hero, moving strip, checker, steps, feature panel, product row):
+  - `sections/cat-hero.liquid`: main heading plus an animated drawing of a cat in an enclosure that cycles
+    from day to night (sun sets, moon and stars, lit window, glowing eyes, tail, blink). Shows the real
+    council count. Second button only appears when the chosen collection has products on sale.
+  - `sections/cat-marquee.liquid` (moving strip), `sections/cat-steps.liquid` (three animated steps),
+    `sections/cat-feature.liquid` (dark panel with a paw-print trail; button hidden while the collection
+    is empty), `assets/cat-motion.js` (scroll-in effect and count-up).
+  - `sections/cat-checker.liquid`: cream background, filter buttons (All / 24-hour / Overnight / Partly /
+    No curfew), list shortened to 10 with a "Show all councils" button, new setting "Show the heading and
+    introduction" (off on the homepage because the hero carries the main heading).
+  - All animation stops for visitors whose device asks for reduced motion. All text is editable in the
+    theme editor; claims used are limited to what is true today.
+- **Checked on the `dev` preview in a real browser at 380px and 1280px:** no sideways scroll, no script
+  errors, filters / search / show-all work, a council page (Port Phillip) renders. Theme Check: 50, all stock.
+- A push of the council data to `main` was blocked by the permission system; nothing new is live.
+
 ### Open items
 - **Owner:** replace the shipping policy text (drafts/policies.md section 1); fix or remove the US phone
   number in the contact policy; add the homepage meta description in Preferences; resubmit the sitemap;
