@@ -1053,6 +1053,29 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   checked shown on the page. No "you will be fined" scare wording.
 - **Waiting on the owner:** yes / no, and the Dropshipzone wholesale price of three catios.
 
+### 5 Dec 2026 — Cat store: owner said go; Dropshipzone margins checked; mixed affiliate + selling
+- **Owner said go on the cat-containment store** and sent Dropshipzone prices. He wants both affiliate links
+  and his own sales.
+- **Dropshipzone prices seen (owner's screenshots; GST treatment not confirmed):** i.Pet 181cm walk-in catio
+  $337.95; YES4PETS window catio $258; YES4PETS XXL $489.99 and XXXL $735 (both "free AU shipping");
+  Samland wheeled catio 83x83x171cm (V1060-DCT2502) $331.55 + shipping $31 Sydney / Melbourne metro, 35 in
+  stock; Samland large walk-in 266x190x187cm (V1060-DCT2441) $901.55 + shipping $84 metro, 15 in stock.
+  Supplier V1060: 97.7% fulfilment, 100% on-time dispatch.
+- **No margin on YES4PETS:** Bunnings marketplace sells the XXXL at $735 and the window catio at $258, the
+  same as the Dropshipzone price. Do not list these for sale.
+- **Retail comparison (search summaries, 5 Dec):** similar wheeled wooden catios about $212-410 at Kmart; a
+  Flyline 280x188cm walk-in at $999 at Harvey Norman. So the small Samland (landed about $363) only leaves
+  about $55 at a $429 price; the large Samland (landed about $986) leaves about $190 at $1,199 and about
+  $340 at its $1,352 RRP, before any ad cost. Only the large walk-in is worth selling ourselves.
+- **Model agreed:** affiliate links for the cheap boxed catios, our own sales only for items the big
+  retailers do not undercut (start with the large Samland walk-in). No paid ads on these margins; traffic
+  comes from the council checker. AliExpress / DSers is not suitable for catios (bulky, slow, returns).
+- **Built on the working branch only (not on `dev`, not live):** `sections/cat-checker.liquid` (main checker
+  and council pages, chosen by the page handle `cat-curfew-<council>`), templates `page.cat-checker.json`
+  and `page.council-cat.json`, and `tools/generate-council-pages.mjs`, which turns `tools/councils.json`
+  into the snippets `cat-council-article`, `cat-council-meta`, `cat-council-links` and the page list
+  `tools/council-pages.json`. Council data is still being verified from council websites.
+
 ### Open items
 - **Owner:** preview the `dev` theme; install DSers on Aysose and push the 17 products; confirm the real shipping time and cost, the returns rule and whether Afterpay is switched on.
 - Watch Search Console → Performance (24 hours) for impressions returning; expect weeks, not days.
