@@ -1,144 +1,64 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "hero": {
-      "type": "ay-hero",
-      "settings": {
-        "eyebrow": "AYSOSE activewear",
-        "heading": "Move in what fits",
-        "text": "Leggings, sports bras, tees and shorts for training days and rest days. For women and men.",
-        "button_label": "Shop women",
-        "button_2_label": "Shop men"
-      }
-    },
-    "tiles": {
-      "type": "ay-shop-tiles",
-      "blocks": {
-        "women": {
-          "type": "tile",
-          "settings": {
-            "title": "Women",
-            "label": "Shop women"
-          }
-        },
-        "men": {
-          "type": "tile",
-          "settings": {
-            "title": "Men",
-            "label": "Shop men"
-          }
-        }
-      },
-      "block_order": [
-        "women",
-        "men"
-      ],
-      "settings": {
-        "heading": "Shop the range"
-      }
-    },
-    "new": {
-      "type": "ay-product-row",
-      "settings": {
-        "heading": "New arrivals",
-        "limit": 4,
-        "link_label": "View all"
-      }
-    },
-    "best": {
-      "type": "ay-product-row",
-      "settings": {
-        "heading": "Best sellers",
-        "limit": 8,
-        "link_label": "View all"
-      }
-    },
-    "trust": {
-      "type": "ay-trust",
-      "blocks": {
-        "size": {
-          "type": "promise",
-          "settings": {
-            "icon": "check",
-            "title": "A size chart on every product",
-            "text": "Real measurements, so you can check before you order."
-          }
-        },
-        "pay": {
-          "type": "promise",
-          "settings": {
-            "icon": "lock",
-            "title": "Secure checkout",
-            "text": "Pay safely through Shopify's checkout."
-          }
-        },
-        "help": {
-          "type": "promise",
-          "settings": {
-            "icon": "chat",
-            "title": "A real person replies",
-            "text": "Questions about fit or an order? Use the contact page."
-          }
-        }
-      },
-      "block_order": [
-        "size",
-        "pay",
-        "help"
-      ],
-      "settings": {}
-    },
-    "story": {
-      "type": "ay-story",
+    "checker": {
+      "type": "cat-checker",
       "blocks": {
         "q1": {
           "type": "question",
           "settings": {
-            "question": "How do I choose my size?",
-            "answer": "Sizes differ from product to product, so every product page has its own size chart with measurements. Measure yourself, compare with the chart, and message us if you are between sizes."
+            "question": "What is a cat curfew?",
+            "answer": "A cat curfew is a council rule that says pet cats must stay on their owner's property during set hours. Some councils set it overnight; others apply it 24 hours a day, which is usually called cat containment."
           }
         },
         "q2": {
           "type": "question",
           "settings": {
-            "question": "Is AYSOSE for women and men?",
-            "answer": "Yes. The range covers women's leggings, sports bras, training tees, shorts and jackets, and men's training tees, shorts and training pants."
+            "question": "Does a cat curfew mean my cat has to stay inside?",
+            "answer": "No. The rule is that the cat stays on your property. Councils generally accept a cat that is indoors or in an enclosed outdoor space it cannot leave, such as a cat enclosure. Check your council's page for exactly what it accepts."
           }
         },
         "q3": {
           "type": "question",
           "settings": {
-            "question": "How do I contact AYSOSE?",
-            "answer": "Use the contact page and we will reply by email."
+            "question": "Who decides whether there is a cat curfew?",
+            "answer": "It depends on the state or territory. In some, each council can make its own rule, so neighbouring councils can differ. Each council page here links to the council's own source."
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "How do I check a council that is not listed?",
+            "answer": "Search the council's website for \"cat curfew\" or \"cat containment\", or call its animal management team. We add councils only after reading the rule on the council's own page."
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "How up to date is this?",
+            "answer": "Each council page shows the date we checked it and links to the council's page. Councils change these rules, so confirm with your council before relying on a summary."
           }
         }
       },
       "block_order": [
         "q1",
         "q2",
-        "q3"
+        "q3",
+        "q4",
+        "q5"
       ],
+      "settings": {}
+    },
+    "catios": {
+      "type": "ay-product-row",
       "settings": {
-        "heading": "Activewear that keeps up",
-        "text": "<p>AYSOSE is an Australian activewear label for training days and rest days. The range is small on purpose: leggings and sports bras that stay put, tees that breathe, and shorts you forget you are wearing.</p><p>Every product page lists the fabric, the fit and a size chart with real measurements.</p>",
-        "faq_heading": "Good to know"
+        "heading": "Walk-in cat enclosures",
+        "limit": 4,
+        "link_label": "View all"
       }
     }
   },
   "order": [
-    "hero",
-    "tiles",
-    "new",
-    "best",
-    "trust",
-    "story"
+    "checker",
+    "catios"
   ]
 }

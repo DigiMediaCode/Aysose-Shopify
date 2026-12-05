@@ -1106,6 +1106,18 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   PC-gaming one; no catio products, collection or guide page; `dev` announcement bar now reads "Cat curfew
   rules by council, checked against council websites".
 
+### 5 Dec 2026 — Checker made the `dev` homepage; Dropshipzone search screenshots unreadable
+- `templates/index.json` on `dev` now shows the cat-curfew checker (with its five questions) and a
+  "Walk-in cat enclosures" product row that stays hidden until a collection with products is chosen. The
+  activewear homepage is gone from `dev` (its sections `ay-hero`, `ay-shop-tiles`, `ay-trust`, `ay-story`
+  remain in the theme, unused). Live site unchanged.
+- The owner added the large Samland walk-in (`V1060-DCT2441`) to his Dropshipzone SKU list. It is not in
+  Shopify yet (0 products in the store on 5 Dec).
+- His full-page screenshots of the "cat enclosure walk in" and "cat run" searches arrived 206 pixels wide,
+  too small to read any name or price. Asked for a filtered search (price from $500, in stock) instead.
+- At go-live, set the checker section's "Address of the main checker page" to `/` on the `council-cat`
+  template so council pages link back to the homepage.
+
 ### Open items
 - **Owner:** preview the `dev` theme; install DSers on Aysose and push the 17 products; confirm the real shipping time and cost, the returns rule and whether Afterpay is switched on.
 - Watch Search Console → Performance (24 hours) for impressions returning; expect weeks, not days.
