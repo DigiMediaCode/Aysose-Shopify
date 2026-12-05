@@ -241,10 +241,10 @@
 
   .cat-hero__inner {
     display: grid;
-    gap: 2rem;
+    gap: 1.5rem;
     max-width: 80rem;
     margin-inline: auto;
-    padding: 2.25rem 1.25rem 2.75rem;
+    padding: 1.25rem 1.25rem 2.75rem;
   }
 
   .cat-hero__text {
@@ -387,8 +387,9 @@
 
   .cat-hero__scene {
     position: relative;
+    order: -1;
     overflow: hidden;
-    aspect-ratio: 6 / 5;
+    aspect-ratio: 4 / 3;
     border-radius: 1.75rem;
     box-shadow:
       0 2rem 4rem -1.5rem rgb(20 22 31 / 45%),
@@ -723,6 +724,7 @@
     }
 
     .cat-hero__scene {
+      order: 0;
       aspect-ratio: 1 / 1;
       border-radius: 2.5rem;
     }
