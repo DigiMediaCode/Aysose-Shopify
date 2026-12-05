@@ -19,6 +19,17 @@
 >
 
 {%- comment -%}
+  Aysose: council cat-curfew pages take their search description from the generated council data.
+{%- endcomment -%}
+{%- if request.page_type == 'page' and template.suffix == 'council-cat' and page_description == blank -%}
+  {%- capture council_description -%}{% render 'cat-council-meta', handle: page.handle %}{%- endcapture -%}
+  {%- assign council_description = council_description | strip -%}
+  {%- if council_description != '' -%}
+    {%- assign page_description = council_description -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- comment -%}
   Aysose: the graphics card, processor and upgrade guide pages have no text of their own, so they had
   no description for search results. Write one from the same estimate data the page shows.
   Level names must match TIERS in assets/pc-checker.js.

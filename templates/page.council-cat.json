@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "cat-checker",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

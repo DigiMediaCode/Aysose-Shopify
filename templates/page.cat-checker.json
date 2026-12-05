@@ -1,0 +1,55 @@
+{
+  "sections": {
+    "main": {
+      "type": "cat-checker",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "What is a cat curfew?",
+            "answer": "A cat curfew is a council rule that says pet cats must stay on their owner's property during set hours. Some councils set it overnight; others apply it 24 hours a day, which is usually called cat containment."
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Does a cat curfew mean my cat has to stay inside?",
+            "answer": "No. The rule is that the cat stays on your property. Councils generally accept a cat that is indoors or in an enclosed outdoor space it cannot leave, such as a cat enclosure. Check your council's page for exactly what it accepts."
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Who decides whether there is a cat curfew?",
+            "answer": "It depends on the state or territory. In some, each council can make its own rule, so neighbouring councils can differ. Each council page here links to the council's own source."
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "How do I check a council that is not listed?",
+            "answer": "Search the council's website for \"cat curfew\" or \"cat containment\", or call its animal management team. We add councils only after reading the rule on the council's own page."
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "How up to date is this?",
+            "answer": "Each council page shows the date we checked it and links to the council's page. Councils change these rules, so confirm with your council before relying on a summary."
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
