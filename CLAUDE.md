@@ -1201,15 +1201,24 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - **The connector cannot write policies** (`write_legal_policies` scope missing). The final returns policy
   text is in `drafts/policies.md` for the owner to paste into Settings -> Policies.
 
+### 5 Dec 2026 — Returns policy in the store; all 28 council pages created (hidden)
+- Owner pasted the returns policy into Settings -> Policies.
+- The other 27 council pages now exist (ids 116944732244 to 116945584212), template `council-cat`, published
+  but each hidden from search engines and the sitemap with `seo.hidden` = 1, like the two preview pages. On
+  the live theme they show only a title until `dev` is merged. **At go-live remove `seo.hidden` from all 29
+  pages** (28 councils + the checker page).
+- **Go-live order proposed to the owner:** (1) council checker goes live first, without products, on his
+  word; (2) products switch to Active once the delivery time, legal name / address and the GST answer are in.
+
 ### Open items
-- **Owner:** paste the returns policy from `drafts/policies.md` into Settings -> Policies; legal business
+- **Owner:** say go on making the checker live; legal business
   name and public address; Dropshipzone's delivery time after dispatch and cancellation rule; whether
   Dropshipzone adds GST on top of its listed prices; the
   Dropshipzone app's price sync setting; preview the `dev` theme.
 - **Before the catio can go on sale:** shipping rates by zone (or free metro delivery built into the price),
   an honest delivery time from Dropshipzone, refund / shipping / terms policies, the contact information
   policy (business name and address), a "Catios" collection and the homepage row on `dev`.
-- At go-live: create the other 27 council pages, remove `seo.hidden` from the two preview pages, republish
+- At go-live: remove `seo.hidden` from all 29 cat pages, republish
   the PC checker page at its own address, new logo, homepage title and description in Preferences.
 - Watch Search Console → Performance for the PC pages; AdSense review still pending.
 - Parked: activewear, DSers, and all earlier niche ideas above.
