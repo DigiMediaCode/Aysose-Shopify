@@ -1162,8 +1162,24 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   delivered cost. Advice given: change the rule to 45% as a safety floor, set final prices by hand in Shopify,
   and keep Auto Price Sync from overwriting them.
 
+### 5 Dec 2026 — Second enclosure listed as a draft; app re-priced everything; owner is GST-registered
+- **Owner:** registered for GST; changed the Dropshipzone pricing rule to 45%; pushed `V1060-DCT2513`.
+- **Gotcha confirmed:** changing the pricing rule made the app re-price existing products and put the RRP
+  back as a crossed-out price (catio went from $1,299 to $1,307 with "was" $1,352.33; cover to $67 with
+  "was" $69.83). Hand-set prices do not survive until the app's price sync is turned off.
+- **Fixed in Shopify (all three are Draft, no crossed-out price, "charge tax" on):**
+  catio `V1060-DCT2441` $1,299; roof cover `V1060-DCT2441COVER` $67; new product id 10505822502996,
+  variant 48890060144724, `V1060-DCT2513` at $799, title "Cat Enclosure with Sleeping House 1.98 m x 0.93 m,
+  Wooden Catio with Shingle Roof", handle `cat-enclosure-with-sleeping-house-wooden-catio-198cm`, vendor
+  Samland, new description and search title / description, Dropshipzone tracking images kept.
+- **GST:** store prices include tax (`taxesIncluded` true), so 1/11 of every sale is GST owed. Margin per
+  order after GST and about 2% fees, metro delivery included: catio about $258 if Dropshipzone prices already
+  include GST, about $169 if GST is added on top; second enclosure about $147 or about $91. The first
+  Dropshipzone invoice will show which.
+
 ### Open items
-- **Owner:** yes / no on fixing the roof cover listing; push `V1060-DCT2513` to Shopify and change the pricing rule to 45%; whether Dropshipzone adds GST at checkout and whether he is registered for GST; the
+- **Owner:** turn off the Dropshipzone app's price sync (or it overwrites hand-set prices); whether
+  Dropshipzone adds GST on top of its listed prices; the
   Dropshipzone app's price sync setting; preview the `dev` theme.
 - **Before the catio can go on sale:** shipping rates by zone (or free metro delivery built into the price),
   an honest delivery time from Dropshipzone, refund / shipping / terms policies, the contact information
