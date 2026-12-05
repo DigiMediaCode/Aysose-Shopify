@@ -1144,9 +1144,26 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - **Reading the owner's screenshots:** full-page captures arrive too small. PDFs work: extract the page
   images with `pdfimages` and crop them.
 
+### 5 Dec 2026 — Two more Samland enclosures priced; Dropshipzone 10 Dec update; pricing rule
+- **`V1060-DCT2413`** (walk-in cat cage, 181x97x181cm, sent in 2 packages, 45 in stock): $521.60 + shipping
+  $46.50 Sydney / Melbourne metro ($48.50 ACT / regional NSW / VIC / Brisbane / Adelaide, $58.60 regional QLD,
+  SA, Tasmania, Perth, $182 Darwin / regional WA, $212 remote). Delivered about $568 metro. Harvey Norman sells
+  a Flyline 180x97x180cm walk-in at $549, almost the same size. **No margin. Do not list.**
+- **`V1060-DCT2513`** (enclosure with sleeping house and asphalt roof, 198x93x172cm, 4 platforms, 30 in stock):
+  $569.05 + shipping $50.55 metro ($52.55 ACT / regional NSW / VIC / Brisbane / Adelaide, $63.46 regional QLD,
+  SA, Tasmania, Perth, $198.20 Darwin / regional WA, $228.20 remote). Delivered about $620 metro. At $799 that
+  leaves about $160 after card fees; at $749 about $115. No like-for-like retailer listing found yet.
+  **Recommended as the second product at $799**, as a draft, once the owner pushes it.
+- **Dropshipzone price and shipping update effective 10 Dec 2026** (owner's zip, 15,511 lines): none of the
+  Samland SKUs (`V1060-DCT2441`, its cover, `DCT2413`, `DCT2513`) nor YES4PETS `V278-CT547` are in it. Our
+  costs do not change on 10 Dec. The files say nothing about GST.
+- **Owner's pricing rule in the Dropshipzone app:** one rule, every price, markup 10%, ending in .50. The
+  formula is markup on the product price only; shipping is not included, so 10% sells bulky items at or below
+  delivered cost. Advice given: change the rule to 45% as a safety floor, set final prices by hand in Shopify,
+  and keep Auto Price Sync from overwriting them.
+
 ### Open items
-- **Owner:** yes / no on fixing the roof cover listing; shipping costs for `V1060-DCT2413` and
-  `V1060-DCT2513`; whether Dropshipzone adds GST at checkout and whether he is registered for GST; the
+- **Owner:** yes / no on fixing the roof cover listing; push `V1060-DCT2513` to Shopify and change the pricing rule to 45%; whether Dropshipzone adds GST at checkout and whether he is registered for GST; the
   Dropshipzone app's price sync setting; preview the `dev` theme.
 - **Before the catio can go on sale:** shipping rates by zone (or free metro delivery built into the price),
   an honest delivery time from Dropshipzone, refund / shipping / terms policies, the contact information
