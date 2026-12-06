@@ -103,6 +103,19 @@
     </button>
   </div>
 
+  {% if section.settings.state_heading != blank %}
+    <nav
+      class="cat-check__states"
+      aria-label="{{ section.settings.state_heading | escape }}"
+      data-reveal
+    >
+      <h2 class="cat-check__h2">{{ section.settings.state_heading | escape }}</h2>
+      <div class="cat-check__state-links">
+        {% render 'cat-state-links' %}
+      </div>
+    </nav>
+  {% endif %}
+
   {% if council_article == '' and questions.size > 0 %}
     <div
       class="cat-check__faq"
@@ -303,6 +316,36 @@
 
   .cat-check__answer p {
     margin: 0;
+  }
+
+  .cat-check__states {
+    margin-top: 2.5rem;
+  }
+
+  .cat-check__state-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .cat-check__state-links a {
+    display: inline-block;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--cat-line);
+    border-radius: 999px;
+    background: #fff;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .cat-check__state-links a:hover {
+    border-color: #0059cf;
+    color: #0059cf;
+  }
+
+  .cat-check__list--state {
+    margin-bottom: 1.5rem;
   }
 
   .cat-check__facts {
@@ -595,6 +638,13 @@
       "id": "more_label",
       "label": "Button that shows the full list",
       "default": "Show all councils"
+    },
+    {
+      "type": "text",
+      "id": "state_heading",
+      "label": "Heading above the state guide links",
+      "info": "Leave empty to hide the links.",
+      "default": "Cat curfew rules by state"
     },
     {
       "type": "text",
