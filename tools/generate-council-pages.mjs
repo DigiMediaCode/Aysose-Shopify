@@ -97,7 +97,7 @@ function crumbs(trail) {
     .join(',\n');
   return `<nav aria-label="Breadcrumb">
 <ol class="cat-check__crumbs">
-${trail.map(([name, path]) => (path ? `  <li><a href="${path}">${esc(name)}</a></li>` : `  <li aria-current="page">${esc(name)}</li>`)).join('\n')}
+${trail.map(([name, path]) => (path ? `  <li><a href="${path === '/' ? '{{ routes.root_url }}' : path}">${esc(name)}</a></li>` : `  <li aria-current="page">${esc(name)}</li>`)).join('\n')}
 </ol>
 </nav>
 <script type="application/ld+json">
