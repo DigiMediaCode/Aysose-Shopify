@@ -4,8 +4,95 @@
   Every promise shown here is a setting or a block, so it can be kept in step with the policies.
 {% endcomment %}
 
+{% comment %}
+  Product details for search engines. Delivery and returns come from the "Search engine details" settings,
+  which must match the shipping and returns policies.
+{% endcomment %}
+{% liquid
+  assign ld_free = section.settings.ld_free_states | remove: ' ' | upcase | split: ','
+  assign ld_paid = section.settings.ld_paid_states | remove: ' ' | upcase | split: ','
+  assign ld_paid_rate = section.settings.ld_paid_rate | plus: 0
+  assign ld_origin = request.origin | default: shop.url
+%}
 <script type="application/ld+json">
-  {{ product | structured_data }}
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": {{ ld_origin | append: product.url | append: '#product' | json }},
+    "name": {{ product.title | json }},
+    "url": {{ ld_origin | append: product.url | json }},
+    "description": {{ product.description | strip_html | strip_newlines | truncate: 500 | json }},
+    {%- if product.vendor != blank %}
+    "brand": { "@type": "Brand", "name": {{ product.vendor | json }} },
+    {%- endif %}
+    {%- if product.media.size > 0 %}
+    "image": [
+      {%- for media in product.media limit: 6 -%}
+        {%- if media.media_type == 'image' -%}
+          {%- unless forloop.first %},{% endunless -%}
+          {{ media | image_url: width: 1600 | prepend: 'https:' | json }}
+        {%- endif -%}
+      {%- endfor -%}
+    ],
+    {%- endif %}
+    "offers": [
+      {%- for variant in product.variants -%}
+      {
+        "@type": "Offer",
+        "url": {{ ld_origin | append: variant.url | json }},
+        {%- if variant.sku != blank %}
+        "sku": {{ variant.sku | json }},
+        {%- endif %}
+        {%- if variant.barcode != blank %}
+        "gtin": {{ variant.barcode | json }},
+        {%- endif %}
+        "price": {{ variant.price | divided_by: 100.0 | json }},
+        "priceCurrency": {{ cart.currency.iso_code | json }},
+        "itemCondition": "https://schema.org/NewCondition",
+        "availability": "https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}"
+        {%- if section.settings.ld_shipping -%}
+        ,
+        "shippingDetails": [
+          {%- if ld_free.size > 0 %}
+          {
+            "@type": "OfferShippingDetails",
+            "shippingRate": { "@type": "MonetaryAmount", "value": 0, "currency": "AUD" },
+            "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "AU", "addressRegion": {{ ld_free | json }} },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": { "@type": "QuantitativeValue", "minValue": {{ section.settings.ld_handling_min }}, "maxValue": {{ section.settings.ld_handling_max }}, "unitCode": "DAY" },
+              "transitTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": {{ section.settings.ld_transit_max }}, "unitCode": "DAY" }
+            }
+          }
+          {%- endif %}
+          {%- if ld_paid.size > 0 %}
+          {%- if ld_free.size > 0 %},{% endif %}
+          {
+            "@type": "OfferShippingDetails",
+            "shippingRate": { "@type": "MonetaryAmount", "value": {{ ld_paid_rate }}, "currency": "AUD" },
+            "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "AU", "addressRegion": {{ ld_paid | json }} },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": { "@type": "QuantitativeValue", "minValue": {{ section.settings.ld_handling_min }}, "maxValue": {{ section.settings.ld_handling_max }}, "unitCode": "DAY" },
+              "transitTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": {{ section.settings.ld_transit_max }}, "unitCode": "DAY" }
+            }
+          }
+          {%- endif %}
+        ]
+        {%- endif -%}
+        {%- if section.settings.ld_returns == 'none' -%}
+        ,
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "AU",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+        }
+        {%- endif %}
+      }
+      {%- unless forloop.last %},{% endunless -%}
+      {%- endfor -%}
+    ]
+  }
 </script>
 
 {% liquid
@@ -870,6 +957,63 @@
   "tag": "section",
   "class": "cat-section",
   "settings": [
+    {
+      "type": "header",
+      "content": "Search engine details",
+      "info": "Sent to Google with the product. Keep these the same as the shipping and returns policies."
+    },
+    {
+      "type": "checkbox",
+      "id": "ld_shipping",
+      "label": "Send delivery cost and time",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "ld_free_states",
+      "label": "States with free delivery",
+      "default": "NSW, VIC, ACT, QLD, SA, TAS"
+    },
+    {
+      "type": "text",
+      "id": "ld_paid_states",
+      "label": "States with paid delivery",
+      "default": "WA, NT"
+    },
+    {
+      "type": "number",
+      "id": "ld_paid_rate",
+      "label": "Paid delivery price (AUD)",
+      "default": 149
+    },
+    {
+      "type": "number",
+      "id": "ld_handling_min",
+      "label": "Days to dispatch, fastest",
+      "default": 1
+    },
+    {
+      "type": "number",
+      "id": "ld_handling_max",
+      "label": "Days to dispatch, slowest",
+      "default": 2
+    },
+    {
+      "type": "number",
+      "id": "ld_transit_max",
+      "label": "Days in transit, slowest",
+      "default": 7
+    },
+    {
+      "type": "select",
+      "id": "ld_returns",
+      "label": "Change-of-mind returns",
+      "options": [
+        { "value": "unset", "label": "Say nothing" },
+        { "value": "none", "label": "Not accepted" }
+      ],
+      "default": "unset"
+    },
     {
       "type": "text",
       "id": "eyebrow",
