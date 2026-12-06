@@ -1662,12 +1662,23 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - **At go-live: merge `dev` to `main`, confirm the sync, remove `seo.hidden` from the 31 pages, and the owner
   changes "52" to "83" in the homepage description (Online Store -> Preferences).**
 
+### 6 Dec 2026 — LIVE: 83 councils
+- **Owner said "go ahead, merge it to main".** Store check first, alone: Aysose. `dev` merged to `main`
+  (fast-forward, commit 15be6a3); sync to the live theme confirmed (`snippets/cat-council-article-wa-1.liquid`
+  and `-nt-1` present) before `seo.hidden` was removed from the 31 new council pages (ids 116983955540 to
+  116984938580).
+- **Verified on aysose.com at 380px:** homepage (finder lists 83 councils), Stirling, Gold Coast, Darwin and
+  Knox: right answer lines, descriptions present, no noindex, no sideways scroll, no script errors.
+- **Owner only:** the homepage description still says "52 Australian councils" (Online Store -> Preferences).
+
 ### Open items
 - **PC pages: owner decided on 6 Dec to leave them unlinked** (no menu or footer link; they stay published).
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
   GST on top of its prices; shipping cost of the climbing net (`V528-CAT-CLIMBING-NET-134697`).
+- Owner: change "52" to "83" in the homepage description (Online Store -> Preferences).
 - Re-read the cost guide's price sources monthly.
+- Holdfast Bay's Cats By-law expires 1 January 2027: re-check that page in January.
 - Re-check the sitemap index on 7 Dec, then the owner resubmits it in Search Console.
 - Remote postcodes inside the free states are still a loss risk (flat free rate by state).
 - Sales channels (Facebook & Instagram, Google & YouTube) are not installed. Roof cover is still Draft.
