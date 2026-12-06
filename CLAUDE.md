@@ -1559,13 +1559,40 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   `seo.hidden` removed from the About page (id 116970094676); "About" added to the main menu (now: Cat curfew
   checker, Cat enclosures, Cat trees, About, Contact). **No person's name goes on the About page.**
 
+### 6 Dec 2026 — Audit fixes, third batch (on `dev`, NOT live)
+- **Product details for search engines:** `sections/cat-product.liquid` now writes its own Product data
+  (was Shopify's automatic block) with delivery cost by state, dispatch and transit days, and, on the
+  enclosure layout only, "change-of-mind returns not accepted". The values are section settings under
+  "Search engine details"; **keep them in step with the shipping and returns policies**. The indoor layout
+  says nothing about returns until the owner decides that policy. Checked on the preview: valid data on an
+  enclosure and a cat tree.
+- **New page "Cat containment laws in Australia, state by state"**, handle `cat-containment-laws-australia`,
+  id 116970618964, template `council-cat`, published but hidden with `seo.hidden` = 1. Written by the
+  generator from the `states` notes in `tools/councils.json` (seven states and territories; the Northern
+  Territory is named as not yet covered because no territory-wide official source was found). Linked from
+  the "rules by state" row as "All states: the law". **At go-live: merge, then remove `seo.hidden`.**
+- **Facts re-checked on official pages (6 Dec):**
+  - WA: the Cat Amendment (Local Laws) Act 2026 (No. 28 of 2026) got Royal Assent on 30 Nov 2026 and
+    commenced 1 Dec 2026 (parliament.wa.gov.au progress page, legislation.wa.gov.au commencement table,
+    WA Government statement of 26 Nov). Councils must still consult and make their own local law. The WA
+    note in `councils.json` is updated. Fremantle's page had said it would wait for this Act: re-check it.
+  - Maribyrnong: 7pm to 7am, start date 1 July 2026 (council news item of 29 May 2026). Added.
+  - Wyndham: page unchanged, still "not enforcing the new curfew until December 2026", no exact date.
+  - Tasmania: no statewide containment (already in the data). NT: only council by-laws found (Darwin
+    by-laws 47, 48, 52; Alice Springs), no territory-wide source, so nothing is stated for the NT.
+- **Gotcha: Shopify theme files are limited to 256 KB.** `snippets/cat-council-article.liquid` hit the limit,
+  so state guides and the national page moved to `snippets/cat-guide-article.liquid`. The council file is
+  now about 224 KB with 52 councils: **before adding many more councils, split it** (for example by state).
+  Theme Check reports this as an error (MaxFileSize); Shopify would silently reject the file.
+
 ### Open items
-- **Owner:** decide what happens to the PC pages
+- **Owner:** say "merge it to main" for the product search details and the laws page; decide what happens
+  to the PC pages
   (leave unlinked, link again, or move to their own domain); decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
   GST on top of its prices; shipping cost of the climbing net (`V528-CAT-CLIMBING-NET-134697`).
-- Audit fixes not started: product delivery / returns markup, collection breadcrumb and list markup,
-  descriptions for contact and policy pages, social sharing image, "cat containment laws by state" page.
+- Audit fixes not started: collection breadcrumb and list markup, descriptions for contact and policy
+  pages, social sharing image, fines page, catio cost guide. Split the council article file before adding councils.
 - Re-check the sitemap index on 7 Dec, then the owner resubmits it in Search Console.
 - Remote postcodes inside the free states are still a loss risk (flat free rate by state).
 - Sales channels (Facebook & Instagram, Google & YouTube) are not installed. Roof cover is still Draft.

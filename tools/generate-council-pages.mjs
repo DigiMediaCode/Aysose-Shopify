@@ -307,10 +307,10 @@ ${more}`;
 ${covered.map((code) => `  <div><dt><a href="#${code.toLowerCase()}">${esc(STATE_NAMES[code])}</a></dt><dd>${esc(NATIONAL_SHORT[code])}.</dd></div>`).join('\n')}
 </dl>
 ${covered.map(block).join('\n')}
-<h2>Curfew or containment: what is the difference?</h2>
-<p>Councils use both words. A curfew usually means set hours, most often overnight, when a cat must be on its owner's property. Containment usually means at all times. Either way the rule is about the cat staying on your property, not about locking it in a room: a secure yard, a <a href="{{ routes.collections_url }}/catios">cat enclosure</a> or a harness and lead can all meet it where the council allows.</p>
 <h2>Northern Territory</h2>
 <p>Not listed yet. We have only read council by-laws there (for example the City of Darwin's), not a territory-wide source, so we do not state a territory rule.</p>
+<h2>Curfew or containment: what is the difference?</h2>
+<p>Councils use both words. A curfew usually means set hours, most often overnight, when a cat must be on its owner's property. Containment usually means at all times. Either way the rule is about the cat staying on your property, not about locking it in a room: a secure yard, a <a href="{{ routes.collections_url }}/catios">cat enclosure</a> or a harness and lead can all meet it where the council allows.</p>
 <h2>Find your council</h2>
 <p>The law above only tells you who makes the rule. To see whether your own council has one, and its hours and start date, use the <a href="{{ routes.root_url }}">council checker</a>.</p>
 <p class="cat-check__source">Checked ${esc(data.checked)} against the legislation and government pages linked above. Laws change, so confirm with the official source before relying on this summary. It is general information, not legal advice.</p>`;
