@@ -1,0 +1,34 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://aysose.com/#organization",
+      "name": "AYSOSE",
+      "url": "https://aysose.com/",
+      "logo": "https://aysose.com/cdn/shop/files/aysose-dusk-logo.png?v=1796472909&width=500",
+      "email": "support@aysose.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Campbelltown",
+        "addressRegion": "NSW",
+        "addressCountry": "AU"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "ABN",
+        "value": "88 998 902 729"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://aysose.com/#website",
+      "url": "https://aysose.com/",
+      "name": "Aysose",
+      "publisher": {
+        "@id": "https://aysose.com/#organization"
+      },
+      "inLanguage": "en-AU"
+    }
+  ]
+}

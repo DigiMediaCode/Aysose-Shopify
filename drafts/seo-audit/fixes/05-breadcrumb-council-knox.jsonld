@@ -1,0 +1,24 @@
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://aysose.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Cat curfew rules in Victoria",
+      "item": "https://aysose.com/pages/cat-curfew-victoria"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Knox cat curfew",
+      "item": "https://aysose.com/pages/cat-curfew-knox"
+    }
+  ]
+}

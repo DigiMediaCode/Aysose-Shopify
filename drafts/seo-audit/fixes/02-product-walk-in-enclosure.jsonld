@@ -1,0 +1,126 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://aysose.com/products/walk-in-cat-enclosure-wooden-catio-266cm#product",
+  "name": "Walk-In Cat Enclosure 2.66 m x 1.9 m, Wooden Catio with Platforms and Ramps",
+  "url": "https://aysose.com/products/walk-in-cat-enclosure-wooden-catio-266cm",
+  "sku": "V1060-DCT2441",
+  "gtin": "9361329002153",
+  "brand": {
+    "@type": "Brand",
+    "name": "Samland"
+  },
+  "category": "Cat enclosures",
+  "image": [
+    "https://aysose.com/cdn/shop/files/V1060-DCT2441-00.webp?v=1796460486&width=1920"
+  ],
+  "description": "A walk-in outdoor cat enclosure, 266 cm long, 190 cm wide, 187 cm high, with 5 jumping platforms, 2 ramps and 2 enclosed sleeping houses. Solid wood frame, wire mesh panels, removable waterproof roof cover.",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://aysose.com/products/walk-in-cat-enclosure-wooden-catio-266cm?variant=48889990578260",
+    "price": "1299.00",
+    "priceCurrency": "AUD",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+      "@id": "https://aysose.com/#organization"
+    },
+    "shippingDetails": [
+      {
+        "@type": "OfferShippingDetails",
+        "name": "Free delivery",
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": 0,
+          "currency": "AUD"
+        },
+        "shippingDestination": [
+          {
+            "@type": "DefinedRegion",
+            "addressCountry": "AU",
+            "addressRegion": "NSW"
+          },
+          {
+            "@type": "DefinedRegion",
+            "addressCountry": "AU",
+            "addressRegion": "VIC"
+          },
+          {
+            "@type": "DefinedRegion",
+            "addressCountry": "AU",
+            "addressRegion": "ACT"
+          },
+          {
+            "@type": "DefinedRegion",
+            "addressCountry": "AU",
+            "addressRegion": "QLD"
+          },
+          {
+            "@type": "DefinedRegion",
+            "addressCountry": "AU",
+            "addressRegion": "SA"
+          },
+          {
+            "@type": "DefinedRegion",
+            "addressCountry": "AU",
+            "addressRegion": "TAS"
+          }
+        ],
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 2,
+            "unitCode": "DAY"
+          },
+          "transitTime": {
+            "@type": "QuantitativeValue",
+            "maxValue": 7,
+            "unitCode": "DAY"
+          }
+        }
+      },
+      {
+        "@type": "OfferShippingDetails",
+        "name": "Delivery to WA and NT",
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": 149,
+          "currency": "AUD"
+        },
+        "shippingDestination": [
+          {
+            "@type": "DefinedRegion",
+            "addressCountry": "AU",
+            "addressRegion": "WA"
+          },
+          {
+            "@type": "DefinedRegion",
+            "addressCountry": "AU",
+            "addressRegion": "NT"
+          }
+        ],
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 2,
+            "unitCode": "DAY"
+          },
+          "transitTime": {
+            "@type": "QuantitativeValue",
+            "maxValue": 7,
+            "unitCode": "DAY"
+          }
+        }
+      }
+    ],
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "AU",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+      "merchantReturnLink": "https://aysose.com/policies/refund-policy"
+    }
+  }
+}

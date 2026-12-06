@@ -17,8 +17,7 @@
         "a1": {
           "type": "line",
           "settings": {
-            "text": "52 councils checked against council websites",
-            "link": "shopify://pages/cat-curfew-checker"
+            "text": "52 councils checked against council websites"
           }
         },
         "a2": {

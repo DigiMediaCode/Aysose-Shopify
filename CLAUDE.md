@@ -1473,10 +1473,46 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   homepage load, one main heading, descriptions present, no sideways scroll, no script errors.
 - NSW and WA guides are thin (2 councils each); more verified councils there would strengthen them.
 
+### 6 Dec 2026 — State guides LIVE; full SEO audit (score 65 / 100)
+- **Owner said "go ahead, merge it to main and run the full audit".** `dev` merged to `main` (commit d9eb60b):
+  five state guides, council-page links to the enclosures and state guides, "by state" row on the checker.
+  `seo.hidden` removed from the five state pages. Main theme sync confirmed (`snippets/cat-state-links.liquid`).
+- **Audit:** 91 live pages crawled, nine specialist checks with the installed SEO skills. Report in
+  `drafts/seo-audit/REPORT.md`, detail in `drafts/seo-audit/findings/`, ready-made markup and a title /
+  description sheet in `drafts/seo-audit/fixes/` (review before use; some rows are marked TO CONFIRM).
+  Scores: technical 68, content 66, on-page 64, structured data 62, speed 52 (lab), AI search 66, images 72.
+  No Search Console, volume or backlink data was available; backlink and agent-readiness checks not run.
+- **Main findings:** (1) sitemap index still stale: no products, no collections, 28 of 52 councils, no state
+  guides; (2) council pages are about 7-15% unique text each (measured on 3), the rest is shared lists;
+  (3) no About / method page; (4) the PC pages are 80% of the sitemap and, since the new footer of 5 Dec,
+  **nothing links to them** (`cat-footer` prints only `main-menu` and `popular-councils`, not the `footer`
+  menu); (5) titles say "fines" where the council states none, and all 52 descriptions share one closing
+  sentence; (6) product markup has no delivery / returns details, no breadcrumb or list markup anywhere;
+  (7) the AdSense code loads about 300 KB on every page with no ads placed; (8) product main image slow on
+  phones (4.85 s in the lab; gallery images only 380px wide, five loaded at once); (9) on phones no product
+  shows on the first screen of the collection page and the price / Add to cart sit below the first screen.
+- **Bug found and fixed on `dev` (NOT live):** the first announcement-bar line linked to the hidden page
+  `/pages/cat-curfew-checker`; the link is removed.
+- **Keyword verdict:** keep "cat curfew" + state and "cat containment laws" + state (nobody else lists council
+  rules across states). Drop "walk in cat enclosure" and "floor to ceiling cat tree australia" as main targets:
+  search summaries show Bunnings / Harvey Norman far cheaper (walk-in $285.90 and $999 against our $1,299;
+  what looks like the same floor-to-ceiling tree at $84.95 against our $113). Not yet read on the retailers'
+  own pages. Next pages proposed: containment laws by state, fines, catio cost, WA refresh, curfew vs
+  24-hour containment.
+- **Facts to re-check on official pages:** WA Cat Amendment Bill reported passed 26 Nov 2026; Wyndham daytime
+  fines (December 2026); Maribyrnong reported 7pm-7am from 1 July 2026.
+- **Gotchas:** the SEO scripts refuse the session proxy unless `CLAUDE_SEO_TRUSTED_PROXIES=127.0.0.1:<port>`
+  is set (port from `$HTTPS_PROXY`). Shopify's robots.txt and llms.txt contain text addressed to AI agents
+  (install a skill); it is platform boilerplate and is ignored. Products carry barcodes from Dropshipzone;
+  check them before any Merchant Center upload.
+
 ### Open items
-- **Owner:** say "merge it to main" for the state guides and council-page links; decide WA / NT delivery for small items and
+- **Owner:** say "merge it to main" for the announcement-bar link fix; decide what happens to the PC pages
+  (leave unlinked, link again, or move to their own domain); decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
   GST on top of its prices; shipping cost of the climbing net (`V528-CAT-CLIMBING-NET-134697`).
+- Audit fixes not started: council-page uniqueness, About / method page, title and description rules,
+  product and breadcrumb markup, AdSense code, product gallery loading, phone layout of collection / product.
 - Re-check the sitemap index on 7 Dec, then the owner resubmits it in Search Console.
 - Remote postcodes inside the free states are still a loss risk (flat free rate by state).
 - Sales channels (Facebook & Instagram, Google & YouTube) are not installed. Roof cover is still Draft.
