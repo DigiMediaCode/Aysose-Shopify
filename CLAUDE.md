@@ -1399,14 +1399,64 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   check cost against retail, keep only the ones with margin, then rewrite titles / descriptions and build
   the collection.
 
+### 6 Dec 2026 — Eight indoor products listed; SEO audit; target keywords
+- **Owner pushed the 8 shortlisted products.** All arrived Active with supplier text, a "was" price, tax off
+  and vendor "Aysose". Fixed on all 8: new titles, handles, descriptions (facts from the supplier text only,
+  Dropshipzone tracking images kept), search titles / descriptions, vendor CARLA HOME on the six V178 items,
+  "was" prices removed, tax on, template `indoor`. Prices left at the app's 45% rule.
+  | SKU | Product id | Handle | Price | Cost |
+  |---|---|---|---|---|
+  | V178-36385 | 10507133190228 | `cat-tree-180cm-two-condos-beige` | $172 | $119 |
+  | V178-36388 | 10507133124692 | `floor-to-ceiling-cat-tree-230-286cm-grey` | $113 | $78 |
+  | V178-36382 | 10507133222996 | `cat-tree-141cm-ladder-hammock-condo-beige` | $172 | $119 |
+  | V178-36377 | 10507133288532 | `cat-tree-120cm-condo-hammock` | $131 | $91 |
+  | V178-36585 | 10507133059156 | `indoor-cat-cage-3-tier-playpen-black` | $123 | $85.46 |
+  | V178-36529 | 10507133026388 | `enclosed-cat-litter-box-with-drawer-grey` | $85 | $58.95 |
+  | V528-CAT-STAIRS-3-262026 | 10507133354068 | `wall-mounted-cat-climbing-shelf-solid-wood` | $68 | $47.48 |
+  | V528-CAT-CLIMBING-NET-134697 | 10507133091924 | `wooden-cat-climbing-frame-with-net-and-hammock` | $65 | $45.24 (DRAFT) |
+- Dropshipzone's public catalogue marks seven as free shipping; the climbing net is not ("limited free
+  shipping"), so it is **Draft** until its shipping cost is known. Margin on the others after GST and fees is
+  about $13 (wall shelf) to $35 (the two $172 trees), if Dropshipzone prices include GST.
+- The wall shelf and climbing net are priced above the supplier's RRP ($67.90 and $63.34). The cage's size
+  (111 x 111 x 75 cm for three tiers) is the supplier's figure and looks doubtful; the listing says so.
+- **Collection "Cat trees and indoor furniture"**, handle `cat-trees`, id 308868939860, manual, all 8 products,
+  on Online Store. Main menu: Cat curfew checker, Cat enclosures, Cat trees, Contact.
+- `templates/product.indoor.json` on `dev` (NOT live): small line "For indoor cats", breadcrumb and "More"
+  row use `cat-trees`, measuring note without the enclosure wording. Until it is merged the live site shows
+  these products on the enclosure layout ("Outdoor cat enclosure", "More cat enclosures").
+- **Open decisions:** WA / NT customers are charged $149 delivery on every order, including a $68 shelf;
+  the returns policy only covers change of mind for enclosures.
+- **No SEO skills are installed** (checked the skill list and the Shopify connector's skills). Audit done by
+  hand on 11 live pages at 380px. Good: every page 200, one canonical each, descriptions on home / council /
+  product / collection pages, Product and FAQ structured data, gallery images have alt text, pages load in
+  about 1.5 s. Problems: (1) sitemap index is a stale copy (no products, only the "Home page" collection, 28
+  of 52 council pages) although the product sub-file is current; re-check in a day, then resubmit;
+  (2) no social sharing image on home, collection and council pages; (3) collections and council pages
+  have no breadcrumb / list structured data; (4) contact and policy pages have no description; (5) two main
+  headings on the homepage (known); (6) council pages mention enclosures but do not link to the collection;
+  (7) the cat pages and 124 PC pages share one domain; (8) the "Home page" collection was public, now hidden
+  from search with `seo.hidden`.
+- **Gotcha:** `productUpdate` with `seo: {title}` alone wipes the search description. Always send both.
+- **Target keywords (Google Australia suggestions; no volumes available):** "cat curfew" + state and council
+  (homepage and council pages), "cat containment laws" + state, "outdoor cat enclosure" / "cat enclosures
+  australia" (`catios`), "walk in cat enclosure" (the $1,299 enclosure), "floor to ceiling cat tree
+  australia" (that product).
+- **On-page done (live, store data):** `catios` renamed "Outdoor cat enclosures" with a new search title and
+  text; search titles on `cat-trees`, the large walk-in enclosure and the floor-to-ceiling tree.
+- **Proposed next, not built:** state pages ("Cat curfew in Victoria" etc.) from `tools/councils.json`; a link
+  from each council page to the enclosures; breadcrumb structured data; a buying guide for enclosures.
+- **Off-page plan given to the owner (white-hat, his actions):** Google Business Profile is not suitable (no
+  shopfront); Bing Webmaster Tools; Pinterest and Facebook cat-owner groups with the checker; emailing council
+  facts to local news / community pages when a curfew starts; asking councils and rescue groups to list the
+  checker as a resource. No bought links.
+
 ### Open items
-- **Owner:** one real checkout test for a NSW and a WA address (expect Free / $149 only); change "28" to
-  "52" in the homepage meta description (Online Store -> Preferences); resubmit the sitemap; whether
-  Dropshipzone adds GST on top of its listed prices (decides $799 or $849 for the second enclosure).
+- **Owner:** say "merge it to main" for the indoor product layout; decide WA / NT delivery for small items and
+  change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
+  GST on top of its prices; shipping cost of the climbing net (`V528-CAT-CLIMBING-NET-134697`).
+- Re-check the sitemap index on 7 Dec, then the owner resubmits it in Search Console.
 - Remote postcodes inside the free states are still a loss risk (flat free rate by state).
-- Sales channels (Facebook & Instagram, Google & YouTube) are not installed; products are on Online Store
-  and Shop only. Roof cover is still Draft.
-- More products from Dropshipzone local stock (owner sends searches as PDF).
+- Sales channels (Facebook & Instagram, Google & YouTube) are not installed. Roof cover is still Draft.
 - Re-check the dated council facts (Wyndham, Banyule, Frankston, Manningham, Merri-bek, Boroondara).
-- Watch Search Console → Performance for the PC pages; AdSense review still pending.
+- Watch Search Console -> Performance for the PC pages; AdSense review still pending.
 - Parked: activewear, DSers, and all earlier niche ideas above.
