@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "cat-page",
+      "settings": {
+        "eyebrow": "Buying guide",
+        "button_label": "Check your council"
+      }
+    }
+  },
+  "order": ["main"]
+}
