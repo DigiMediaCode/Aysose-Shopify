@@ -1382,6 +1382,23 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   one main heading each, no sideways scroll, no script errors. Contact form sending and add-to-cart were
   not submitted from here.
 
+### 6 Dec 2026 — More products: shortlist from Dropshipzone's public catalogue (nothing added yet)
+- **Owner asked for more products.** Products can only enter Shopify through his Dropshipzone app; from here
+  the public catalogue can be read without login at
+  `https://www.dropshipzone.com.au/api/front/end/products?limit=80&keywords=<words>` (fields: sku, title,
+  stock_qty, is_direct_import, limited_au_free_shipping). **Wholesale prices are not in it.**
+- **Direction recommended:** a second collection, "Indoor climbing and rest" for cats kept in at night,
+  avoiding i.Pet and YES4PETS (sold by Bunnings / Kmart marketplaces at or near wholesale). Samland has no
+  other cat products than the ones already checked.
+- **Shortlist given to the owner to push (all Australian stock, free AU shipping unless noted):**
+  CARLA HOME `V178-36385` (180cm tree, dual condos), `V178-36388` (floor-to-ceiling tree, grey),
+  `V178-36382` (141cm tree with ladder), `V178-36377` (120cm tree), `V178-36585` (3-tier indoor cat cage),
+  `V178-36529` (enclosed litter box with drawer); `V528-CAT-STAIRS-3-262026` (wall-mounted solid wood
+  climbing rack), `V528-CAT-CLIMBING-NET-134697` (wooden climbing frame with net).
+- **After he pushes:** set each to Draft at once (the app publishes Active with the RRP as a "was" price),
+  check cost against retail, keep only the ones with margin, then rewrite titles / descriptions and build
+  the collection.
+
 ### Open items
 - **Owner:** one real checkout test for a NSW and a WA address (expect Free / $149 only); change "28" to
   "52" in the homepage meta description (Online Store -> Preferences); resubmit the sitemap; whether
