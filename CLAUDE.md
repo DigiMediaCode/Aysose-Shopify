@@ -1585,9 +1585,18 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   now about 224 KB with 52 councils: **before adding many more councils, split it** (for example by state).
   Theme Check reports this as an error (MaxFileSize); Shopify would silently reject the file.
 
+### 6 Dec 2026 — LIVE: product search details, national laws page, WA and Maribyrnong updates
+- **Owner said "go ahead, merge it to main".** `dev` merged to `main` (commit bd22081). Sync to the live theme
+  confirmed (`snippets/cat-guide-article.liquid` present) before `seo.hidden` was removed from the laws page
+  (id 116970618964).
+- **Verified on aysose.com at 380px:** laws page, WA guide (new Act), Maribyrnong (start date), Knox and
+  the homepage load with no sideways scroll or script errors; the "rules by state" row shows "All states:
+  the law"; product data on an enclosure and a cat tree is valid with delivery details.
+- **Gotcha:** the GitHub sync took about a minute; a theme file read straight after the push showed the old
+  files. Read the files back before changing store data that depends on them.
+
 ### Open items
-- **Owner:** say "merge it to main" for the product search details and the laws page; decide what happens
-  to the PC pages
+- **Owner:** decide what happens to the PC pages
   (leave unlinked, link again, or move to their own domain); decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
   GST on top of its prices; shipping cost of the climbing net (`V528-CAT-CLIMBING-NET-134697`).
