@@ -121,7 +121,7 @@ ${
 ${comply}
 <ul class="cat-check__ways">
   <li><strong>Indoors.</strong> The simplest way, especially overnight.</li>
-  <li><strong>A cat enclosure or catio.</strong> A roofed, meshed outdoor space the cat cannot climb out of, free-standing or against the house. <a href="/collections/catios">See walk-in cat enclosures</a>.</li>
+  <li><strong>A cat enclosure or catio.</strong> A roofed, meshed outdoor space the cat cannot climb out of, free-standing or against the house. <a href="{{ routes.collections_url }}/catios">See walk-in cat enclosures</a>.</li>
   <li><strong>A window box or balcony netting.</strong> Fresh air without access to the street, useful for units and rentals.</li>
   <li><strong>Cat-proof fencing.</strong> Rollers or angled netting on top of an existing fence.</li>
   <li><strong>A harness and lead.</strong> Supervised time outside, where the council allows it.</li>
@@ -186,7 +186,7 @@ ${dated.map((council) => `  <li><strong><a href="/pages/${handleFor(council)}">$
 <h2>Council not on the list?</h2>
 <p>We only list a council after reading its own website, so this is not every council in ${esc(state)}. If yours is missing, search its website for &ldquo;cat curfew&rdquo; or &ldquo;cat containment&rdquo;, or <a href="/pages/contact">tell us</a> and we will check it.</p>
 <h2>Keeping a cat at home</h2>
-<p>Most owners manage with the cat indoors overnight and somewhere to climb and scratch, such as a <a href="/collections/cat-trees">cat tree</a>. For outdoor time that stays on your property, councils point to <a href="/collections/catios">cat enclosures</a>, cat-proof fencing or a harness and lead.</p>
+<p>Most owners manage with the cat indoors overnight and somewhere to climb and scratch, such as a <a href="{{ routes.collections_url }}/cat-trees">cat tree</a>. For outdoor time that stays on your property, councils point to <a href="{{ routes.collections_url }}/catios">cat enclosures</a>, cat-proof fencing or a harness and lead.</p>
 <p class="cat-check__source">Checked ${esc(data.checked)} against each council's own page. Councils change these rules, so confirm on the council's page before relying on this summary. It is general information, not legal advice.</p>`;
 }
 
