@@ -311,9 +311,40 @@ ${covered.map(block).join('\n')}
 <p>Not listed yet. We have only read council by-laws there (for example the City of Darwin's), not a territory-wide source, so we do not state a territory rule.</p>
 <h2>Curfew or containment: what is the difference?</h2>
 <p>Councils use both words. A curfew usually means set hours, most often overnight, when a cat must be on its owner's property. Containment usually means at all times. Either way the rule is about the cat staying on your property, not about locking it in a room: a secure yard, a <a href="{{ routes.collections_url }}/catios">cat enclosure</a> or a harness and lead can all meet it where the council allows.</p>
+<h2>Fines</h2>
+<p>Fines are set by each council or Act. See <a href="/pages/cat-curfew-fines-australia">the fines councils actually state</a>.</p>
 <h2>Find your council</h2>
 <p>The law above only tells you who makes the rule. To see whether your own council has one, and its hours and start date, use the <a href="{{ routes.root_url }}">council checker</a>.</p>
 <p class="cat-check__source">Checked ${esc(data.checked)} against the legislation and government pages linked above. Laws change, so confirm with the official source before relying on this summary. It is general information, not legal advice.</p>`;
+}
+
+// ---- Fines page: only the fines a council or Act actually states, each with its source. ----
+const FINES_HANDLE = 'cat-curfew-fines-australia';
+function finesArticle() {
+  const withFine = councils.filter((council) => council.fine);
+  const withRule = councils.filter((council) => council.rule !== 'none');
+  const vic = data.states?.VIC;
+  return `${crumbs([['Cat curfew checker', '/'], ['Cat curfew fines', null]])}
+<p class="cat-check__eyebrow">Australia &middot; ${withFine.length} councils state a fine</p>
+<h1 class="cat-check__title">Cat curfew fines in Australia</h1>
+<div class="cat-check__answer cat-check__answer--partial">
+  <span class="cat-check__answer-label">What is the fine for breaking a cat curfew?</span>
+  <strong>It depends on the council</strong>
+  <p>There is no single fine. Of the ${withRule.length} councils we have checked that have a cat curfew or containment rule, ${withFine.length} state a fine on the page we read. The rest do not give an amount, and several say they start with education or a warning.</p>
+</div>
+<h2>Fines councils state</h2>
+<dl class="cat-check__facts">
+${withFine.map((council) => `  <div><dt><a href="/pages/${handleFor(council)}">${esc(council.short_name)}</a> (${esc(council.state)})</dt><dd>${esc(sentence(council.fine))} <a href="${esc(council.source_url)}" rel="noopener" target="_blank">Council source</a>, checked ${esc(council.checked)}.</dd></div>`).join('\n')}
+</dl>
+${vic?.text ? `<h2>Victoria: what the Act allows</h2>
+<p>${esc(vic.text)}${vic.source_url ? ` <a href="${esc(vic.source_url)}" rel="noopener" target="_blank">Official source</a>.` : ''}</p>` : ''}
+<h2>Why most pages give no amount</h2>
+<p>Many councils describe the rule but not the penalty, or say only that an infringement may be issued. Where a council's page gives no amount, our page for that council says &ldquo;not stated&rdquo; instead of guessing. Amounts also change, usually each July, so check the council's page before relying on a figure here.</p>
+<h2>Other costs councils mention</h2>
+<p>Some councils say a roaming cat can be trapped or impounded, and that the owner pays a release fee to collect it. Some also fine separately for an unregistered cat. These are on the individual council pages where the council states them.</p>
+<h2>Check your own council</h2>
+<p>Use the <a href="{{ routes.root_url }}">council checker</a> to see your council's rule, hours and source, or read <a href="/pages/${NATIONAL_HANDLE}">what each state's law says</a>.</p>
+<p class="cat-check__source">Checked ${esc(data.checked)} against each council's own page. It is general information, not legal advice.</p>`;
 }
 
 function stateDescription(code) {
@@ -339,6 +370,8 @@ for (const code of Object.keys(STATE_HUBS)) {
   stateLinks += `<a href="/pages/${stateHandle(code)}">${esc(STATE_NAMES[code])}</a>\n`;
 }
 guides += `{%- when '${NATIONAL_HANDLE}' -%}\n${nationalArticle()}\n`;
+guides += `{%- when '${FINES_HANDLE}' -%}\n${finesArticle()}\n`;
+meta += `{%- when '${FINES_HANDLE}' -%}Cat curfew fines differ by council. See the fines Australian councils actually state on their own pages, with sources, and why most give no amount.\n`;
 guides += '{%- endcase -%}\n';
 meta += `{%- when '${NATIONAL_HANDLE}' -%}There is no national cat curfew in Australia. See what each state and territory's law says about keeping cats contained, with official sources. Checked ${plain(data.checked)}.\n`;
 stateLinks += `<a href="/pages/${NATIONAL_HANDLE}">All states: the law</a>\n`;
@@ -371,5 +404,6 @@ for (const code of Object.keys(STATE_HUBS)) {
   pages.push({ title: `Cat curfew in ${STATE_NAMES[code]}: rules by council`, handle: stateHandle(code) });
 }
 pages.push({ title: 'Cat containment laws in Australia, state by state', handle: NATIONAL_HANDLE });
+pages.push({ title: 'Cat curfew fines in Australia: what councils state', handle: FINES_HANDLE });
 writeFileSync(join(root, 'tools/council-pages.json'), `${JSON.stringify(pages, null, 2)}\n`);
 console.log(`${councils.length} councils written.`);

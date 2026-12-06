@@ -73,6 +73,17 @@
   {%- endif -%}
 {%- endif -%}
 
+{%- comment -%}
+  Aysose: policy pages and the all-products page have no description field in Shopify admin.
+{%- endcomment -%}
+{%- if page_description == blank -%}
+  {%- if request.page_type == 'policy' -%}
+    {%- capture page_description -%}{{ page_title | split: ' – ' | first }} for {{ shop.name }}, an Australian online store for cat enclosures and indoor cat furniture. Read the full policy before you order.{%- endcapture -%}
+  {%- elsif request.page_type == 'collection' and collection.handle == 'all' -%}
+    {%- capture page_description -%}Every product at {{ shop.name }}: outdoor cat enclosures, cat trees and indoor cat furniture, shipped from Australian stock.{%- endcapture -%}
+  {%- endif -%}
+{%- endif -%}
+
 {%- liquid
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
@@ -125,6 +136,20 @@
   <meta
     property="og:image:height"
     content="{{ page_image.height }}"
+  >
+{%- elsif template.suffix != 'gpu-check' and template.suffix != 'pc-checker' -%}
+  {%- comment -%} Aysose: pages without a picture of their own share the store's card. {%- endcomment -%}
+  <meta
+    property="og:image"
+    content="https:{{ 'aysose-share.png' | asset_url }}"
+  >
+  <meta
+    property="og:image:width"
+    content="1200"
+  >
+  <meta
+    property="og:image:height"
+    content="630"
   >
 {%- endif -%}
 
