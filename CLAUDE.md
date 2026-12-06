@@ -1595,13 +1595,36 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - **Gotcha:** the GitHub sync took about a minute; a theme file read straight after the push showed the old
   files. Read the files back before changing store data that depends on them.
 
+### 6 Dec 2026 — Audit fixes, fourth batch (on `dev`, NOT live)
+- **Sharing image:** `assets/aysose-share.png` (1200 x 630, Dusk and "Does your council have a cat curfew?").
+  `snippets/meta-tags.liquid` uses it when a page has no image of its own (homepage, council pages,
+  collections, policies). Product pages keep their own photo; the PC pages are left out.
+- **Descriptions:** policy pages and `/collections/all` now get a search description from
+  `meta-tags.liquid`; the contact page (id 115927842900) has one set in the store.
+- **Collection pages:** breadcrumb and product list structured data in `sections/cat-collection.liquid`.
+- **Fines page:** "Cat curfew fines in Australia: what councils state", handle `cat-curfew-fines-australia`,
+  id 116971602004, template `council-cat`, written by the generator (`finesArticle()`) from the seven
+  councils whose own page states a fine. Linked from the national laws page. Hidden with `seo.hidden` = 1.
+- **Catio cost guide:** "How much does a catio cost in Australia?", handle `catio-cost-australia`,
+  id 116971634772, new template `page.cat-guide.json` (same section as About, eyebrow "Buying guide").
+  The text is the page's own content (copy in `drafts/guides/catio-cost.html`). Hidden with `seo.hidden` = 1,
+  not in any menu. **Only prices read on the seller's own page on 6 Dec are printed:** Catnets (netted
+  enclosures $260-1,120, tunnel $189, netting), Rabs Direct (wooden 180cm $649), Oscillot (fence rollers),
+  and our own two enclosures. Harvey Norman, Bunnings, Kmart, Amazon and Somerzby blocked reading, so their
+  prices are left out and the page says so. **The prices will go stale: re-read the three sources monthly,
+  and change the page if our own prices or delivery terms change.**
+- Checked on the `dev` preview at 380px: homepage, fines page, laws page, collection, a council page, a
+  policy page and the cost guide. One main heading each (two on the homepage, known), valid structured
+  data, sharing image present, no sideways scroll. Theme Check 50.
+- **At go-live: merge `dev` to `main`, confirm the sync, then remove `seo.hidden` from the fines page and
+  the cost guide** and link the cost guide from the enclosures collection or the menu.
+
 ### Open items
 - **Owner:** decide what happens to the PC pages
   (leave unlinked, link again, or move to their own domain); decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
   GST on top of its prices; shipping cost of the climbing net (`V528-CAT-CLIMBING-NET-134697`).
-- Audit fixes not started: collection breadcrumb and list markup, descriptions for contact and policy
-  pages, social sharing image, fines page, catio cost guide. Split the council article file before adding councils.
+- Split the council article file before adding councils. Re-read the cost guide's price sources monthly.
 - Re-check the sitemap index on 7 Dec, then the owner resubmits it in Search Console.
 - Remote postcodes inside the free states are still a loss risk (flat free rate by state).
 - Sales channels (Facebook & Instagram, Google & YouTube) are not installed. Roof cover is still Draft.
