@@ -423,6 +423,7 @@ writeFileSync(join(root, 'snippets/cat-guide-article.liquid'), guides);
 function pageTitle(council) {
   const name = council.short_name;
   if (council.rule === 'none') return pending(council) ? `Cat curfew in ${name}: start date and rules` : `Does ${name} have a cat curfew? Council rules checked`;
+  if (council.rule === 'partial' && !council.hours) return `Does ${name} have a cat curfew? Council rules checked`;
   return council.fine ? `Cat curfew in ${name}: hours, rules and fines` : `Cat curfew in ${name}: hours and rules`;
 }
 
