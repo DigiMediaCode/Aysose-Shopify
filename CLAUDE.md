@@ -1506,8 +1506,30 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   (install a skill); it is platform boilerplate and is ignored. Products carry barcodes from Dropshipzone;
   check them before any Merchant Center upload.
 
+### 6 Dec 2026 — Audit fixes, first batch (link fix LIVE; council-page rewrite on `dev`, NOT live)
+- **Owner said "go ahead, merge it to main and start the fixes".** The announcement-bar link fix is on `main`
+  (commit 3f1adde).
+- **On `dev` only:**
+  - Council and state pages no longer repeat the full 52-council list (the finder only shows on the main
+    checker). Knox went from about 810 words to about 430, so the council's own facts are a much larger share.
+  - Each council page gains a breadcrumb (Cat curfew checker > State > Council), the same trail as
+    BreadcrumbList structured data, and "Other <State> councils with the same rule" (up to six links).
+    State guides gain the breadcrumb too.
+  - Search descriptions are written per council from what its page really has (no shared closing sentence;
+    "the fine" is only mentioned when the council states one). Most are under 160 characters.
+  - `tools/councils.json` accepts optional `summary`, `hours_short` and `since_short` per council. Used for
+    Wyndham so its answer says daytime fines start in December 2026 and the state guide line reads cleanly.
+  - Product gallery: first photo loads with priority, the rest load lazily.
+  - `tools/council-pages.json` now holds honest page titles ("... hours, rules and fines" only where a fine
+    is stated). **The 45 changed titles are store data and have NOT been applied yet** (owner's yes needed).
+- Checked on the `dev` preview at 380px: Knox, Victoria, ACT, homepage, the walk-in enclosure. One main
+  heading each, valid breadcrumb data, no sideways scroll, no script errors. Theme Check 50.
+- **AdSense code left in place on purpose:** the review requested on 26 Nov is still pending and needs the
+  code on the site. Remove it only if the owner gives up on AdSense or once ads are placed deliberately.
+- **Gotcha:** Theme Check flags a bare `/` link in generated snippets; use `{{ routes.root_url }}`.
+
 ### Open items
-- **Owner:** say "merge it to main" for the announcement-bar link fix; decide what happens to the PC pages
+- **Owner:** say "merge it to main" for the council-page rewrite and yes / no to the 45 page-title changes; decide what happens to the PC pages
   (leave unlinked, link again, or move to their own domain); decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
   GST on top of its prices; shipping cost of the climbing net (`V528-CAT-CLIMBING-NET-134697`).
