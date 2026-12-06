@@ -32,7 +32,10 @@
         "help_button": "Ask a question",
         "help_link": "shopify://pages/contact",
         "help_button_2": "Check your council's cat rule",
-        "help_link_2": "/"
+        "help_link_2": "/",
+        "help_button_3": "How much does a catio cost?",
+        "help_link_3": "shopify://pages/catio-cost-australia",
+        "help_only_3": "catios"
       }
     }
   },

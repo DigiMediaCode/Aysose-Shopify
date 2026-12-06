@@ -165,6 +165,13 @@
                 {{- section.settings.help_button_2 | escape -}}
               </a>
             {% endif %}
+            {% if section.settings.help_button_3 != blank and section.settings.help_link_3 != blank %}
+              {% if section.settings.help_only_3 == blank or section.settings.help_only_3 == collection.handle %}
+                <a href="{{ section.settings.help_link_3 }}">
+                  {{- section.settings.help_button_3 | escape -}}
+                </a>
+              {% endif %}
+            {% endif %}
           </div>
         </aside>
       {% endif %}
@@ -672,6 +679,22 @@
       "type": "url",
       "id": "help_link_2",
       "label": "Second link"
+    },
+    {
+      "type": "text",
+      "id": "help_button_3",
+      "label": "Third link text"
+    },
+    {
+      "type": "url",
+      "id": "help_link_3",
+      "label": "Third link"
+    },
+    {
+      "type": "text",
+      "id": "help_only_3",
+      "label": "Show the third link only on this collection",
+      "info": "The collection's handle, for example catios. Leave empty to show it on every collection."
     }
   ],
   "blocks": [

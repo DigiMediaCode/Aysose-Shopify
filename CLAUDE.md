@@ -1619,6 +1619,13 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - **At go-live: merge `dev` to `main`, confirm the sync, then remove `seo.hidden` from the fines page and
   the cost guide** and link the cost guide from the enclosures collection or the menu.
 
+### 6 Dec 2026 — LIVE: fourth batch (sharing image, fines page, catio cost guide)
+- **Owner said "go ahead, merge it to main".** `dev` merged to `main` (commit 3ee8230); sync to the live
+  theme confirmed before `seo.hidden` was removed from the fines page (id 116971602004) and the cost guide
+  (id 116971634772).
+- The enclosures collection page's help panel has a third link, "How much does a catio cost?" (new section
+  settings "Third link text / Third link / Show the third link only on this collection", set to `catios`).
+
 ### Open items
 - **Owner:** decide what happens to the PC pages
   (leave unlinked, link again, or move to their own domain); decide WA / NT delivery for small items and
