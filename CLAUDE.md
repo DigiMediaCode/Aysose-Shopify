@@ -1450,8 +1450,31 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   facts to local news / community pages when a curfew starts; asking councils and rescue groups to list the
   checker as a resource. No bought links.
 
+### 6 Dec 2026 — SEO skills installed; indoor layout LIVE; state guides built on `dev` (NOT live)
+- **Setup script:** the environment "Aysose Shopify" already has a setup script that installs two SEO skill
+  packs (claude-seo v2.7.1 and geo-seo-claude at a pinned commit) and Chrome DevTools MCP. It had not run
+  because this container was built before the script was added; it runs only when a container is built
+  fresh. Both installers were run by hand in this session and the `seo-*` and `geo-*` skills loaded. A new
+  session gets them automatically. The full skill audit (`seo-audit`) has not been run yet.
+- **Owner said "go ahead, merge it to main":** `templates/product.indoor.json` is live (commit 1fc0a17).
+- **State guides on `dev`:** five pages from the same council data, template `council-cat`:
+  `cat-curfew-victoria` (id 116969341012, 37 councils), `cat-curfew-new-south-wales` (116969373780, 2),
+  `cat-curfew-queensland` (116969406548, 4), `cat-curfew-south-australia` (116969439316, 6),
+  `cat-curfew-western-australia` (116969472084, 2). Each has the state law note with its source, every checked
+  council with rule / hours / start date linking to its page, dates to watch, and links to the two
+  collections. ACT has no guide (its one page covers the territory). Pages are published but hidden with
+  `seo.hidden` = 1 and show only a title on the live theme.
+  **At go-live: merge `dev` to `main`, then remove `seo.hidden` from the five pages.**
+- Also in this build: every council page links to the enclosures collection and to its state guide; the
+  checker shows a "Cat curfew rules by state" row (section setting "Heading above the state guide links").
+- State guides are written by `tools/generate-council-pages.mjs` (`STATE_HUBS` near the top); the snippet
+  `cat-state-links` is generated too.
+- **Checked on the `dev` preview at 380px:** Victoria, Western Australia, a council page (Knox) and the
+  homepage load, one main heading, descriptions present, no sideways scroll, no script errors.
+- NSW and WA guides are thin (2 councils each); more verified councils there would strengthen them.
+
 ### Open items
-- **Owner:** say "merge it to main" for the indoor product layout; decide WA / NT delivery for small items and
+- **Owner:** say "merge it to main" for the state guides and council-page links; decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
   GST on top of its prices; shipping cost of the climbing net (`V528-CAT-CLIMBING-NET-134697`).
 - Re-check the sitemap index on 7 Dec, then the owner resubmits it in Search Console.
