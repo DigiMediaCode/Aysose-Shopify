@@ -1537,13 +1537,31 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   full list), Victoria guide (37 councils, clean Wyndham line), homepage (finder with 52 councils), walk-in
   enclosure (first photo priority, rest lazy). No sideways scroll, no script errors.
 
+### 6 Dec 2026 — Audit fixes, second batch (on `dev`, NOT live)
+- **Collection page on phones:** smaller banner, the Dusk drawing hidden under 750px; the first product
+  now starts at about 560px down the screen (was about 820). Product cards link straight to
+  `/products/<handle>` instead of the `/collections/<x>/products/<handle>` variant.
+- **Product page on phones:** photo area is 5:4 instead of square and thumbnails are smaller; the product
+  name moved up from about 780px to about 600px. Price and Add to cart are still just below the first
+  screen (the buy bar that follows the visitor covers this once they scroll).
+- **About page:** new section `sections/cat-page.liquid` and template `page.cat-info` (plain text page in the
+  store's look; the text is the page's own content, editable in Shopify admin). Page "About Aysose and how
+  we check council cat rules", handle `about`, id 116970094676, published but hidden with `seo.hidden` = 1
+  and not linked from any menu yet. No person is named on it. **At go-live: merge, remove `seo.hidden`,
+  add "About" to the main menu.** The text promises that dated council facts are re-checked around their
+  dates; keep doing that (see the list in Open items).
+- Checked on the `dev` preview at 380px: no sideways scroll, no script errors. Theme Check 50.
+- **Gotcha:** Theme Check warns (ValidScopedCSSClass) when a section uses CSS classes defined in another
+  section's stylesheet; give each section its own styles.
+
 ### Open items
-- **Owner:** decide what happens to the PC pages
+- **Owner:** say "merge it to main" for the phone layout and the About page (and whether to put a name on it);
+  decide what happens to the PC pages
   (leave unlinked, link again, or move to their own domain); decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
   GST on top of its prices; shipping cost of the climbing net (`V528-CAT-CLIMBING-NET-134697`).
-- Audit fixes not started: council-page uniqueness, About / method page, title and description rules,
-  product and breadcrumb markup, AdSense code, product gallery loading, phone layout of collection / product.
+- Audit fixes not started: product delivery / returns markup, collection breadcrumb and list markup,
+  descriptions for contact and policy pages, social sharing image, "cat containment laws by state" page.
 - Re-check the sitemap index on 7 Dec, then the owner resubmits it in Search Console.
 - Remote postcodes inside the free states are still a loss risk (flat free rate by state).
 - Sales channels (Facebook & Instagram, Google & YouTube) are not installed. Roof cover is still Draft.
