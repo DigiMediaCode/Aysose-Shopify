@@ -1626,12 +1626,48 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - The enclosures collection page's help panel has a third link, "How much does a catio cost?" (new section
   settings "Third link text / Third link / Show the third link only on this collection", set to `catios`).
 
+### 6 Dec 2026 — 31 more councils (83) and council file split, on `dev`, NOT live
+- **Owner said "go ahead, start on the councils".**
+- **File split:** the generator now writes the council text in parts, `snippets/cat-council-article-<state>-<n>.liquid`
+  (at most 12 councils each, largest about 54 KB); `cat-council-article.liquid` only picks the part. The
+  256 KB limit is no longer a constraint. Checked: 8 council pages render the same on the preview as live.
+- **31 councils added (83 in total), each read on the council's or government's own site on 6 Dec:**
+  VIC Cardinia, Mitchell, Melton, Brimbank, Hobsons Bay, Stonnington, Golden Plains; QLD Gold Coast, Ipswich,
+  Cairns, Toowoomba; NSW City of Sydney, Parramatta, Blacktown, Newcastle; SA Tea Tree Gully, Holdfast Bay,
+  Salisbury, Onkaparinga; TAS Kingborough, Hobart; NT Darwin, Alice Springs; WA Stirling, Wanneroo, Canning,
+  Melville, Rockingham, Mandurah, Bayswater, Kwinana. By rule: 7 at all times, 2 overnight, 12 area rules
+  only (all 8 WA councils: cat prohibited areas, no curfew), 10 none.
+- **Researched and left out (source too weak):** Bass Coast (page lists "keep your cat contained" without
+  saying it is a rule), Warrnambool (rule only in an old plan PDF), Hume (draft plan only), Redland (no
+  "at all times", no hours), Playford (by-law has no confinement clause but no page says "no curfew").
+  **Sites refused to open:** Greater Geelong, Bayside, Townsville, Central Coast, Wollongong, Northern
+  Beaches, Port Adelaide Enfield, Charles Sturt, City of Adelaide. **Nothing clear on the site:** Moonee
+  Valley, Launceston, Joondalup, Swan.
+- **Re-checks (6 Dec):** Manningham's 24-hour order is permanent (council newsletter, Dec 2025); Boroondara
+  now states sunset to sunrise from 10 April 2027; Frankston's 24-hour order still needs a council
+  resolution, no date; Wyndham, Fremantle, Banyule and Merri-bek unchanged.
+- **New optional fields in `tools/councils.json`:** `upcoming_adopted: true` (only Boroondara and Merri-bek:
+  a curfew adopted with a start date; without it a council with rule "none" reads "No curfew" even if it
+  is considering one) and `answer` (replaces the big answer line; used for Gold Coast and Alice Springs,
+  whose pages do not say "at all times").
+- **Things to watch:** Holdfast Bay's Cats By-law expires 1 January 2027 (re-check in January); Onkaparinga
+  is deciding on a Cats By-law; Canning surveyed residents on a curfew; Brimbank plans containment from
+  1 January 2028; Tea Tree Gully's start date and fine were not confirmed on the council's own page.
+- **31 Shopify pages created** (ids 116983955540 to 116984938580), template `council-cat`, published but
+  hidden with `seo.hidden` = 1. Titles: "Does X have a cat curfew? Council rules checked" for councils with
+  no curfew or area rules only. Tasmania and the NT have no state guide page (2 councils each).
+- Announcement bar on `dev` says 83 councils. The national laws page now links Darwin and Alice Springs.
+- Checked on the `dev` preview at 380px (11 pages + homepage): no sideways scroll, no script errors, valid
+  structured data, 83 councils in the finder. Theme Check 50.
+- **At go-live: merge `dev` to `main`, confirm the sync, remove `seo.hidden` from the 31 pages, and the owner
+  changes "52" to "83" in the homepage description (Online Store -> Preferences).**
+
 ### Open items
 - **PC pages: owner decided on 6 Dec to leave them unlinked** (no menu or footer link; they stay published).
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
   GST on top of its prices; shipping cost of the climbing net (`V528-CAT-CLIMBING-NET-134697`).
-- Split the council article file before adding councils. Re-read the cost guide's price sources monthly.
+- Re-read the cost guide's price sources monthly.
 - Re-check the sitemap index on 7 Dec, then the owner resubmits it in Search Console.
 - Remote postcodes inside the free states are still a loss risk (flat free rate by state).
 - Sales channels (Facebook & Instagram, Google & YouTube) are not installed. Roof cover is still Draft.

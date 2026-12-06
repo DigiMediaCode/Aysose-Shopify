@@ -1236,7 +1236,8 @@
       "source_url": "https://www.goldcoast.qld.gov.au/Services/Animals-pets/Animal-ownership-requirements/Cat-requirements-permits",
       "checked": "6 December 2026",
       "confidence": "medium",
-      "summary": "Gold Coast lists safely containing your cat to your property among the things a cat owner is required to do, and says fines may apply. The council page does not give hours or use the words 'at all times'."
+      "summary": "Gold Coast lists safely containing your cat to your property among the things a cat owner is required to do, and says fines may apply. The council page does not give hours or use the words 'at all times'.",
+      "answer": "Yes, containment is required"
     },
     {
       "council": "Ipswich City Council",
@@ -1543,7 +1544,8 @@
       "source_url": "https://www.alicesprings.nt.gov.au/residents/services/animals/pet-infocare.aspx",
       "checked": "6 December 2026",
       "confidence": "medium",
-      "summary": "Alice Springs requires cats to be under their owner's effective control under its Animal Management By-laws, and the council says an owner may get an infringement if a ranger collects the cat away from the property."
+      "summary": "Alice Springs requires cats to be under their owner's effective control under its Animal Management By-laws, and the council says an owner may get an infringement if a ranger collects the cat away from the property.",
+      "answer": "Yes, effective control required"
     },
     {
       "council": "City of Stirling",

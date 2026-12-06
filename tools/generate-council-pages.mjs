@@ -148,7 +148,7 @@ function description(council) {
 }
 
 function article(council) {
-  const rule = pending(council) ? { answer: 'Not yet' } : RULES[council.rule];
+  const rule = pending(council) ? { answer: 'Not yet' } : { ...RULES[council.rule], ...(council.answer ? { answer: council.answer } : {}) };
   const state = STATE_NAMES[council.state] || council.state;
   const stateNote = data.states?.[council.state];
   const rows = [
@@ -332,7 +332,7 @@ function finesArticle() {
 <div class="cat-check__answer cat-check__answer--partial">
   <span class="cat-check__answer-label">What is the fine for breaking a cat curfew?</span>
   <strong>It depends on the council</strong>
-  <p>There is no single fine. Of the ${withRule.length} councils we have checked that have a cat curfew or containment rule, ${withFine.length} state a fine on the page we read. The rest do not give an amount, and several say they start with education or a warning.</p>
+  <p>There is no single fine. Of the ${withRule.length} councils we have checked that have a cat curfew, a containment rule or cat prohibited areas, ${withFine.length} state a fine on the page we read. The rest do not give an amount, and several say they start with education or a warning.</p>
 </div>
 <h2>Fines councils state</h2>
 <dl class="cat-check__facts">
