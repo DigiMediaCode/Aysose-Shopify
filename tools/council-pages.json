@@ -8,6 +8,10 @@
     "handle": "cat-curfew-adelaide-hills"
   },
   {
+    "title": "Cat curfew in Alice Springs: hours and rules",
+    "handle": "cat-curfew-alice-springs"
+  },
+  {
     "title": "Cat curfew in Ballarat: hours and rules",
     "handle": "cat-curfew-ballarat"
   },
@@ -20,6 +24,14 @@
     "handle": "cat-curfew-baw-baw"
   },
   {
+    "title": "Cat curfew in Bayswater: hours, rules and fines",
+    "handle": "cat-curfew-bayswater"
+  },
+  {
+    "title": "Does Blacktown have a cat curfew? Council rules checked",
+    "handle": "cat-curfew-blacktown"
+  },
+  {
     "title": "Does Blue Mountains have a cat curfew? Council rules checked",
     "handle": "cat-curfew-blue-mountains"
   },
@@ -28,8 +40,16 @@
     "handle": "cat-curfew-boroondara"
   },
   {
+    "title": "Does Brimbank have a cat curfew? Council rules checked",
+    "handle": "cat-curfew-brimbank"
+  },
+  {
     "title": "Cat curfew in Brisbane: hours and rules",
     "handle": "cat-curfew-brisbane"
+  },
+  {
+    "title": "Cat curfew in Cairns: hours and rules",
+    "handle": "cat-curfew-cairns"
   },
   {
     "title": "Cat curfew in Campbelltown (SA): hours, rules and fines",
@@ -40,8 +60,20 @@
     "handle": "cat-curfew-campbelltown-nsw"
   },
   {
+    "title": "Cat curfew in Canning: hours and rules",
+    "handle": "cat-curfew-canning"
+  },
+  {
+    "title": "Cat curfew in Cardinia: hours and rules",
+    "handle": "cat-curfew-cardinia"
+  },
+  {
     "title": "Cat curfew in Casey: hours and rules",
     "handle": "cat-curfew-casey"
+  },
+  {
+    "title": "Does City of Sydney have a cat curfew? Council rules checked",
+    "handle": "cat-curfew-sydney"
   },
   {
     "title": "Cat curfew in Cockburn: hours and rules",
@@ -50,6 +82,10 @@
   {
     "title": "Cat curfew in Darebin: hours and rules",
     "handle": "cat-curfew-darebin"
+  },
+  {
+    "title": "Cat curfew in Darwin: hours, rules and fines",
+    "handle": "cat-curfew-darwin"
   },
   {
     "title": "Cat curfew in Frankston: hours and rules",
@@ -68,6 +104,14 @@
     "handle": "cat-curfew-glen-eira"
   },
   {
+    "title": "Cat curfew in Gold Coast: hours and rules",
+    "handle": "cat-curfew-gold-coast"
+  },
+  {
+    "title": "Does Golden Plains have a cat curfew? Council rules checked",
+    "handle": "cat-curfew-golden-plains"
+  },
+  {
     "title": "Cat curfew in Greater Bendigo: hours and rules",
     "handle": "cat-curfew-greater-bendigo"
   },
@@ -84,8 +128,28 @@
     "handle": "cat-curfew-hepburn"
   },
   {
+    "title": "Does Hobart have a cat curfew? Council rules checked",
+    "handle": "cat-curfew-hobart"
+  },
+  {
+    "title": "Does Hobsons Bay have a cat curfew? Council rules checked",
+    "handle": "cat-curfew-hobsons-bay"
+  },
+  {
+    "title": "Cat curfew in Holdfast Bay: hours and rules",
+    "handle": "cat-curfew-holdfast-bay"
+  },
+  {
     "title": "Cat curfew in Indigo: hours and rules",
     "handle": "cat-curfew-indigo"
+  },
+  {
+    "title": "Cat curfew in Ipswich: hours and rules",
+    "handle": "cat-curfew-ipswich"
+  },
+  {
+    "title": "Cat curfew in Kingborough: hours, rules and fines",
+    "handle": "cat-curfew-kingborough"
   },
   {
     "title": "Cat curfew in Kingston: hours and rules",
@@ -94,6 +158,10 @@
   {
     "title": "Cat curfew in Knox: hours and rules",
     "handle": "cat-curfew-knox"
+  },
+  {
+    "title": "Cat curfew in Kwinana: hours, rules and fines",
+    "handle": "cat-curfew-kwinana"
   },
   {
     "title": "Cat curfew in Latrobe: hours and rules",
@@ -106,6 +174,10 @@
   {
     "title": "Cat curfew in Macedon Ranges: hours and rules",
     "handle": "cat-curfew-macedon-ranges"
+  },
+  {
+    "title": "Cat curfew in Mandurah: hours, rules and fines",
+    "handle": "cat-curfew-mandurah"
   },
   {
     "title": "Cat curfew in Manningham: hours and rules",
@@ -128,12 +200,24 @@
     "handle": "cat-curfew-melbourne"
   },
   {
+    "title": "Cat curfew in Melton: hours and rules",
+    "handle": "cat-curfew-melton"
+  },
+  {
+    "title": "Cat curfew in Melville: hours, rules and fines",
+    "handle": "cat-curfew-melville"
+  },
+  {
     "title": "Cat curfew in Merri-bek: start date and rules",
     "handle": "cat-curfew-merri-bek"
   },
   {
     "title": "Cat curfew in Mitcham: hours and rules",
     "handle": "cat-curfew-mitcham"
+  },
+  {
+    "title": "Cat curfew in Mitchell: hours and rules",
+    "handle": "cat-curfew-mitchell"
   },
   {
     "title": "Cat curfew in Monash: hours and rules",
@@ -160,16 +244,44 @@
     "handle": "cat-curfew-mount-barker"
   },
   {
+    "title": "Does Newcastle have a cat curfew? Council rules checked",
+    "handle": "cat-curfew-newcastle"
+  },
+  {
     "title": "Cat curfew in Nillumbik: hours and rules",
     "handle": "cat-curfew-nillumbik"
+  },
+  {
+    "title": "Does Onkaparinga have a cat curfew? Council rules checked",
+    "handle": "cat-curfew-onkaparinga"
+  },
+  {
+    "title": "Cat curfew in Parramatta: hours, rules and fines",
+    "handle": "cat-curfew-parramatta"
   },
   {
     "title": "Cat curfew in Port Phillip: hours and rules",
     "handle": "cat-curfew-port-phillip"
   },
   {
+    "title": "Cat curfew in Rockingham: hours, rules and fines",
+    "handle": "cat-curfew-rockingham"
+  },
+  {
+    "title": "Does Salisbury have a cat curfew? Council rules checked",
+    "handle": "cat-curfew-salisbury"
+  },
+  {
     "title": "Cat curfew in Southern Grampians: hours and rules",
     "handle": "cat-curfew-southern-grampians"
+  },
+  {
+    "title": "Cat curfew in Stirling: hours, rules and fines",
+    "handle": "cat-curfew-stirling"
+  },
+  {
+    "title": "Does Stonnington have a cat curfew? Council rules checked",
+    "handle": "cat-curfew-stonnington"
   },
   {
     "title": "Cat curfew in Sunshine Coast: hours and rules",
@@ -182,6 +294,18 @@
   {
     "title": "Cat curfew in Swan Hill: hours and rules",
     "handle": "cat-curfew-swan-hill"
+  },
+  {
+    "title": "Cat curfew in Tea Tree Gully: hours and rules",
+    "handle": "cat-curfew-tea-tree-gully"
+  },
+  {
+    "title": "Cat curfew in Toowoomba: hours and rules",
+    "handle": "cat-curfew-toowoomba"
+  },
+  {
+    "title": "Cat curfew in Wanneroo: hours and rules",
+    "handle": "cat-curfew-wanneroo"
   },
   {
     "title": "Cat curfew in Wellington: hours and rules",

@@ -3,6 +3,72 @@
   The written part of council pages, chosen by the page handle.
 {%- endcomment -%}
 {%- case handle -%}
+{%- when 'cat-curfew-blacktown' -%}
+<nav aria-label="Breadcrumb">
+<ol class="cat-check__crumbs">
+  <li><a href="{{ routes.root_url }}">Cat curfew checker</a></li>
+  <li><a href="/pages/cat-curfew-new-south-wales">New South Wales</a></li>
+  <li aria-current="page">Blacktown</li>
+</ol>
+</nav>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Cat curfew checker",
+      "item": "{{ shop.url }}/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "New South Wales",
+      "item": "{{ shop.url }}/pages/cat-curfew-new-south-wales"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Blacktown"
+    }
+  ]
+}
+</script>
+<p class="cat-check__eyebrow">New South Wales &middot; Blacktown City Council</p>
+<h1 class="cat-check__title">Cat curfew in Blacktown</h1>
+<div class="cat-check__answer cat-check__answer--none">
+  <span class="cat-check__answer-label">Is there a cat curfew?</span>
+  <strong>No curfew</strong>
+  <p>Blacktown does not have a cat curfew, going by the council's own page.</p>
+</div>
+<dl class="cat-check__facts">
+  <div><dt>Enforcement</dt><dd>The page says that, unlike dogs, cats are allowed to roam in public places and onto private property, and that a cat that roams or sits in a garden or on a car is not a nuisance under the Act. Owners must keep cats out of restricted areas (food preparation and wildlife protection areas). If roaming causes proven noise nuisance or property damage, Council may impose restrictions.</dd></div>
+  <div><dt>What's allowed</dt><dd>Owners are encouraged to keep their cat in at night. This is encouragement, not a requirement.</dd></div>
+  <div><dt>Registration</dt><dd>Cats acquired after 1 July 1999 must be microchipped by 12 weeks of age and lifetime registered on the NSW Pet Registry by 6 months of age.</dd></div>
+</dl>
+
+<p class="cat-check__source">Source: <a href="https://www.blacktown.nsw.gov.au/Services/Pets-and-animals/Keeping-animals/Owning-a-cat" rel="noopener" target="_blank">Blacktown City Council's own page</a>. Checked 6 December 2026. Note: Read through a page-fetching tool (the council site refuses direct download), so no verbatim quote is given. No fine amounts are stated on the page. Councils change these rules, so confirm on the council's page before relying on this summary. It is general information, not legal advice.</p>
+<h2>No curfew does not mean no rules</h2>
+<p>Councils without a curfew can still act on cats that wander onto other people's property or cause a nuisance, and many owners keep cats in at night anyway for the cat's safety. The options below are the same ones curfew councils point owners to.</p>
+<ul class="cat-check__ways">
+  <li><strong>Indoors.</strong> The simplest way, especially overnight.</li>
+  <li><strong>A cat enclosure or catio.</strong> A roofed, meshed outdoor space the cat cannot climb out of, free-standing or against the house. <a href="{{ routes.collections_url }}/catios">See walk-in cat enclosures</a>.</li>
+  <li><strong>A window box or balcony netting.</strong> Fresh air without access to the street, useful for units and rentals.</li>
+  <li><strong>Cat-proof fencing.</strong> Rollers or angled netting on top of an existing fence.</li>
+  <li><strong>A harness and lead.</strong> Supervised time outside, where the council allows it.</li>
+</ul>
+<h2>Cat rules in New South Wales</h2>
+<p>The NSW Office of Local Government states that the Companion Animals Act 1998 does not require owners to keep cats indoors. Cats are banned from wildlife protection areas (designated and signposted by local councils) and from public areas where food is prepared or consumed. Blue Mountains City Council's own FAQ says it does not have the regulatory power to enforce a cat curfew. <a href="https://www.olg.nsw.gov.au/pets/nsw-pet-registry/pet-control/nuisance-pets" rel="noopener" target="_blank">Official source</a>.</p>
+<h2>Other New South Wales councils with no curfew in force</h2>
+<ul class="cat-check__siblings">
+  <li><a href="/pages/cat-curfew-blue-mountains">Blue Mountains</a></li>
+  <li><a href="/pages/cat-curfew-campbelltown-nsw">Campbelltown NSW</a></li>
+  <li><a href="/pages/cat-curfew-sydney">City of Sydney</a></li>
+  <li><a href="/pages/cat-curfew-newcastle">Newcastle</a></li>
+</ul>
+<p><a href="/pages/cat-curfew-new-south-wales">Compare every New South Wales council we have checked</a>.</p>
 {%- when 'cat-curfew-blue-mountains' -%}
 <nav aria-label="Breadcrumb">
 <ol class="cat-check__crumbs">
@@ -65,6 +131,9 @@
 <h2>Other New South Wales councils with no curfew in force</h2>
 <ul class="cat-check__siblings">
   <li><a href="/pages/cat-curfew-campbelltown-nsw">Campbelltown NSW</a></li>
+  <li><a href="/pages/cat-curfew-sydney">City of Sydney</a></li>
+  <li><a href="/pages/cat-curfew-newcastle">Newcastle</a></li>
+  <li><a href="/pages/cat-curfew-blacktown">Blacktown</a></li>
 </ul>
 <p><a href="/pages/cat-curfew-new-south-wales">Compare every New South Wales council we have checked</a>.</p>
 {%- when 'cat-curfew-campbelltown-nsw' -%}
@@ -125,7 +194,208 @@
 <p>The NSW Office of Local Government states that the Companion Animals Act 1998 does not require owners to keep cats indoors. Cats are banned from wildlife protection areas (designated and signposted by local councils) and from public areas where food is prepared or consumed. Blue Mountains City Council's own FAQ says it does not have the regulatory power to enforce a cat curfew. <a href="https://www.olg.nsw.gov.au/pets/nsw-pet-registry/pet-control/nuisance-pets" rel="noopener" target="_blank">Official source</a>.</p>
 <h2>Other New South Wales councils with no curfew in force</h2>
 <ul class="cat-check__siblings">
+  <li><a href="/pages/cat-curfew-sydney">City of Sydney</a></li>
+  <li><a href="/pages/cat-curfew-newcastle">Newcastle</a></li>
+  <li><a href="/pages/cat-curfew-blacktown">Blacktown</a></li>
   <li><a href="/pages/cat-curfew-blue-mountains">Blue Mountains</a></li>
 </ul>
+<p><a href="/pages/cat-curfew-new-south-wales">Compare every New South Wales council we have checked</a>.</p>
+{%- when 'cat-curfew-sydney' -%}
+<nav aria-label="Breadcrumb">
+<ol class="cat-check__crumbs">
+  <li><a href="{{ routes.root_url }}">Cat curfew checker</a></li>
+  <li><a href="/pages/cat-curfew-new-south-wales">New South Wales</a></li>
+  <li aria-current="page">City of Sydney</li>
+</ol>
+</nav>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Cat curfew checker",
+      "item": "{{ shop.url }}/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "New South Wales",
+      "item": "{{ shop.url }}/pages/cat-curfew-new-south-wales"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "City of Sydney"
+    }
+  ]
+}
+</script>
+<p class="cat-check__eyebrow">New South Wales &middot; City of Sydney</p>
+<h1 class="cat-check__title">Cat curfew in City of Sydney</h1>
+<div class="cat-check__answer cat-check__answer--none">
+  <span class="cat-check__answer-label">Is there a cat curfew?</span>
+  <strong>No curfew</strong>
+  <p>City of Sydney does not have a cat curfew, going by the council's own page.</p>
+</div>
+<dl class="cat-check__facts">
+  <div><dt>Enforcement</dt><dd>The council says cats are allowed to roam free in NSW and rangers cannot pick up stray cats. Rangers can seize cats in prohibited areas (a wildlife protection area, commercial kitchen, restaurant or cafe) or if a cat has injured a person or another domestic animal.</dd></div>
+  <div><dt>What's allowed</dt><dd>The council's cat guide recommends keeping cats on the owner's property, cat-proofing the yard, and keeping free-roaming cats indoors at night. These are recommendations.</dd></div>
+  <div><dt>Registration</dt><dd>Cats must be microchipped and registered. Owners of cats not desexed by 4 months of age pay an annual permit on top of lifetime registration.</dd></div>
+</dl>
+<figure class="cat-check__quote">
+  <blockquote>&ldquo;Cats are allowed to roam free in NSW.&rdquo;</blockquote>
+  <figcaption>City of Sydney</figcaption>
+</figure>
+<p class="cat-check__source">Source: <a href="https://www.cityofsydney.nsw.gov.au/pet-animal-services/report-badly-behaving-animal" rel="noopener" target="_blank">City of Sydney's own page</a>. Checked 6 December 2026. Note: Cats are still barred from prohibited areas such as wildlife protection areas. The council's guide to keeping a cat (https://www.cityofsydney.nsw.gov.au/guides/guide-to-keeping-a-cat-in-the-city) was also read. Councils change these rules, so confirm on the council's page before relying on this summary. It is general information, not legal advice.</p>
+<h2>No curfew does not mean no rules</h2>
+<p>Councils without a curfew can still act on cats that wander onto other people's property or cause a nuisance, and many owners keep cats in at night anyway for the cat's safety. The options below are the same ones curfew councils point owners to.</p>
+<ul class="cat-check__ways">
+  <li><strong>Indoors.</strong> The simplest way, especially overnight.</li>
+  <li><strong>A cat enclosure or catio.</strong> A roofed, meshed outdoor space the cat cannot climb out of, free-standing or against the house. <a href="{{ routes.collections_url }}/catios">See walk-in cat enclosures</a>.</li>
+  <li><strong>A window box or balcony netting.</strong> Fresh air without access to the street, useful for units and rentals.</li>
+  <li><strong>Cat-proof fencing.</strong> Rollers or angled netting on top of an existing fence.</li>
+  <li><strong>A harness and lead.</strong> Supervised time outside, where the council allows it.</li>
+</ul>
+<h2>Cat rules in New South Wales</h2>
+<p>The NSW Office of Local Government states that the Companion Animals Act 1998 does not require owners to keep cats indoors. Cats are banned from wildlife protection areas (designated and signposted by local councils) and from public areas where food is prepared or consumed. Blue Mountains City Council's own FAQ says it does not have the regulatory power to enforce a cat curfew. <a href="https://www.olg.nsw.gov.au/pets/nsw-pet-registry/pet-control/nuisance-pets" rel="noopener" target="_blank">Official source</a>.</p>
+<h2>Other New South Wales councils with no curfew in force</h2>
+<ul class="cat-check__siblings">
+  <li><a href="/pages/cat-curfew-newcastle">Newcastle</a></li>
+  <li><a href="/pages/cat-curfew-blacktown">Blacktown</a></li>
+  <li><a href="/pages/cat-curfew-blue-mountains">Blue Mountains</a></li>
+  <li><a href="/pages/cat-curfew-campbelltown-nsw">Campbelltown NSW</a></li>
+</ul>
+<p><a href="/pages/cat-curfew-new-south-wales">Compare every New South Wales council we have checked</a>.</p>
+{%- when 'cat-curfew-newcastle' -%}
+<nav aria-label="Breadcrumb">
+<ol class="cat-check__crumbs">
+  <li><a href="{{ routes.root_url }}">Cat curfew checker</a></li>
+  <li><a href="/pages/cat-curfew-new-south-wales">New South Wales</a></li>
+  <li aria-current="page">Newcastle</li>
+</ol>
+</nav>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Cat curfew checker",
+      "item": "{{ shop.url }}/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "New South Wales",
+      "item": "{{ shop.url }}/pages/cat-curfew-new-south-wales"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Newcastle"
+    }
+  ]
+}
+</script>
+<p class="cat-check__eyebrow">New South Wales &middot; City of Newcastle</p>
+<h1 class="cat-check__title">Cat curfew in Newcastle</h1>
+<div class="cat-check__answer cat-check__answer--none">
+  <span class="cat-check__answer-label">Is there a cat curfew?</span>
+  <strong>No curfew</strong>
+  <p>Newcastle does not have a cat curfew, going by the council's own page.</p>
+</div>
+<dl class="cat-check__facts">
+  <div><dt>Enforcement</dt><dd>The council says it cannot take action simply because a cat is wandering or entering private property. A cat can be seized from a public place in limited situations, including in a wildlife protection area or within 10 metres of a public food preparation area. A nuisance cat order can be issued for persistent noise or repeated property damage.</dd></div>
+  <div><dt>What's allowed</dt><dd>The council supports the RSPCA's Keeping Cats Safe at Home program and says keeping a cat contained to the property can help protect it and native wildlife. This is advice, not a requirement.</dd></div>
+  <div><dt>Registration</dt><dd>All cats in NSW must be microchipped and registered on the NSW Pet Registry. Additional fees apply if a cat is not desexed.</dd></div>
+</dl>
+<figure class="cat-check__quote">
+  <blockquote>&ldquo;Under the Companion Animals Act 1998, cats are allowed to roam.&rdquo;</blockquote>
+  <figcaption>City of Newcastle</figcaption>
+</figure>
+<p class="cat-check__source">Source: <a href="https://newcastle.nsw.gov.au/living/pets-and-animals/cats" rel="noopener" target="_blank">City of Newcastle's own page</a>. Checked 6 December 2026. Note: Cats are still barred from wildlife protection areas and public food preparation areas. No fine amounts are stated on the page. Councils change these rules, so confirm on the council's page before relying on this summary. It is general information, not legal advice.</p>
+<h2>No curfew does not mean no rules</h2>
+<p>Councils without a curfew can still act on cats that wander onto other people's property or cause a nuisance, and many owners keep cats in at night anyway for the cat's safety. The options below are the same ones curfew councils point owners to.</p>
+<ul class="cat-check__ways">
+  <li><strong>Indoors.</strong> The simplest way, especially overnight.</li>
+  <li><strong>A cat enclosure or catio.</strong> A roofed, meshed outdoor space the cat cannot climb out of, free-standing or against the house. <a href="{{ routes.collections_url }}/catios">See walk-in cat enclosures</a>.</li>
+  <li><strong>A window box or balcony netting.</strong> Fresh air without access to the street, useful for units and rentals.</li>
+  <li><strong>Cat-proof fencing.</strong> Rollers or angled netting on top of an existing fence.</li>
+  <li><strong>A harness and lead.</strong> Supervised time outside, where the council allows it.</li>
+</ul>
+<h2>Cat rules in New South Wales</h2>
+<p>The NSW Office of Local Government states that the Companion Animals Act 1998 does not require owners to keep cats indoors. Cats are banned from wildlife protection areas (designated and signposted by local councils) and from public areas where food is prepared or consumed. Blue Mountains City Council's own FAQ says it does not have the regulatory power to enforce a cat curfew. <a href="https://www.olg.nsw.gov.au/pets/nsw-pet-registry/pet-control/nuisance-pets" rel="noopener" target="_blank">Official source</a>.</p>
+<h2>Other New South Wales councils with no curfew in force</h2>
+<ul class="cat-check__siblings">
+  <li><a href="/pages/cat-curfew-blacktown">Blacktown</a></li>
+  <li><a href="/pages/cat-curfew-blue-mountains">Blue Mountains</a></li>
+  <li><a href="/pages/cat-curfew-campbelltown-nsw">Campbelltown NSW</a></li>
+  <li><a href="/pages/cat-curfew-sydney">City of Sydney</a></li>
+</ul>
+<p><a href="/pages/cat-curfew-new-south-wales">Compare every New South Wales council we have checked</a>.</p>
+{%- when 'cat-curfew-parramatta' -%}
+<nav aria-label="Breadcrumb">
+<ol class="cat-check__crumbs">
+  <li><a href="{{ routes.root_url }}">Cat curfew checker</a></li>
+  <li><a href="/pages/cat-curfew-new-south-wales">New South Wales</a></li>
+  <li aria-current="page">Parramatta</li>
+</ol>
+</nav>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Cat curfew checker",
+      "item": "{{ shop.url }}/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "New South Wales",
+      "item": "{{ shop.url }}/pages/cat-curfew-new-south-wales"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Parramatta"
+    }
+  ]
+}
+</script>
+<p class="cat-check__eyebrow">New South Wales &middot; City of Parramatta Council</p>
+<h1 class="cat-check__title">Cat curfew in Parramatta</h1>
+<div class="cat-check__answer cat-check__answer--partial">
+  <span class="cat-check__answer-label">Is there a cat curfew?</span>
+  <strong>In some cases</strong>
+  <p>Parramatta has no cat curfew. Cats are prohibited only in wildlife protection areas and food preparation or consumption areas.</p>
+</div>
+<dl class="cat-check__facts">
+  <div><dt>Enforcement</dt><dd>The page says cats are prohibited from wildlife protection areas and food consumption / preparation areas. It recommends keeping cats indoors at night, and says the council is unable to pick up cats because it is difficult to tell a stray from a pet.</dd></div>
+  <div><dt>Fine</dt><dd>$180 on-the-spot fine for a cat in a wildlife protection area or food consumption / preparation area, as stated on the page.</dd></div>
+  <div><dt>Registration</dt><dd>Cats are required to wear a collar and tag on public land (fine of up to $180 stated for non-compliance). Microchip details must be kept up to date.</dd></div>
+</dl>
+
+<p class="cat-check__source">Source: <a href="https://www.cityofparramatta.nsw.gov.au/residents/animals-and-pets/pet-registration-and-responsibilities/cats" rel="noopener" target="_blank">City of Parramatta Council's own page</a>. Checked 6 December 2026. Note: There is no general curfew: the only containment rule on the page is the ban on cats in wildlife protection areas and food areas. The page does not list the wildlife protection areas (the council has a separate page for them, not read). Read through a page-fetching tool, so no verbatim quote is given. Councils change these rules, so confirm on the council's page before relying on this summary. It is general information, not legal advice.</p>
+<h2>How owners keep to a curfew</h2>
+<p>A curfew is about where the cat is, not about locking it in a room. These are the usual ways owners keep to one:</p>
+<ul class="cat-check__ways">
+  <li><strong>Indoors.</strong> The simplest way, especially overnight.</li>
+  <li><strong>A cat enclosure or catio.</strong> A roofed, meshed outdoor space the cat cannot climb out of, free-standing or against the house. <a href="{{ routes.collections_url }}/catios">See walk-in cat enclosures</a>.</li>
+  <li><strong>A window box or balcony netting.</strong> Fresh air without access to the street, useful for units and rentals.</li>
+  <li><strong>Cat-proof fencing.</strong> Rollers or angled netting on top of an existing fence.</li>
+  <li><strong>A harness and lead.</strong> Supervised time outside, where the council allows it.</li>
+</ul>
+<h2>Cat rules in New South Wales</h2>
+<p>The NSW Office of Local Government states that the Companion Animals Act 1998 does not require owners to keep cats indoors. Cats are banned from wildlife protection areas (designated and signposted by local councils) and from public areas where food is prepared or consumed. Blue Mountains City Council's own FAQ says it does not have the regulatory power to enforce a cat curfew. <a href="https://www.olg.nsw.gov.au/pets/nsw-pet-registry/pet-control/nuisance-pets" rel="noopener" target="_blank">Official source</a>.</p>
+
 <p><a href="/pages/cat-curfew-new-south-wales">Compare every New South Wales council we have checked</a>.</p>
 {%- endcase -%}

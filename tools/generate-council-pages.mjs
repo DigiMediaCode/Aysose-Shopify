@@ -46,6 +46,8 @@ const RULES = {
 };
 
 const handleFor = (council) => `cat-curfew-${council.slug}`;
+// A curfew that has been adopted with a start date but is not in force yet (set by hand in councils.json).
+const pending = (council) => council.rule === 'none' && Boolean(council.upcoming) && council.upcoming_adopted === true;
 
 // States that get a guide page. ACT is left out: its one page already covers the whole territory.
 const STATE_HUBS = {
@@ -73,7 +75,7 @@ function summary(council) {
   if (council.rule === 'partial') {
     return `${name} has cat containment rules that apply only to some cats or some areas.`;
   }
-  if (council.upcoming) {
+  if (pending(council)) {
     return `${name} has no cat curfew in force yet, but one has been adopted and is due to start.`;
   }
   return `${name} does not have a cat curfew, going by the council's own page.`;
@@ -146,7 +148,7 @@ function description(council) {
 }
 
 function article(council) {
-  const rule = council.rule === 'none' && council.upcoming ? { answer: 'Not yet' } : RULES[council.rule];
+  const rule = pending(council) ? { answer: 'Not yet' } : RULES[council.rule];
   const state = STATE_NAMES[council.state] || council.state;
   const stateNote = data.states?.[council.state];
   const rows = [
@@ -233,7 +235,7 @@ function stateArticle(code) {
   const note = data.states?.[code];
   const { list, text } = stateFacts(code);
   const item = (council) => {
-    const badge = council.rule === 'none' && council.upcoming ? 'Not yet in force' : RULES[council.rule].badge;
+    const badge = pending(council) ? 'Not yet in force' : RULES[council.rule].badge;
     const since = council.since_short || council.in_force_since;
     const bits = [council.rule !== 'none' && (council.hours_short || council.hours), since && `since ${since}`].filter(Boolean);
     return `  <li data-rule="${esc(council.rule)}"><a href="/pages/${handleFor(council)}"><span>${esc(council.short_name)}</span><small>${esc(badge)}${bits.length ? ` &middot; ${esc(bits.join(', '))}` : ''}</small></a></li>`;
@@ -308,7 +310,7 @@ ${covered.map((code) => `  <div><dt><a href="#${code.toLowerCase()}">${esc(STATE
 </dl>
 ${covered.map(block).join('\n')}
 <h2>Northern Territory</h2>
-<p>Not listed yet. We have only read council by-laws there (for example the City of Darwin's), not a territory-wide source, so we do not state a territory rule.</p>
+<p>We have not read a territory-wide source, so we do not state a territory rule. Rules there sit in council by-laws: see <a href="/pages/cat-curfew-darwin">Darwin</a> and <a href="/pages/cat-curfew-alice-springs">Alice Springs</a>.</p>
 <h2>Curfew or containment: what is the difference?</h2>
 <p>Councils use both words. A curfew usually means set hours, most often overnight, when a cat must be on its owner's property. Containment usually means at all times. Either way the rule is about the cat staying on your property, not about locking it in a room: a secure yard, a <a href="{{ routes.collections_url }}/catios">cat enclosure</a> or a harness and lead can all meet it where the council allows.</p>
 <h2>Fines</h2>
@@ -399,7 +401,7 @@ meta += '{%- endcase -%}\n';
 
 let links = header('One list item per council, for the checker list.');
 for (const council of councils) {
-  links += `<li data-council="${esc(`${council.short_name} ${council.council} ${council.state}`.toLowerCase())}" data-rule="${esc(council.rule)}"><a href="/pages/${handleFor(council)}"><span>${esc(council.short_name)}</span><small>${esc(council.state)} &middot; ${esc(council.rule === 'none' && council.upcoming ? 'Not yet in force' : RULES[council.rule].badge)}${council.rule === 'night' && council.hours ? `, ${esc(council.hours)}` : ''}</small></a></li>\n`;
+  links += `<li data-council="${esc(`${council.short_name} ${council.council} ${council.state}`.toLowerCase())}" data-rule="${esc(council.rule)}"><a href="/pages/${handleFor(council)}"><span>${esc(council.short_name)}</span><small>${esc(council.state)} &middot; ${esc(pending(council) ? 'Not yet in force' : RULES[council.rule].badge)}${council.rule === 'night' && council.hours ? `, ${esc(council.hours)}` : ''}</small></a></li>\n`;
 }
 
 writeFileSync(join(root, 'snippets/cat-council-article.liquid'), articles);
@@ -420,7 +422,7 @@ writeFileSync(join(root, 'snippets/cat-guide-article.liquid'), guides);
 
 function pageTitle(council) {
   const name = council.short_name;
-  if (council.rule === 'none') return council.upcoming ? `Cat curfew in ${name}: start date and rules` : `Does ${name} have a cat curfew? Council rules checked`;
+  if (council.rule === 'none') return pending(council) ? `Cat curfew in ${name}: start date and rules` : `Does ${name} have a cat curfew? Council rules checked`;
   return council.fine ? `Cat curfew in ${name}: hours, rules and fines` : `Cat curfew in ${name}: hours and rules`;
 }
 
