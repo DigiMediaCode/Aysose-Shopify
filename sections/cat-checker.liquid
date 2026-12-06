@@ -7,11 +7,21 @@
 
 {% liquid
   assign council_article = ''
-  if request.page_type == 'page' and page.handle contains 'cat-curfew-'
+  assign is_rules_page = false
+  if page.handle contains 'cat-curfew-' or page.handle == 'cat-containment-laws-australia'
+    assign is_rules_page = true
+  endif
+  if request.page_type == 'page' and is_rules_page
     capture council_article
       render 'cat-council-article', handle: page.handle
     endcapture
     assign council_article = council_article | strip
+    if council_article == ''
+      capture council_article
+        render 'cat-guide-article', handle: page.handle
+      endcapture
+      assign council_article = council_article | strip
+    endif
   endif
   assign questions = section.blocks | where: 'type', 'question'
 %}

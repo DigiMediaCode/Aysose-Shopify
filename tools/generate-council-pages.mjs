@@ -265,6 +265,57 @@ ${dated.map((council) => `  <li><strong><a href="/pages/${handleFor(council)}">$
 <p class="cat-check__source">Checked ${esc(data.checked)} against each council's own page. Councils change these rules, so confirm on the council's page before relying on this summary. It is general information, not legal advice.</p>`;
 }
 
+// ---- National page: what each state's or territory's law says, with a link to its guide. ----
+const NATIONAL_HANDLE = 'cat-containment-laws-australia';
+const NATIONAL_ORDER = ['VIC', 'NSW', 'QLD', 'SA', 'WA', 'TAS', 'ACT', 'NT'];
+const NATIONAL_SHORT = {
+  VIC: 'Set by each council',
+  NSW: 'No general requirement',
+  QLD: 'Set by each council',
+  SA: 'Set by each council',
+  WA: 'Set by each council',
+  TAS: 'No statewide requirement',
+  ACT: 'Set by territory law',
+  NT: 'Set by each council',
+};
+
+function nationalArticle() {
+  const covered = NATIONAL_ORDER.filter((code) => data.states?.[code]?.text);
+  const block = (code) => {
+    const state = STATE_NAMES[code];
+    const note = data.states[code];
+    const list = councils.filter((council) => council.state === code);
+    const more = STATE_HUBS[code]
+      ? `<p><a href="/pages/${stateHandle(code)}">See the ${list.length} ${esc(state)} councils we have checked</a>.</p>`
+      : list.length === 1
+        ? `<p><a href="/pages/${handleFor(list[0])}">See the ${esc(list[0].short_name)} page</a>.</p>`
+        : '';
+    return `<h2 id="${code.toLowerCase()}">${esc(state)}</h2>
+<p><strong>${esc(NATIONAL_SHORT[code])}.</strong> ${esc(note.text)}${note.source_url ? ` <a href="${esc(note.source_url)}" rel="noopener" target="_blank">Official source</a>.` : ''}</p>
+${more}`;
+  };
+  return `${crumbs([['Cat curfew checker', '/'], ['Cat containment laws', null]])}
+<p class="cat-check__eyebrow">Australia &middot; ${covered.length} states and territories</p>
+<h1 class="cat-check__title">Cat containment laws in Australia</h1>
+<div class="cat-check__answer cat-check__answer--partial">
+  <span class="cat-check__answer-label">Is there one national cat curfew?</span>
+  <strong>No</strong>
+  <p>There is no national cat containment law. Each state and territory has its own Act, and in most of them the actual curfew is made by the local council. This page sets out what each one says, with the official source.</p>
+</div>
+<h2>At a glance</h2>
+<dl class="cat-check__facts">
+${covered.map((code) => `  <div><dt><a href="#${code.toLowerCase()}">${esc(STATE_NAMES[code])}</a></dt><dd>${esc(NATIONAL_SHORT[code])}.</dd></div>`).join('\n')}
+</dl>
+${covered.map(block).join('\n')}
+<h2>Curfew or containment: what is the difference?</h2>
+<p>Councils use both words. A curfew usually means set hours, most often overnight, when a cat must be on its owner's property. Containment usually means at all times. Either way the rule is about the cat staying on your property, not about locking it in a room: a secure yard, a <a href="{{ routes.collections_url }}/catios">cat enclosure</a> or a harness and lead can all meet it where the council allows.</p>
+<h2>Northern Territory</h2>
+<p>Not listed yet. We have only read council by-laws there (for example the City of Darwin's), not a territory-wide source, so we do not state a territory rule.</p>
+<h2>Find your council</h2>
+<p>The law above only tells you who makes the rule. To see whether your own council has one, and its hours and start date, use the <a href="{{ routes.root_url }}">council checker</a>.</p>
+<p class="cat-check__source">Checked ${esc(data.checked)} against the legislation and government pages linked above. Laws change, so confirm with the official source before relying on this summary. It is general information, not legal advice.</p>`;
+}
+
 function stateDescription(code) {
   const full = `${STATE_HUBS[code].lead} ${stateFacts(code).text}`;
   const text = full.length <= 160 ? full : stateFacts(code).text;
@@ -281,11 +332,16 @@ for (const council of councils) {
   meta += `{%- when '${handleFor(council)}' -%}${plain(description(council))}\n`;
 }
 let stateLinks = header('One link per state guide.');
+let guides = header('The written part of a state guide or the national laws page, chosen by the page handle.') + '{%- case handle -%}\n';
 for (const code of Object.keys(STATE_HUBS)) {
-  articles += `{%- when '${stateHandle(code)}' -%}\n${stateArticle(code)}\n`;
+  guides += `{%- when '${stateHandle(code)}' -%}\n${stateArticle(code)}\n`;
   meta += `{%- when '${stateHandle(code)}' -%}${plain(stateDescription(code))}\n`;
   stateLinks += `<a href="/pages/${stateHandle(code)}">${esc(STATE_NAMES[code])}</a>\n`;
 }
+guides += `{%- when '${NATIONAL_HANDLE}' -%}\n${nationalArticle()}\n`;
+guides += '{%- endcase -%}\n';
+meta += `{%- when '${NATIONAL_HANDLE}' -%}There is no national cat curfew in Australia. See what each state and territory's law says about keeping cats contained, with official sources. Checked ${plain(data.checked)}.\n`;
+stateLinks += `<a href="/pages/${NATIONAL_HANDLE}">All states: the law</a>\n`;
 articles += '{%- endcase -%}\n';
 meta += '{%- endcase -%}\n';
 
@@ -298,6 +354,7 @@ writeFileSync(join(root, 'snippets/cat-council-article.liquid'), articles);
 writeFileSync(join(root, 'snippets/cat-council-meta.liquid'), meta);
 writeFileSync(join(root, 'snippets/cat-council-links.liquid'), links);
 writeFileSync(join(root, 'snippets/cat-state-links.liquid'), stateLinks);
+writeFileSync(join(root, 'snippets/cat-guide-article.liquid'), guides);
 
 function pageTitle(council) {
   const name = council.short_name;
@@ -313,5 +370,6 @@ const pages = councils.map((council) => ({
 for (const code of Object.keys(STATE_HUBS)) {
   pages.push({ title: `Cat curfew in ${STATE_NAMES[code]}: rules by council`, handle: stateHandle(code) });
 }
+pages.push({ title: 'Cat containment laws in Australia, state by state', handle: NATIONAL_HANDLE });
 writeFileSync(join(root, 'tools/council-pages.json'), `${JSON.stringify(pages, null, 2)}\n`);
 console.log(`${councils.length} councils written.`);

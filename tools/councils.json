@@ -14,8 +14,8 @@
       "source_url": "https://www.legislation.qld.gov.au/view/pdf/inforce/current/act-2008-074"
     },
     "WA": {
-      "text": "Section 79 of the Cat Act 2011 lets local governments make cat local laws; the state's Cat Local Law Guidelines list, among the permitted subjects, requiring that in specified areas part of the premises be enclosed in a manner capable of confining cats. On 20 February 2026 the WA Government announced a Cat Amendment (Local Laws) Bill to empower local governments to make local laws restricting cats to their owners' premises, prohibiting cats from public areas or introducing curfews. Whether that Bill has passed was not verified.",
-      "source_url": "https://www.wa.gov.au/government/publications/cat-local-law-guidelines"
+      "text": "Local governments make the rules through cat local laws under the Cat Act 2011. The Cat Amendment (Local Laws) Act 2026 (Act No. 28 of 2026) received Royal Assent on 30 November 2026 and its main provisions commenced on 1 December 2026. The WA Government says the changes empower local governments to make and enforce cat containment local laws: restricting cats to their owners' premises, banning cats from public areas, or cat curfews. No council has a curfew automatically; each must consult its community and make its own local law first.",
+      "source_url": "https://www.wa.gov.au/government/media-statements/Cook%20Labor%20Government/Cat-Amendment-Bill-changes-pass-Parliament-20261126"
     },
     "SA": {
       "text": "Councils can make cat by-laws. Section 90 of the Dog and Cat Management Act 1995 says a council may make by-laws for the control or management of dogs or cats in its area, including fixing periods during which cats must be effectively confined to premises and requiring cats to be controlled, secured or confined in a specified manner. Rules therefore differ by council (for example Adelaide Hills Council requires cats to be kept at home at all times).",
@@ -341,7 +341,7 @@
       "slug": "maribyrnong",
       "rule": "night",
       "hours": "7pm to 7am each day",
-      "in_force_since": null,
+      "in_force_since": "1 July 2026",
       "enforcement_note": "Council's first approach is to educate and support; it may also issue fines or impound roaming cats.",
       "fine": null,
       "allowed": "Suggested: cat enclosure, cat run or cat-proof fencing; harness and lead training.",
@@ -349,9 +349,9 @@
       "upcoming": null,
       "quote": null,
       "quote_checked": false,
-      "caveat": "The page says the curfew 'is now in effect' but gives no start date.",
+      "caveat": "The start date comes from the council's news item of 29 May 2026; the curfew page itself says only that the curfew 'is now in effect'.",
       "source_url": "https://www.maribyrnong.vic.gov.au/Residents/Pets-and-animals/Cat-curfew",
-      "checked": "5 December 2026",
+      "checked": "6 December 2026",
       "confidence": "medium"
     },
     {
