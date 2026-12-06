@@ -1627,8 +1627,8 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   settings "Third link text / Third link / Show the third link only on this collection", set to `catios`).
 
 ### Open items
-- **Owner:** decide what happens to the PC pages
-  (leave unlinked, link again, or move to their own domain); decide WA / NT delivery for small items and
+- **PC pages: owner decided on 6 Dec to leave them unlinked** (no menu or footer link; they stay published).
+- **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
   GST on top of its prices; shipping cost of the climbing net (`V528-CAT-CLIMBING-NET-134697`).
 - Split the council article file before adding councils. Re-read the cost guide's price sources monthly.
