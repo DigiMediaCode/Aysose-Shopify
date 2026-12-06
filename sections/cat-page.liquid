@@ -3,40 +3,92 @@
   content, edited in Shopify admin under Online Store > Pages.
 {% endcomment %}
 
-<div class="cat-check-wrap cat-check-wrap--article">
-  <div class="cat-check">
-    <article class="cat-check__article cat-page">
-      {% if section.settings.eyebrow != blank %}
-        <p class="cat-check__eyebrow">{{ section.settings.eyebrow | escape }}</p>
-      {% endif %}
-      <h1 class="cat-check__title">{{ page.title | escape }}</h1>
-      <div class="cat-page__body">{{ page.content }}</div>
-      {% if section.settings.button_label != blank %}
-        <p>
-          <a
-            class="cat-check__button"
-            href="{{ routes.root_url }}"
-          >
-            {{- section.settings.button_label | escape -}}
-          </a>
-        </p>
-      {% endif %}
-    </article>
-  </div>
+<div class="cat-page">
+  <article class="cat-page__inner">
+    {% if section.settings.eyebrow != blank %}
+      <p class="cat-page__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {% endif %}
+    <h1 class="cat-page__title">{{ page.title | escape }}</h1>
+    <div class="cat-page__body">{{ page.content }}</div>
+    {% if section.settings.button_label != blank %}
+      <p>
+        <a
+          class="cat-page__button"
+          href="{{ routes.root_url }}"
+        >
+          {{- section.settings.button_label | escape -}}
+        </a>
+      </p>
+    {% endif %}
+  </article>
 </div>
 
 {% stylesheet %}
-  .cat-page__body h2 {
-    margin: 2rem 0 0.6rem;
+  .cat-page {
+    background: linear-gradient(#faf5ec, #fff 32rem);
   }
 
-  .cat-page__body p,
-  .cat-page__body li {
+  .cat-page__inner {
+    max-width: 52rem;
+    margin-inline: auto;
+    padding: 2.5rem 1.25rem 3.5rem;
+    color: #14161f;
+    font-size: 1.0625rem;
     line-height: 1.65;
   }
 
+  .cat-page__eyebrow {
+    margin: 0 0 0.75rem;
+    color: #0059cf;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .cat-page__title {
+    margin: 0 0 1.25rem;
+    font-family: var(--font-heading--family);
+    font-size: clamp(2.25rem, 8vw, 4rem);
+    font-weight: var(--font-heading--weight, 400);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .cat-page__body h2 {
+    margin: 2rem 0 0.6rem;
+    font-family: var(--font-heading--family);
+    font-size: clamp(1.5rem, 5vw, 2.25rem);
+    font-weight: var(--font-heading--weight, 400);
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  .cat-page__body p {
+    margin: 0 0 1rem;
+  }
+
   .cat-page__body ul {
+    margin: 0 0 1rem;
     padding-left: 1.2rem;
+  }
+
+  .cat-page__body a {
+    color: #0059cf;
+  }
+
+  .cat-page__button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    margin-top: 1rem;
+    padding: 0 1.5rem;
+    border-radius: 999px;
+    background: #14161f;
+    color: #fff;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-decoration: none;
   }
 {% endstylesheet %}
 
