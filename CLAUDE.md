@@ -1528,8 +1528,17 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   code on the site. Remove it only if the owner gives up on AdSense or once ads are placed deliberately.
 - **Gotcha:** Theme Check flags a bare `/` link in generated snippets; use `{{ routes.root_url }}`.
 
+### 6 Dec 2026 — LIVE: council-page rewrite and honest page titles
+- **Owner said "sure go ahead".** `dev` merged to `main` (commit ee98b5f). 45 council page titles changed in
+  the store: 40 to "... hours and rules", 3 to "Does <council> have a cat curfew? Council rules checked"
+  (Blue Mountains, Campbelltown NSW, Gawler), 2 to "... start date and rules" (Boroondara, Merri-bek). The 7
+  councils that state a fine keep "hours, rules and fines".
+- **Verified on aysose.com at 380px:** Knox (new title, description, breadcrumb, six related councils, no
+  full list), Victoria guide (37 councils, clean Wyndham line), homepage (finder with 52 councils), walk-in
+  enclosure (first photo priority, rest lazy). No sideways scroll, no script errors.
+
 ### Open items
-- **Owner:** say "merge it to main" for the council-page rewrite and yes / no to the 45 page-title changes; decide what happens to the PC pages
+- **Owner:** decide what happens to the PC pages
   (leave unlinked, link again, or move to their own domain); decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
   GST on top of its prices; shipping cost of the climbing net (`V528-CAT-CLIMBING-NET-134697`).

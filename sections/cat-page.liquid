@@ -1,0 +1,66 @@
+{% comment %}
+  A plain text page in the cat store's look (About, method and similar). The text is the page's own
+  content, edited in Shopify admin under Online Store > Pages.
+{% endcomment %}
+
+<div class="cat-check-wrap cat-check-wrap--article">
+  <div class="cat-check">
+    <article class="cat-check__article cat-page">
+      {% if section.settings.eyebrow != blank %}
+        <p class="cat-check__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      <h1 class="cat-check__title">{{ page.title | escape }}</h1>
+      <div class="cat-page__body">{{ page.content }}</div>
+      {% if section.settings.button_label != blank %}
+        <p>
+          <a
+            class="cat-check__button"
+            href="{{ routes.root_url }}"
+          >
+            {{- section.settings.button_label | escape -}}
+          </a>
+        </p>
+      {% endif %}
+    </article>
+  </div>
+</div>
+
+{% stylesheet %}
+  .cat-page__body h2 {
+    margin: 2rem 0 0.6rem;
+  }
+
+  .cat-page__body p,
+  .cat-page__body li {
+    line-height: 1.65;
+  }
+
+  .cat-page__body ul {
+    padding-left: 1.2rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Cat store text page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small line above the heading",
+      "default": "About"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button back to the checker",
+      "default": "Check your council"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cat store text page"
+    }
+  ]
+}
+{% endschema %}
