@@ -1554,9 +1554,13 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - **Gotcha:** Theme Check warns (ValidScopedCSSClass) when a section uses CSS classes defined in another
   section's stylesheet; give each section its own styles.
 
+### 6 Dec 2026 — LIVE: phone layout, About page
+- **Owner said "go ahead, merge it, but do not add my name".** `dev` merged to `main` (commit c8fcd22).
+  `seo.hidden` removed from the About page (id 116970094676); "About" added to the main menu (now: Cat curfew
+  checker, Cat enclosures, Cat trees, About, Contact). **No person's name goes on the About page.**
+
 ### Open items
-- **Owner:** say "merge it to main" for the phone layout and the About page (and whether to put a name on it);
-  decide what happens to the PC pages
+- **Owner:** decide what happens to the PC pages
   (leave unlinked, link again, or move to their own domain); decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
   GST on top of its prices; shipping cost of the climbing net (`V528-CAT-CLIMBING-NET-134697`).
