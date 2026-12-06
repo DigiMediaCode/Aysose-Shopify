@@ -62,6 +62,7 @@ const councils = data.councils
   .sort((a, b) => a.short_name.localeCompare(b.short_name));
 
 function summary(council) {
+  if (council.summary) return council.summary;
   const name = council.short_name;
   if (council.rule === '24-hour') {
     return `${name} requires cats to stay on their owner's property at all times, day and night.`;
@@ -76,6 +77,72 @@ function summary(council) {
     return `${name} has no cat curfew in force yet, but one has been adopted and is due to start.`;
   }
   return `${name} does not have a cat curfew, going by the council's own page.`;
+}
+
+// Visible breadcrumb plus the same trail as structured data. Kept on separate lines so Liquid never sees double braces.
+function crumbs(trail) {
+  const items = trail
+    .map(([name, path], index) =>
+      [
+        '    {',
+        '      "@type": "ListItem",',
+        `      "position": ${index + 1},`,
+        `      "name": ${JSON.stringify(name)}${path ? ',' : ''}`,
+        path ? `      "item": "{{ shop.url }}${path}"` : null,
+        '    }',
+      ]
+        .filter(Boolean)
+        .join('\n')
+    )
+    .join(',\n');
+  return `<nav aria-label="Breadcrumb">
+<ol class="cat-check__crumbs">
+${trail.map(([name, path]) => (path ? `  <li><a href="${path}">${esc(name)}</a></li>` : `  <li aria-current="page">${esc(name)}</li>`)).join('\n')}
+</ol>
+</nav>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+${items}
+  ]
+}
+</script>`;
+}
+
+const SIBLING_HEADINGS = {
+  '24-hour': 'with a 24-hour rule',
+  night: 'with an overnight curfew',
+  partial: 'with rules for some cats or areas',
+  none: 'with no curfew in force',
+};
+
+// Up to six other councils in the same state with the same kind of rule, starting after this one in the alphabet.
+function siblings(council) {
+  const same = councils.filter((other) => other.state === council.state && other.rule === council.rule);
+  const at = same.indexOf(council);
+  const picked = [...same.slice(at + 1), ...same.slice(0, at)].slice(0, 6);
+  if (!picked.length) return '';
+  return `<h2>Other ${esc(STATE_NAMES[council.state] || council.state)} councils ${SIBLING_HEADINGS[council.rule]}</h2>
+<ul class="cat-check__siblings">
+${picked.map((other) => `  <li><a href="/pages/${handleFor(other)}">${esc(other.short_name)}</a></li>`).join('\n')}
+</ul>`;
+}
+
+// Search description: the answer, then only the details this council's page really has.
+function description(council) {
+  const has = [
+    council.rule !== 'none' && council.hours && 'hours',
+    council.in_force_since && 'start date',
+    council.fine && 'the fine',
+    council.allowed && 'what is allowed',
+  ].filter(Boolean);
+  const list = has.length > 1 ? `${has.slice(0, -1).join(', ')} and ${has.at(-1)}` : has[0];
+  const first = summary(council);
+  const tail = `${list ? `See ${list}, with the council's own source. ` : `With the council's own source. `}Checked ${council.checked}.`;
+  const short = `Checked ${council.checked} against the council's own page.`;
+  return `${first} ${tail}`.length <= 158 ? `${first} ${tail}` : `${first} ${short}`.length <= 165 ? `${first} ${short}` : first;
 }
 
 function article(council) {
@@ -99,7 +166,12 @@ function article(council) {
       : `<h2>How owners keep to a curfew</h2>
 <p>A curfew is about where the cat is, not about locking it in a room. These are the usual ways owners keep to one:</p>`;
 
-  return `<p class="cat-check__eyebrow">${esc(state)} &middot; ${esc(council.council)}</p>
+  const trail = [['Cat curfew checker', '/']];
+  if (STATE_HUBS[council.state]) trail.push([state, `/pages/${stateHandle(council.state)}`]);
+  trail.push([council.short_name, null]);
+
+  return `${crumbs(trail)}
+<p class="cat-check__eyebrow">${esc(state)} &middot; ${esc(council.council)}</p>
 <h1 class="cat-check__title">Cat curfew in ${esc(council.short_name)}</h1>
 <div class="cat-check__answer cat-check__answer--${esc(council.rule)}">
   <span class="cat-check__answer-label">Is there a cat curfew?</span>
@@ -131,7 +203,8 @@ ${
     ? `<h2>Cat rules in ${esc(state)}</h2>
 <p>${esc(stateNote.text)}${stateNote.source_url ? ` <a href="${esc(stateNote.source_url)}" rel="noopener" target="_blank">Official source</a>.` : ''}</p>`
     : ''
-}${
+}
+${siblings(council)}${
   STATE_HUBS[council.state]
     ? `\n<p><a href="/pages/${stateHandle(council.state)}">Compare every ${esc(state)} council we have checked</a>.</p>`
     : ''
@@ -161,11 +234,13 @@ function stateArticle(code) {
   const { list, text } = stateFacts(code);
   const item = (council) => {
     const badge = council.rule === 'none' && council.upcoming ? 'Not yet in force' : RULES[council.rule].badge;
-    const bits = [council.rule !== 'none' && council.hours, council.in_force_since && `since ${council.in_force_since}`].filter(Boolean);
+    const since = council.since_short || council.in_force_since;
+    const bits = [council.rule !== 'none' && (council.hours_short || council.hours), since && `since ${since}`].filter(Boolean);
     return `  <li data-rule="${esc(council.rule)}"><a href="/pages/${handleFor(council)}"><span>${esc(council.short_name)}</span><small>${esc(badge)}${bits.length ? ` &middot; ${esc(bits.join(', '))}` : ''}</small></a></li>`;
   };
   const dated = list.filter((council) => council.upcoming || council.enforcement_note);
-  return `<p class="cat-check__eyebrow">State guide &middot; ${list.length} councils checked</p>
+  return `${crumbs([['Cat curfew checker', '/'], [state, null]])}
+<p class="cat-check__eyebrow">State guide &middot; ${list.length} councils checked</p>
 <h1 class="cat-check__title">Cat curfew in ${esc(state)}</h1>
 <div class="cat-check__answer cat-check__answer--partial">
   <span class="cat-check__answer-label">Is there a cat curfew in ${esc(state)}?</span>
@@ -190,6 +265,11 @@ ${dated.map((council) => `  <li><strong><a href="/pages/${handleFor(council)}">$
 <p class="cat-check__source">Checked ${esc(data.checked)} against each council's own page. Councils change these rules, so confirm on the council's page before relying on this summary. It is general information, not legal advice.</p>`;
 }
 
+function stateDescription(code) {
+  const full = `${STATE_HUBS[code].lead} ${stateFacts(code).text}`;
+  const text = full.length <= 160 ? full : stateFacts(code).text;
+  return text.length <= 160 ? text : `${STATE_HUBS[code].lead} ${stateFacts(code).list.length} councils checked, each with its hours, start date and source.`;
+}
 
 const header = (what) =>
   `{%- comment -%}\n  Generated by tools/generate-council-pages.mjs from tools/councils.json. Do not edit by hand.\n  ${what}\n{%- endcomment -%}\n`;
@@ -198,12 +278,12 @@ let articles = header('The written part of one council page, chosen by the page 
 let meta = header('The search description of one council page, chosen by the page handle.') + '{%- case handle -%}\n';
 for (const council of councils) {
   articles += `{%- when '${handleFor(council)}' -%}\n${article(council)}\n`;
-  meta += `{%- when '${handleFor(council)}' -%}${plain(summary(council))} Hours, start date, what is allowed and the council's own source, checked ${plain(council.checked)}.\n`;
+  meta += `{%- when '${handleFor(council)}' -%}${plain(description(council))}\n`;
 }
 let stateLinks = header('One link per state guide.');
 for (const code of Object.keys(STATE_HUBS)) {
   articles += `{%- when '${stateHandle(code)}' -%}\n${stateArticle(code)}\n`;
-  meta += `{%- when '${stateHandle(code)}' -%}${plain(STATE_HUBS[code].lead)} ${plain(stateFacts(code).text)} Checked ${plain(data.checked)}.\n`;
+  meta += `{%- when '${stateHandle(code)}' -%}${plain(stateDescription(code))}\n`;
   stateLinks += `<a href="/pages/${stateHandle(code)}">${esc(STATE_NAMES[code])}</a>\n`;
 }
 articles += '{%- endcase -%}\n';
@@ -219,9 +299,15 @@ writeFileSync(join(root, 'snippets/cat-council-meta.liquid'), meta);
 writeFileSync(join(root, 'snippets/cat-council-links.liquid'), links);
 writeFileSync(join(root, 'snippets/cat-state-links.liquid'), stateLinks);
 
+function pageTitle(council) {
+  const name = council.short_name;
+  if (council.rule === 'none') return council.upcoming ? `Cat curfew in ${name}: start date and rules` : `Does ${name} have a cat curfew? Council rules checked`;
+  return council.fine ? `Cat curfew in ${name}: hours, rules and fines` : `Cat curfew in ${name}: hours and rules`;
+}
+
 // The list of pages to create in Shopify (title, handle, template "council-cat").
 const pages = councils.map((council) => ({
-  title: `Cat curfew in ${council.short_name}: hours, rules and fines`,
+  title: pageTitle(council),
   handle: handleFor(council),
 }));
 for (const code of Object.keys(STATE_HUBS)) {

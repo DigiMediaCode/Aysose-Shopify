@@ -44,19 +44,16 @@
     </header>
   {% endif %}
 
+  {% if council_article == '' %}
   <div
     class="cat-check__finder"
     id="find-council"
     data-cat-finder
-    data-cat-limit="{% if council_article != '' %}6{% else %}10{% endif %}"
+    data-cat-limit="10"
     data-reveal
   >
     <h2 class="cat-check__h2">
-      {%- if council_article != '' -%}
-        {{ section.settings.list_heading_other | default: 'Other councils' | escape }}
-      {%- else -%}
-        {{ section.settings.list_heading | default: 'Find your council' | escape }}
-      {%- endif -%}
+              {{ section.settings.list_heading | default: 'Find your council' | escape }}
     </h2>
     <label
       class="visually-hidden"
@@ -102,6 +99,7 @@
       {{ section.settings.more_label | default: 'Show all councils' | escape }}
     </button>
   </div>
+  {% endif %}
 
   {% if section.settings.state_heading != blank %}
     <nav
@@ -342,6 +340,54 @@
   .cat-check__state-links a:hover {
     border-color: #0059cf;
     color: #0059cf;
+  }
+
+  .cat-check__crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.5rem;
+    margin: 0 0 0.9rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+  }
+
+  .cat-check__crumbs li + li::before {
+    content: '\203A';
+    margin-right: 0.5rem;
+    opacity: 0.55;
+  }
+
+  .cat-check__crumbs a {
+    display: inline-block;
+    padding: 0.35rem 0;
+    color: inherit;
+  }
+
+  .cat-check__siblings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cat-check__siblings a {
+    display: inline-block;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid rgb(0 0 0 / 0.14);
+    border-radius: 999px;
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+    font-size: 0.9375rem;
+  }
+
+  .cat-check__article p a,
+  .cat-check__article dd a,
+  .cat-check__article li > a:only-child {
+    padding-block: 0.2rem;
   }
 
   .cat-check__list--state {

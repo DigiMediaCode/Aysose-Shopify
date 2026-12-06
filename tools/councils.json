@@ -69,7 +69,10 @@
       "caveat": "Checked in the first week of December 2026: the page says fines for the extended (daytime) hours start 'in December 2026' without a day, so whether they have started yet is not stated.",
       "source_url": "https://www.wyndham.vic.gov.au/services/pets-animals/rules-having-pets/keeping-dogs-and-cats",
       "checked": "5 December 2026",
-      "confidence": "high"
+      "confidence": "high",
+      "summary": "Wyndham has had a 24-hour cat containment rule since 1 January 2026. The council says it will not fine for the daytime hours until December 2026; the 10pm to 6am curfew is already enforced.",
+      "hours_short": "24 hours a day",
+      "since_short": "1 January 2026"
     },
     {
       "council": "Knox City Council",
