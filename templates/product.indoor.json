@@ -1,0 +1,64 @@
+{
+  "sections": {
+    "main": {
+      "type": "cat-product",
+      "blocks": {
+        "delivery": {
+          "type": "fact",
+          "settings": {
+            "icon": "truck",
+            "title": "Free delivery to six states",
+            "text": "<p>Free to NSW, VIC, ACT, QLD, SA and TAS. $149 to WA and NT. <a href=\"/policies/shipping-policy\">Shipping policy</a></p>"
+          }
+        },
+        "dispatch": {
+          "type": "fact",
+          "settings": {
+            "icon": "box",
+            "title": "Sent from Australian stock",
+            "text": "<p>Normally sent within 1-2 business days. Delivery usually takes up to 7 business days after that, longer to regional and remote addresses.</p>"
+          }
+        },
+        "measure": {
+          "type": "fact",
+          "settings": {
+            "icon": "ruler",
+            "title": "Measure your space first",
+            "text": "<p>Check the sizes on this page against your room before you order. Questions about a model? <a href=\"/pages/contact\">Ask us first</a>.</p>"
+          }
+        },
+        "acl": {
+          "type": "fact",
+          "settings": {
+            "icon": "shield",
+            "title": "Covered by Australian Consumer Law",
+            "text": "<p>If it arrives faulty, damaged or not as described, you get a remedy. <a href=\"/policies/refund-policy\">Returns policy</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "delivery",
+        "dispatch",
+        "measure",
+        "acl"
+      ],
+      "settings": {
+        "eyebrow": "For indoor cats",
+        "collection": "cat-trees"
+      }
+    },
+    "more": {
+      "type": "ay-product-row",
+      "settings": {
+        "heading": "More for indoor cats",
+        "limit": 4,
+        "link_label": "View all",
+        "collection": "cat-trees"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "more"
+  ]
+}
