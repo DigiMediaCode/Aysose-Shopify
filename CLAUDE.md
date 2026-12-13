@@ -1779,6 +1779,15 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - **Nothing links to "What is a cat curfew?" yet** (it is only in the sitemap). Proposed: a "Guides" row on
   the homepage. Not built.
 
+### 13 Dec 2026 — Guides row on the homepage (on `dev`, NOT live)
+- **Owner said "go ahead, build the Guides row".** New section `sections/cat-guides.liquid`, placed on the
+  homepage after the three steps. Each guide is a block (page, small label, title, one line).
+- **A guide only shows when its page is not hidden from search engines** (`seo.hidden`), so all eight guides
+  are already set up in `templates/index.json` and each appears by itself when its page is made public.
+  The whole row hides if none show. Today it shows three: what is a cat curfew, Melbourne, catio cost.
+- Checked on the `dev` preview at 380px and 1280px: three cards, no sideways scroll, no script errors.
+  Theme Check 50. `dev` is ahead of `main` by this one change.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
