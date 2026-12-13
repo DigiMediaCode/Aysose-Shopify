@@ -1719,8 +1719,18 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   the cat pages on impressions by 10 January 2027. Proposed: put the PC checker link back in the footer.
   Waiting for the owner's word.
 
+### 13 Dec 2026 — AdSense refused; footer link to the PC checker (on `dev`, NOT live)
+- **AdSense:** refused for "Low-value content" (owner's screenshot). Site ownership is verified. Advice
+  given: do not press "Request review" yet; re-apply after the guides are live and traffic has held for a
+  few weeks. The AdSense code still loads on every page.
+- **Footer:** `sections/cat-footer.liquid` has two new settings, "Extra link text" and "Extra link" (a small
+  link in the bottom line, shown only when both are filled). Set to "Can my PC run GTA 6?" ->
+  `/pages/can-my-pc-run-gta-6`. This reverses the 6 Dec decision to leave the PC pages unlinked.
+  Checked on the `dev` preview at 380px: link present, no sideways scroll, no script errors. Theme Check 50.
+- `dev` is at dff0cf3. The working branch also holds the Melbourne guide build, which is still not on `dev`.
+
 ### Open items
-- **PC pages: owner decided on 6 Dec to leave them unlinked** (no menu or footer link; they stay published).
+- PC pages: footer link built on `dev` on 13 Dec, waiting for the owner's word to go live.
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
   GST on top of its prices; shipping cost of the climbing net (`V528-CAT-CLIMBING-NET-134697`).
