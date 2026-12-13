@@ -1788,6 +1788,13 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - Checked on the `dev` preview at 380px and 1280px: three cards, no sideways scroll, no script errors.
   Theme Check 50. `dev` is ahead of `main` by this one change.
 
+### 13 Dec 2026 — LIVE: Guides row on the homepage
+- **Owner said "go ahead, merge it to main".** `dev` merged to `main` (fast-forward, commit a21f4f2).
+- **Verified on aysose.com at 380px and 1280px:** the row shows three cards (what is a cat curfew,
+  Melbourne, catio cost) with the right links; no sideways scroll; no script errors.
+- Next: unhide `keep-cat-on-property-australia` around 16-17 Dec on the owner's word; its card then
+  appears by itself.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
