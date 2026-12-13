@@ -2,7 +2,7 @@
 
 ## How these were found, and the limit
 
-About 2,400 real search phrases were collected on 13 Dec 2026 from Google Australia's own suggestions
+About 2,500 real search phrases were collected on 13 Dec 2026 from Google Australia's own suggestions
 (what Google offers when people start typing), from 50 seed phrases. The full list is in
 `keywords-raw.csv`. Suggestions prove people search a phrase; they do **not** give a monthly number.
 **Volumes need Google Keyword Planner (free, inside a Google Ads account, no spend needed) or Search

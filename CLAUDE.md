@@ -1671,6 +1671,45 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   Knox: right answer lines, descriptions present, no noindex, no sideways scroll, no script errors.
 - **Owner only:** the homepage description still says "52 Australian councils" (Online Store -> Preferences).
 
+### 13 Dec 2026 — Social profile kit, group posts, SEO programme (nothing new is live)
+- **Social profiles:** the owner's six profiles (all still gym-wear content) could not be read from here.
+  Made a profile picture, four cover images, bio text and per-platform steps in `drafts/social/`, and three
+  Facebook group posts (Wyndham, Glen Eira, Mount Alexander) in `drafts/social/group-posts.md`.
+- **Search Console "noindex" on `/pages/cat-curfew-checker` is intended** (same content as the homepage).
+- **Owner's brief:** act as the store's SEO lead: research, keywords, content, off-page plan (he will build
+  software to run off-page work).
+- **Research (`drafts/seo-strategy/01-research.md`):** Google's November 2026 core update finished rolling
+  out on 24 Nov at about 14:03 UTC; our first traffic collapse began about 15:00 UTC the same day. That is
+  a better explanation of the on / off pattern than the Amazon buttons. A December core update is
+  pre-announced, so more swings are likely. Google's spam policy names "automated programs or services to
+  create links" as link spam. FAQ rich results were retired on 7 May 2026. llms.txt is not used by Google.
+- **Keywords (`02-keywords.md`, `keywords-raw.csv`):** 3,851 phrases from Google Australia suggestions (no
+  volumes; needs the owner's Keyword Planner). Own: "cat curfew" / "cat containment laws" + state, city and
+  council. Guides: what a curfew is, keeping a cat on the property, catio approval, neighbour's cat, is
+  containment cruel, transition plan. Product terms are support only (big retailers undercut us).
+  Councils people search that we lack: Greater Geelong, Hume, Bayside, Moonee Valley (sites blocked).
+- **Content written, not in the store:** six guides in `drafts/guides/` (list, handles, titles and
+  descriptions in `drafts/guides/PAGES.md`), each sourced from RSPCA Australia, the Cat Protection Society,
+  Victoria Legal Aid, the Acts and regulations, and council pages. Source links were read by research
+  agents; open each once before publishing.
+- **Melbourne city guide:** the generator now writes `cat-curfew-greater-melbourne` (28 of 31 councils).
+  **On the working branch only, not on `dev`:** the "Melbourne" link in the state row would lead nowhere
+  until the Shopify page exists. Theme Check 50. Other city guides not built (they would copy the state guides).
+- **Off-page (`04-offpage-software-spec.md`, `05-outreach-templates.md`):** the software may find prospects,
+  watch councils for rule changes, draft emails and posts, and track mentions and links; a person approves
+  and sends. It must never auto-post links, comments or directory entries.
+- **Product concern found while writing:** Victoria's guideline for a permanent enclosure is 2 square
+  metres per cat and 2 m high; the $799 enclosure (1.98 x 0.93 x 1.72 m) is under both and the $1,299
+  walk-in (1.87 m high) is under the height and over NSW's 1.8 m no-approval height. RSPCA Australia does
+  not recommend enclosures that stand apart from the house. The guides say this plainly; the product pages
+  do not yet.
+- **Connector:** on 13 Dec the store check returned SeenSheen. Nothing else was read or changed. No pages
+  were created on Aysose.
+- **When the connector is back on Aysose:** create the Melbourne page and the six guides hidden, push the
+  working branch to `dev`, preview at 380px, then release one or two at a time on the owner's word.
+- To re-check: Wyndham (search summaries say the grace period ended 1 Dec 2026), Alpine Shire (reported
+  24-hour curfew).
+
 ### Open items
 - **PC pages: owner decided on 6 Dec to leave them unlinked** (no menu or footer link; they stay published).
 - **Owner:** decide WA / NT delivery for small items and
