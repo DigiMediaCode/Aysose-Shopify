@@ -1729,8 +1729,12 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   Checked on the `dev` preview at 380px: link present, no sideways scroll, no script errors. Theme Check 50.
 - `dev` is at dff0cf3. The working branch also holds the Melbourne guide build, which is still not on `dev`.
 
+### 13 Dec 2026 — LIVE: footer link to the PC checker
+- **Owner said "go ahead, merge it to main".** `dev` merged to `main` (fast-forward, commit dff0cf3).
+- **Verified on aysose.com at 380px:** the footer shows "Can my PC run GTA 6?" linking to
+  `/pages/can-my-pc-run-gta-6`, which loads; no sideways scroll, no script errors.
+
 ### Open items
-- PC pages: footer link built on `dev` on 13 Dec, waiting for the owner's word to go live.
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
   GST on top of its prices; shipping cost of the climbing net (`V528-CAT-CLIMBING-NET-134697`).
