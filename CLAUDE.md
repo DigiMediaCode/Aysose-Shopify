@@ -1734,6 +1734,37 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - **Verified on aysose.com at 380px:** the footer shows "Can my PC run GTA 6?" linking to
   `/pages/can-my-pc-run-gta-6`, which loads; no sideways scroll, no script errors.
 
+### 13 Dec 2026 — Six guides and the Melbourne page created (hidden); Melbourne build on `dev`, NOT live
+- **Owner said "connector is switched to Aysose, go ahead and create the guide pages".** Store check first,
+  alone: Aysose.
+- **Seven pages created, all published but hidden with `seo.hidden` = 1, none in a menu:**
+  | Handle | Page id | Template |
+  |---|---|---|
+  | `cat-curfew-greater-melbourne` | 117295874132 | `council-cat` |
+  | `what-is-a-cat-curfew` | 117296005204 | `cat-guide` |
+  | `keep-cat-on-property-australia` | 117296037972 | `cat-guide` |
+  | `catio-council-approval-australia` | 117296070740 | `cat-guide` |
+  | `neighbours-cat-in-yard-australia` | 117296103508 | `cat-guide` |
+  | `are-cat-enclosures-cruel` | 117296136276 | `cat-guide` |
+  | `outdoor-cat-to-curfew-plan` | 117296169044 | `cat-guide` |
+  The six guides have a search description. Their text is page content (copies in `drafts/guides/`).
+- **Source links checked (35):** 27 open; 7 refuse automated requests (AVA policy, Ballina PDF, Baw Baw PDF,
+  Coffs Harbour, Lismore, Moreton Bay, Uralla PDF), not confirmed in a normal browser; 1 was dead (an RSPCA
+  NSW PDF) and was removed from the neighbour guide, with an unsourced line about handling a trapped cat.
+- **`dev` (commit 615304c) now holds:** the Melbourne city guide build, a "Melbourne" link in the state row,
+  styles for state lists and numbered steps in `sections/cat-page.liquid`, and the `cat-guide` label changed
+  from "Buying guide" to "Guide". `main` is unchanged (dff0cf3).
+- **On the live theme today:** the six guides already render (the `cat-guide` template is live) but without
+  the list styles; the Melbourne page shows only a title. All seven are hidden from search either way.
+- **Checked on the `dev` preview at 380px:** all seven return 200, one main heading, noindex present,
+  descriptions present, no sideways scroll, no script errors. Theme Check 50.
+- **Gotcha:** several large page-create calls sent at once crashed the session worker and none ran. Send one
+  page per call, then read the page list back.
+- **To release: merge `dev` to `main`, confirm the sync, then remove `seo.hidden` one or two pages at a time,
+  a few days apart** (suggested order: what-is-a-cat-curfew + Melbourne, then keep-cat-on-property,
+  catio approval, neighbour's cat, are-enclosures-cruel, outdoor-to-curfew plan). Add links to the guides
+  from the homepage or footer when they are public; nothing links to them yet.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
