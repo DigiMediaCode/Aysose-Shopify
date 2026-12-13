@@ -102,6 +102,11 @@
     {% if section.settings.note != blank %}
       <p>{{ section.settings.note | escape }}</p>
     {% endif %}
+    {% if section.settings.extra_label != blank and section.settings.extra_link != blank %}
+      <p>
+        <a class="cat-foot__extra" href="{{ section.settings.extra_link }}">{{ section.settings.extra_label | escape }}</a>
+      </p>
+    {% endif %}
     {% if section.settings.show_payments and shop.enabled_payment_types.size > 0 %}
       <ul class="cat-foot__pay">
         {% for type in shop.enabled_payment_types %}
@@ -113,6 +118,12 @@
 </div>
 
 {% stylesheet %}
+  .cat-foot__extra {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
   .cat-foot {
     position: relative;
     margin-top: 4.5rem;
@@ -477,6 +488,17 @@
       "id": "note",
       "label": "Small note",
       "default": "Council information is a general summary, not legal advice."
+    },
+    {
+      "type": "text",
+      "id": "extra_label",
+      "label": "Extra link text",
+      "info": "A small link in the bottom line. Shown only when both boxes are filled."
+    },
+    {
+      "type": "url",
+      "id": "extra_link",
+      "label": "Extra link"
     },
     {
       "type": "checkbox",
