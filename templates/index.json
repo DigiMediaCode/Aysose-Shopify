@@ -173,6 +173,97 @@
         "heading": "Outdoor time, on your property",
         "text": "A cat enclosure gives your cat fresh air and sun without leaving your property."
       }
+    },
+    "guides": {
+      "type": "cat-guides",
+      "blocks": {
+        "what": {
+          "type": "guide",
+          "settings": {
+            "page": "what-is-a-cat-curfew",
+            "label": "The basics",
+            "title": "What is a cat curfew?",
+            "text": "Overnight and 24-hour rules, who sets them and how they are enforced."
+          }
+        },
+        "melb": {
+          "type": "guide",
+          "settings": {
+            "page": "cat-curfew-greater-melbourne",
+            "label": "City guide",
+            "title": "Cat curfew in Melbourne",
+            "text": "Council by council across Greater Melbourne."
+          }
+        },
+        "keep": {
+          "type": "guide",
+          "settings": {
+            "page": "keep-cat-on-property-australia",
+            "label": "How to",
+            "title": "Keep a cat on your property",
+            "text": "Fencing, netting, rollers and enclosures compared."
+          }
+        },
+        "approval": {
+          "type": "guide",
+          "settings": {
+            "page": "catio-council-approval-australia",
+            "label": "Before you build",
+            "title": "Do you need council approval for a catio?",
+            "text": "Size and height limits by state."
+          }
+        },
+        "neighbour": {
+          "type": "guide",
+          "settings": {
+            "page": "neighbours-cat-in-yard-australia",
+            "label": "Neighbours",
+            "title": "A neighbour's cat in your yard",
+            "text": "What works, and what each state lets you do."
+          }
+        },
+        "cruel": {
+          "type": "guide",
+          "settings": {
+            "page": "are-cat-enclosures-cruel",
+            "label": "Welfare",
+            "title": "Are cat enclosures cruel?",
+            "text": "What RSPCA Australia and vets say a contained cat needs."
+          }
+        },
+        "plan": {
+          "type": "guide",
+          "settings": {
+            "page": "outdoor-cat-to-curfew-plan",
+            "label": "Step by step",
+            "title": "Moving an outdoor cat to a curfew",
+            "text": "A staged plan: nights first, then dawn and dusk, then days."
+          }
+        },
+        "cost": {
+          "type": "guide",
+          "settings": {
+            "page": "catio-cost-australia",
+            "label": "Buying guide",
+            "title": "How much does a catio cost?",
+            "text": "Price ranges we read on Australian sellers' own pages."
+          }
+        }
+      },
+      "block_order": [
+        "what",
+        "melb",
+        "keep",
+        "approval",
+        "neighbour",
+        "cruel",
+        "plan",
+        "cost"
+      ],
+      "settings": {
+        "heading": "Guides for cat owners",
+        "intro": "Plain answers, with the council, RSPCA and legal sources linked on every page."
+      }
     }
   },
   "order": [
@@ -180,6 +271,7 @@
     "strip",
     "checker",
     "steps",
+    "guides",
     "feature",
     "catios"
   ]
