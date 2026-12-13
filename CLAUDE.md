@@ -1765,6 +1765,20 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   catio approval, neighbour's cat, are-enclosures-cruel, outdoor-to-curfew plan). Add links to the guides
   from the homepage or footer when they are public; nothing links to them yet.
 
+### 13 Dec 2026 — LIVE: Melbourne guide and "What is a cat curfew?"; five guides still hidden
+- **Owner said "go ahead, merge it to main".** Store check first, alone: Aysose. `dev` merged to `main`
+  (fast-forward, commit 615304c); sync to the live theme confirmed (the Melbourne page showed its full text)
+  before `seo.hidden` was removed from `cat-curfew-greater-melbourne` (id 117295874132) and
+  `what-is-a-cat-curfew` (id 117296005204).
+- **Verified on aysose.com at 380px:** both pages return 200 with no noindex, one main heading, description
+  present; the homepage state row links to Melbourne; a still-hidden guide keeps its noindex; no sideways
+  scroll; no script errors.
+- **Still hidden (release one every 3-4 days, on the owner's word):** `keep-cat-on-property-australia`,
+  `catio-council-approval-australia`, `neighbours-cat-in-yard-australia`, `are-cat-enclosures-cruel`,
+  `outdoor-cat-to-curfew-plan`.
+- **Nothing links to "What is a cat curfew?" yet** (it is only in the sitemap). Proposed: a "Guides" row on
+  the homepage. Not built.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
