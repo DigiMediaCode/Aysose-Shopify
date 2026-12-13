@@ -3,7 +3,7 @@
     "main": {
       "type": "cat-page",
       "settings": {
-        "eyebrow": "Buying guide",
+        "eyebrow": "Guide",
         "button_label": "Check your council"
       }
     }
