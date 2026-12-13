@@ -1710,6 +1710,15 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - To re-check: Wyndham (search summaries say the grace period ended 1 Dec 2026), Alpine Shire (reported
   24-hour curfew).
 
+### 13 Dec 2026 — PC traffic back; owner asked about converting to a gaming store
+- **Owner's Search Console screen (last 24 hours):** 273 clicks, about 15,000 impressions, click rate 1.8%,
+  average position 6.1. Top queries are all "<graphics card> gta 6". No cat query in the top ten by clicks.
+- **Advice given:** do not convert to a gaming store (visitors are worldwide, checking a part they already
+  own; brand-name gaming gear is undercut by big retailers; this traffic has switched off twice). Treat the
+  PC pages as an audience site earning from ads and the email list, keep the cat store beside it, and judge
+  the cat pages on impressions by 10 January 2027. Proposed: put the PC checker link back in the footer.
+  Waiting for the owner's word.
+
 ### Open items
 - **PC pages: owner decided on 6 Dec to leave them unlinked** (no menu or footer link; they stay published).
 - **Owner:** decide WA / NT delivery for small items and
