@@ -63,6 +63,90 @@ const councils = data.councils
   .filter((council) => RULES[council.rule] && council.source_url)
   .sort((a, b) => a.short_name.localeCompare(b.short_name));
 
+// ---- City guides: only where a city's councils are a clear subset of the state guide (so the page is not a copy of it). ----
+const METRO_HUBS = {
+  'greater-melbourne': {
+    city: 'Melbourne',
+    state: 'VIC',
+    total: 31,
+    slugs: ['banyule', 'boroondara', 'brimbank', 'cardinia', 'casey', 'darebin', 'frankston', 'glen-eira', 'greater-dandenong', 'hobsons-bay', 'kingston', 'knox', 'manningham', 'maribyrnong', 'maroondah', 'melbourne', 'melton', 'merri-bek', 'monash', 'mornington-peninsula', 'nillumbik', 'port-phillip', 'stonnington', 'whitehorse', 'whittlesea', 'wyndham', 'yarra', 'yarra-ranges'],
+    unchecked: ['Bayside', 'Hume', 'Moonee Valley'],
+    centre: 'melbourne',
+  },
+};
+const metroHandle = (key) => `cat-curfew-${key}`;
+const metroList = (key) => {
+  const hub = METRO_HUBS[key];
+  const list = councils.filter((council) => council.state === hub.state && hub.slugs.includes(council.slug));
+  if (list.length !== hub.slugs.length) throw new Error(`${key}: a listed council is missing from councils.json`);
+  return list;
+};
+const METRO_GROUPS = [
+  ['24-hour', 'Cats kept in at all times'],
+  ['night', 'Overnight curfew'],
+  ['partial', 'Rules for some cats or some areas'],
+  ['pending', 'Adopted, not yet in force'],
+  ['none', 'No curfew in force'],
+];
+const metroGroupOf = (council) => (pending(council) ? 'pending' : council.rule);
+function metroCounts(key) {
+  const list = metroList(key);
+  const n = (group) => list.filter((council) => metroGroupOf(council) === group).length;
+  const parts = [
+    [n('24-hour'), 'keep cats in at all times', 'keeps cats in at all times'],
+    [n('night'), 'have an overnight curfew', 'has an overnight curfew'],
+    [n('partial'), 'have rules for some cats or areas', 'has rules for some cats or areas'],
+    [n('pending'), 'have adopted a curfew that has not started', 'has adopted a curfew that has not started'],
+    [n('none'), 'have no curfew', 'has no curfew'],
+  ]
+    .filter(([count]) => count)
+    .map(([count, many, one]) => `${count} ${count === 1 ? one : many}`);
+  return `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}`;
+}
+function metroArticle(key) {
+  const hub = METRO_HUBS[key];
+  const list = metroList(key);
+  const state = STATE_NAMES[hub.state];
+  const item = (council) => {
+    const since = council.since_short || council.in_force_since;
+    const bits = [council.rule !== 'none' && (council.hours_short || council.hours), since && `since ${since}`, pending(council) && council.upcoming].filter(Boolean);
+    return `  <li data-rule="${esc(council.rule)}"><a href="/pages/${handleFor(council)}"><span>${esc(council.short_name)}</span>${bits.length ? `<small>${esc(bits.join(', '))}</small>` : ''}</a></li>`;
+  };
+  const groups = METRO_GROUPS.map(([group, heading]) => {
+    const members = list.filter((council) => metroGroupOf(council) === group);
+    if (!members.length) return '';
+    return `<h2>${esc(heading)} (${members.length})</h2>
+<ul class="cat-check__list cat-check__list--state">
+${members.map(item).join('\n')}
+</ul>`;
+  }).filter(Boolean).join('\n');
+  const centre = councils.find((council) => council.slug === hub.centre);
+  const dated = list.filter((council) => council.upcoming || council.enforcement_note);
+  return `${crumbs([['Cat curfew checker', '/'], [state, `/pages/${stateHandle(hub.state)}`], [hub.city, null]])}
+<p class="cat-check__eyebrow">City guide &middot; ${list.length} of ${hub.total} ${esc(hub.city)} councils checked</p>
+<h1 class="cat-check__title">Cat curfew in ${esc(hub.city)}</h1>
+<div class="cat-check__answer cat-check__answer--partial">
+  <span class="cat-check__answer-label">Is there a cat curfew in ${esc(hub.city)}?</span>
+  <strong>It depends on your council</strong>
+  <p>${esc(hub.city)} has no single cat curfew. Greater ${esc(hub.city)} is split into ${hub.total} councils and each sets its own rule. Of the ${list.length} we have checked, ${esc(metroCounts(key))}.</p>
+</div>
+<p>Find your council below. Each one links to its own page with the hours, the start date, what is allowed and the link to the council's own source. Not sure which council you are in? The Victorian Government's <a href="https://www.vic.gov.au/know-your-council" rel="noopener" target="_blank">Know Your Council</a> site finds it from your address.</p>
+${groups}
+${centre ? `<h2>The City of ${esc(hub.city)} itself</h2>
+<p>&ldquo;${esc(hub.city)}&rdquo; can also mean the central council, the City of ${esc(hub.city)}, which covers the CBD and nearby suburbs. ${esc(summary(centre))} <a href="/pages/${handleFor(centre)}">See the City of ${esc(hub.city)} page</a>.</p>` : ''}
+${dated.length ? `<h2>Dates and changes to watch in ${esc(hub.city)}</h2>
+<ul class="cat-check__ways">
+${dated.map((council) => `  <li><strong><a href="/pages/${handleFor(council)}">${esc(council.short_name)}</a>.</strong> ${esc(sentence(council.upcoming || council.enforcement_note))}</li>`).join('\n')}
+</ul>` : ''}
+<h2>Councils we have not checked yet</h2>
+<p>${esc(hub.unchecked.slice(0, -1).join(', '))} and ${esc(hub.unchecked.at(-1))} are also ${esc(hub.city)} councils. We have not been able to confirm their rules on their own websites, so we do not state one. Check the council's website directly, or <a href="/pages/contact">tell us</a> what you find.</p>
+<h2>Living near a council boundary</h2>
+<p>The rule that applies is the one for the council where the cat lives. Neighbouring ${esc(hub.city)} councils often have different hours, so a move of a few streets can change the rule. <a href="/pages/${stateHandle(hub.state)}">See every ${esc(state)} council we have checked</a>, including regional ones.</p>
+<h2>Keeping a cat at home in ${esc(hub.city)}</h2>
+<p>Councils with a curfew point owners to the same options: indoors overnight, a <a href="{{ routes.collections_url }}/catios">cat enclosure</a>, cat-proof fencing, or a harness and lead. Indoors, somewhere to climb and scratch such as a <a href="{{ routes.collections_url }}/cat-trees">cat tree</a> helps a cat settle.</p>
+<p class="cat-check__source">Checked ${esc(data.checked)} against each council's own page. Councils change these rules, so confirm on the council's page before relying on this summary. It is general information, not legal advice.</p>`;
+}
+
 function summary(council) {
   if (council.summary) return council.summary;
   const name = council.short_name;
@@ -390,6 +474,12 @@ for (const code of Object.keys(STATE_HUBS)) {
   meta += `{%- when '${stateHandle(code)}' -%}${plain(stateDescription(code))}\n`;
   stateLinks += `<a href="/pages/${stateHandle(code)}">${esc(STATE_NAMES[code])}</a>\n`;
 }
+for (const key of Object.keys(METRO_HUBS)) {
+  const hub = METRO_HUBS[key];
+  guides += `{%- when '${metroHandle(key)}' -%}\n${metroArticle(key)}\n`;
+  meta += `{%- when '${metroHandle(key)}' -%}${plain(`${hub.city} has no single cat curfew: each of its ${hub.total} councils sets its own. See the ${metroList(key).length} we have checked, with hours, start dates and sources.`)}\n`;
+  stateLinks += `<a href="/pages/${metroHandle(key)}">${esc(hub.city)}</a>\n`;
+}
 guides += `{%- when '${NATIONAL_HANDLE}' -%}\n${nationalArticle()}\n`;
 guides += `{%- when '${FINES_HANDLE}' -%}\n${finesArticle()}\n`;
 meta += `{%- when '${FINES_HANDLE}' -%}Cat curfew fines differ by council. See the fines Australian councils actually state on their own pages, with sources, and why most give no amount.\n`;
@@ -434,6 +524,9 @@ const pages = councils.map((council) => ({
 }));
 for (const code of Object.keys(STATE_HUBS)) {
   pages.push({ title: `Cat curfew in ${STATE_NAMES[code]}: rules by council`, handle: stateHandle(code) });
+}
+for (const key of Object.keys(METRO_HUBS)) {
+  pages.push({ title: `Cat curfew in ${METRO_HUBS[key].city}: all ${metroList(key).length} councils checked`, handle: metroHandle(key) });
 }
 pages.push({ title: 'Cat containment laws in Australia, state by state', handle: NATIONAL_HANDLE });
 pages.push({ title: 'Cat curfew fines in Australia: what councils state', handle: FINES_HANDLE });
