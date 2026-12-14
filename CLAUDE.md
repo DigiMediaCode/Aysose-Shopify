@@ -1821,6 +1821,11 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   file, the only edit to it). On the `dev` preview at 380px the homepage has one main heading, no sideways
   scroll, no script errors. Theme Check 50. `dev` is ahead of `main` by this change; waiting for the owner's word.
 
+### 14 Dec 2026 — LIVE: one main heading on the homepage
+- **Owner said "go ahead, merge it to main".** `dev` merged to `main` (fast-forward, commit 4af6a7c).
+- **Verified on aysose.com at 380px:** the homepage has one main heading, no images without alt text, no
+  sideways scroll, no script errors. All three of Bing's homepage findings are now fixed.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
