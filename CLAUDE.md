@@ -1798,6 +1798,19 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - Next: unhide `keep-cat-on-property-australia` around 16-17 Dec on the owner's word; its card then
   appears by itself.
 
+### 14 Dec 2026 — Bing Webmaster Tools set up (owner's screenshots)
+- Owner submitted the sitemap and three addresses in Bing. Homepage: "Indexed successfully" (crawled 14 Dec).
+  `what-is-a-cat-curfew` and `cat-curfew-greater-melbourne`: "Discovered but not crawled" (found 14 Dec,
+  indexing requested). That is the normal state for a page Bing learned about the same day.
+- **Bing's three homepage findings, checked on the live page:**
+  - Description too long: it is 179 characters (it already says 83 councils). A 150-character version was
+    given to the owner for Online Store -> Preferences.
+  - Two main headings: `sections/header.liquid` line 402 prints the shop name as a hidden `h1` (stock code).
+  - Four images without alt text: the first photo of four cat-tree products (`V178-36377`, `-36382`,
+    `-36385`, `-36585`) has empty alt text in the store. Product data, not theme code.
+- Proposed, waiting for the owner's word: fix the hidden heading on `dev` and add alt text to the product
+  photos that have none.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
