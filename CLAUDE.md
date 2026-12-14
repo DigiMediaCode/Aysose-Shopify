@@ -1794,6 +1794,7 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   Melbourne, catio cost) with the right links; no sideways scroll; no script errors.
 - Owner requested indexing in Search Console for `what-is-a-cat-curfew` and `cat-curfew-greater-melbourne`
   (13 Dec, his report).
+- Owner added aysose.com to Bing Webmaster Tools (14 Dec, his report; sitemap submission there not confirmed).
 - Next: unhide `keep-cat-on-property-australia` around 16-17 Dec on the owner's word; its card then
   appears by itself.
 
