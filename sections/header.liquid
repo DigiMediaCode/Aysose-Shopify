@@ -398,9 +398,10 @@
   <div
     class="header__underlay header__underlay-open"
   ></div>
-  {%- if request.page_type == 'index' -%}
-    <h1 class="visually-hidden">{{ shop.name }}</h1>
-  {%- endif -%}
+  {%- comment -%}
+    The stock theme printed the shop name here as a hidden h1 on the homepage. Removed: the homepage hero
+    carries the page's one main heading, and the logo already names the shop.
+  {%- endcomment -%}
   {% for row in rows %}
     {% liquid
       assign background = 'background_color_' | append: row
