@@ -1811,11 +1811,20 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - Proposed, waiting for the owner's word: fix the hidden heading on `dev` and add alt text to the product
   photos that have none.
 
+### 14 Dec 2026 — Bing findings fixed: description, product photo alt text (live); heading fix on `dev`, NOT live
+- **Owner's description change verified on aysose.com:** 150 characters, says 83 councils.
+- **Alt text (store data, live):** all 100 product photos on the 11 products had empty alt text (Dropshipzone
+  sends none). Each now has one: first photo = the product described in plain words, the rest
+  "<product>, photo N". Read back: none empty. The homepage on the preview shows 0 images without alt text.
+  **Gotcha: a product pushed again from Dropshipzone gets new photos with empty alt text; add it again.**
+- **Second main heading:** the hidden `h1` with the shop name removed from `sections/header.liquid` (stock
+  file, the only edit to it). On the `dev` preview at 380px the homepage has one main heading, no sideways
+  scroll, no script errors. Theme Check 50. `dev` is ahead of `main` by this change; waiting for the owner's word.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
   GST on top of its prices; shipping cost of the climbing net (`V528-CAT-CLIMBING-NET-134697`).
-- Owner: change "52" to "83" in the homepage description (Online Store -> Preferences).
 - Re-read the cost guide's price sources monthly.
 - Holdfast Bay's Cats By-law expires 1 January 2027: re-check that page in January.
 - Re-check the sitemap index on 7 Dec, then the owner resubmits it in Search Console.
