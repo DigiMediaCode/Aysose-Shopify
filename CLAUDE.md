@@ -1853,6 +1853,29 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   and warehouse; radio / electrical compliance marks for the wireless charger (FCC in the US, RCM in
   Australia); the exact list of cat content to hide.
 
+### 24 Dec 2026 — Desk mat approved by the owner; supplier costs show no margin on plain dropship
+- **Owner said "go ahead with the desk mat".** Nothing built yet; costs checked first.
+- **Supplier costs read through the DSers connector (supplier catalogue search only):**
+  - 1688 listing "Rgb Luminous Wireless Charging Mouse Pad ... 15W": 80 x 30 cm with charging US$10.94 +
+    shipping US$23.71 to the US = about US$34.65; 90 x 40 cm US$13.00 + US$18.73 = about US$31.73. Shipped
+    from China as "special goods", 8-15 days, tracked. **No shipping quote to Australia at all.**
+  - AliExpress 3-in-1 version (charges phone, watch and earbuds, 80 x 30 cm, 202 orders, rated 4.6):
+    US$40.49 + US$1.99 = about US$42.48, 8-15 days to the US, 7-15 to Australia, tracked. A plain XXL
+    wireless-charging RGB mat: US$46.66 + US$1.99.
+  - No listing shipping from a US warehouse was found.
+- **Reading:** the same product sells at about US$41 on TikTok Shop and reportedly A$49 at JB Hi-Fi, so a
+  single unit dropshipped this way costs about as much as the market price. It only works with a US-warehouse
+  source at about US$20 landed or less (CJ Dropshipping not readable from here), or as the 3-in-1 version
+  priced about US$79+, which then has to beat US$41 alternatives. Told the owner; waiting on a CJ price.
+- **Gotchas:** (1) the DSers connector is logged into the DSers account whose only connected store is the
+  owner's other store (Selfora). Only supplier search was used; nothing store-scoped was read or changed.
+  **Aysose must be added to DSers (or its own DSers account connected) before anything is imported.**
+  (2) The Shopify connector was on Selfora on 24 Dec (store check run alone; nothing else read or changed).
+- **Cat content to hide, from this log (not re-read from the store):** 11 products, 2 collections
+  (`catios`, `cat-trees`), about 99 pages (83 councils, checker copy, 5 state guides, Melbourne, laws, fines,
+  cost guide, 6 guides, About), main menu links, the `popular-councils` menu, the "WA and NT" market and its
+  $149 rate. Exact list to be read from the store and approved by the owner before anything is hidden.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
