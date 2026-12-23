@@ -1826,6 +1826,33 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - **Verified on aysose.com at 380px:** the homepage has one main heading, no images without alt text, no
   sideways scroll, no script errors. All three of Bing's homepage findings are now fixed.
 
+### 23 Dec 2026 — Owner's decision: Aysose becomes a gaming dropshipping store; product research
+- **Owner:** dropshipping is working on another of his stores, so Aysose switches to a gaming dropship store
+  with one hero product. Keep the PC checker and the part pages; build a new homepage for the product with
+  the checker inside it. Cat content is to be **hidden, not deleted**, and only after he approves an exact
+  list. Market: worldwide. Supplier: whichever fits the product. No sample; videos made with Higgsfield (AI),
+  budget goes to ads. Told him: no AI "customer" testimonials (fake reviews), AI video must not change how
+  the product looks, and one sample unit is still recommended. His call on the sample is not yet final.
+- **Design skills installed** (Emil Kowalski, Impeccable without its hooks, Taste skill) and added to the
+  "Aysose Shopify" environment setup script at pinned commits.
+- **Research (three agents, 23 Dec; most figures are third-party estimates):**
+  - Only product with current sales evidence: an XXL RGB desk mat with wireless phone charging and phone
+    stand. Hubfluence (TikTok Shop US, 3 Nov - 2 Dec 2026): 8,777 units, about US$350K, US$41 a unit, 71% of
+    sales from short videos. JB Hi-Fi reportedly lists a Havit version at A$49 (search summary).
+  - Runners-up: "creamy" 75% keyboards (brand-compared, returns), clip-on back paddles for the PS5
+    controller (July data only). Air dusters sell most but carry lithium batteries and one brand owns them.
+  - Do not sell: game-branded items, consoles with preloaded games, cheating adapters, loose lithium items.
+  - Australian house-brand gaming furniture (Artiss via Dropshipzone) is on Bunnings / Kmart / Myer / JB Hi-Fi
+    at the same prices: no margin. Dropshipzone's catalogue was closed overnight, so no stock data was read.
+  - Ad cost per purchase (third-party, unverified): Meta electronics about US$52, TikTok about US$31. One
+    study of 2,443 Meta ads: AI-generated video reached the top tier 3% of the time, real footage 13-14%.
+  - No proven one-product gaming dropship store was found (ad library and Reddit unreachable).
+- **DSers connector now works** (it was blocked on 5 Dec). One 1688 listing for an RGB wireless-charging desk
+  pad showed US$3.52-13.20; AliExpress searches for the same words returned nothing. Costs not yet confirmed.
+- **Open before anything is built:** owner's yes on the product; a supplier listing with cost, shipping time
+  and warehouse; radio / electrical compliance marks for the wireless charger (FCC in the US, RCM in
+  Australia); the exact list of cat content to hide.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
