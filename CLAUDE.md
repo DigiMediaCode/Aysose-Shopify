@@ -1929,6 +1929,24 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   `assets/` on `dev`, wait for the sync, then `fileCreate` with the theme asset address as the source.
   `config/settings_data.json` starts with a comment block, so a plain JSON parser rejects it.
 
+### 24 Dec 2026 — Desk mat added to Shopify as a Draft product
+- **Owner said "go ahead, add the desk mat as a Draft product".** Store check first, alone: Aysose.
+- **CJ's publish step refused twice** ("the template lacks the Delivery Profile"), a setting inside the CJ
+  app. Nothing was created by CJ. The product was created directly in Shopify instead:
+  product id 10605204635732, variant 49446240190548, handle `desk-mat-wireless-charging-light-edge-80cm`,
+  **Draft**, $69.00 AUD (US$44.99 at an assumed rate of about 0.65; adjust before go-live), no "was" price,
+  tax on, stock not tracked, SKU `CJYD256597701AZ` (the CJ variant SKU), vendor Aysose, own description and
+  search title / description.
+- **Photos (2):** the supplier's desk photo and a crop of the touch-key photo. Left out: the photos with a
+  game screenshot, Apple / Samsung product pictures, and the one offering "custom patterns".
+- **Not connected to CJ yet:** orders will not reach CJ until the product is linked in CJ (My Products ->
+  connect to the store product) and CJ's delivery setting for the store is filled in. Owner's taps, or the
+  CJ connector's "product connection" step on his word.
+- `templates/index.json` on `dev`: the order section points at this product. A Draft product does not show
+  on the storefront preview, so the page still says "Not on sale yet"; the theme editor shows it.
+- The product sits in the General delivery profile (free delivery in six states, $149 WA / NT): **wrong for
+  this product; set shipping before it goes Active.**
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
