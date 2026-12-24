@@ -184,6 +184,15 @@
   }
   .gm-hero__stage {
     grid-column: 1 / -1;
+    order: 3;
+  }
+}
+@media (max-width: 899px) {
+  .gm-hero__stage {
+    order: 2;
+  }
+  .gm-check {
+    order: 3;
   }
 }
 .gm-rise {
@@ -217,8 +226,8 @@
 }
 .gm-mat__surface {
   position: absolute;
-  inset: 0.55%;
-  inset-block: 1.45%;
+  inset: 0.75%;
+  inset-block: 2%;
   border-radius: 2% / 5.4%;
   background: radial-gradient(120% 160% at 30% 0%, #1d2029 0%, #101218 55%, #0b0c11 100%);
   z-index: -1;
