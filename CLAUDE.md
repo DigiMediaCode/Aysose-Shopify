@@ -1947,6 +1947,15 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - The product sits in the General delivery profile (free delivery in six states, $149 WA / NT): **wrong for
   this product; set shipping before it goes Active.**
 
+### 24 Dec 2026 — Desk mat linked to CJ
+- **Owner said "go ahead, link it to the CJ product".** Connection made through the CJ connector and read
+  back: Shopify product 10605204635732 / variant 49446240190548 <-> CJ pid `2510220239101639400` / vid
+  `2510220239101639600`, shipping method "CJPacket Sensitive" (China warehouse, default destination US).
+- CJ shows the store price as US$44.89 for $69 AUD, so the assumed exchange rate was about right.
+- **Still the owner's choices inside CJ:** orders are not paid automatically (auto-pay is off), so each order
+  needs his payment in CJ before it ships. The shipping method is one default; orders to other countries may
+  need another method. No order or payment has been made.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
