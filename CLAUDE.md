@@ -1876,6 +1876,41 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   cost guide, 6 guides, About), main menu links, the `popular-councils` menu, the "WA and NT" market and its
   $149 rate. Exact list to be read from the store and approved by the owner before anything is hidden.
 
+### 24 Dec 2026 — CJ supplier found for the desk mat; gaming homepage built on `dev` (NOT live)
+- **Connectors:** Shopify connector back on Aysose (store check run alone first). DSers connector is locked
+  ("used all 10 calls in your MCP trial"); advised not to pay. CJ Dropshipping connector works and is linked
+  to the Aysose Shopify shop.
+- **Product (CJ, China warehouse; no US-warehouse stock found):** pid `2510220239101639400`, SKU
+  `CJYD2565977`, "Wireless Charging RGB Luminous Mouse Pad Oversized", one variant (black), vid
+  `2510220239101639600`, **US$8.13**, 740 g packed. From the listing images: 800 x 300 x 3 mm, 15 W wireless
+  charging (7.5 W iPhone, 10 W Samsung, 5 W earbuds), edge light with several modes and memory, touch key
+  (long press = off), USB power, cloth top, natural rubber base. **No FCC / RCM / CE mark is shown.**
+  Some listing photos show a game screenshot and Apple / Samsung products: do not use those.
+- **Freight for one unit:** to the US US$15.94 (7-13 days) or US$16.56 (4-9 days); to Australia US$17.20
+  (6-14 days). **Landed about US$24.70 (US), about US$25.30 (AU).** Market price about US$41 (TikTok Shop),
+  A$49 reported at JB Hi-Fi. Thin for paid ads; Australia is undercut. Price not decided.
+- Alternative: pid `1519984124411523072` (4 mm thick, US$11.08, verified stock), about US$30 landed to the US.
+- **New homepage on `dev`** (three sections, all text editable in the theme editor):
+  - `sections/gm-hero.liquid`: heading, the mat drawn to scale (our own drawing, `snippets/gm-mat.liquid`:
+    moving light edge, phone on the charging pad, tap the round key to change the light) and a PC checker
+    card (pick a graphics card, go to its page). Setting "Use this page's own top line" hides the store
+    header and footer on that page, like the checker's landing page mode.
+  - `sections/gm-story.liquid`: size to scale with keyboard / mouse / phone toggles, light modes, charging
+    rates, a "will it fit your desk" slider tool, what you get, and the PC checker lists (69 cards, 50
+    processors, 5 guides, so the homepage still links every part page).
+  - `sections/gm-order.liquid`: real product photos (only when a product is chosen), price and Add to cart,
+    terms, questions, footer line, buy bar on phones. **No product is chosen yet: it shows "Not on sale yet".**
+  - `assets/gm.css`, `assets/gm.js`, font `assets/gm-bricolage.woff2` (Bricolage Grotesque, OFL licence file
+    beside it). The cat homepage sections are still in the theme, unused on `dev`.
+- **Claims on the page are the supplier's figures, not tested by us** (charging rates, light memory). The
+  light colours in the demo are ours; the page says the real modes may differ.
+- **Checked on the `dev` preview at 380px and 1280px:** one main heading, no sideways scroll, no script
+  errors, light key / card picker / sliders work. Theme Check 50. The page title is still the cat one
+  (Online Store -> Preferences, owner).
+- **Not done:** product not in Shopify; price; worldwide market, shipping rates and currency (store is AUD
+  with Australian markets only); policies still written for cat enclosures; header / footer / logo on the
+  other pages are still the cat ones; cat content not hidden (waits for go-live and the owner's yes).
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
