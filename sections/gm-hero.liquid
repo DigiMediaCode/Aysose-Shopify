@@ -30,7 +30,7 @@
   <div class="gm__wrap">
     {% if section.settings.own_chrome %}
       <nav class="gm-bar" aria-label="{{ shop.name | escape }}">
-        <a class="gm-bar__brand" href="{{ routes.root_url }}" rel="home">{{ shop.name | upcase | escape }}</a>
+        <a class="gm-bar__brand" href="{{ routes.root_url }}" rel="home" aria-label="{{ shop.name | escape }}">{% render 'gm-logo', id: '-bar' %}</a>
         <ul class="gm-bar__links">
           <li><a href="#order">{{ section.settings.nav_mat | escape }}</a></li>
           <li><a href="{{ section.settings.checker_url | escape }}">{{ section.settings.nav_checker | escape }}</a></li>

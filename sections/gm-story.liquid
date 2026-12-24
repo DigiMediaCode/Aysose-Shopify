@@ -55,6 +55,7 @@
         <p>{{ section.settings.charge_text | escape }}</p>
       </div>
       <div class="gm-in">
+        {% render 'gm-art', kind: 'charge', label: section.settings.charge_label %}
         <ul class="gm-watts">
           {% for block in section.blocks %}
             {% if block.type == 'charge' %}
@@ -108,6 +109,7 @@
       <div class="gm-split__words gm-in">
         <h2>{{ section.settings.spec_heading | escape }}</h2>
         <p>{{ section.settings.spec_text | escape }}</p>
+        {% render 'gm-art', kind: 'layers', label: section.settings.layers_label, top: section.settings.layer_top, edge: section.settings.layer_edge, base: section.settings.layer_base %}
       </div>
       <dl class="gm-spec gm-in">
         {% for block in section.blocks %}
@@ -205,6 +207,7 @@
       "label": "Text",
       "default": "The pad on the left is a Qi wireless charger rated up to 15 W. Your phone needs wireless charging built in. How fast it charges depends on the phone."
     },
+    { "type": "text", "id": "charge_label", "label": "Description of the drawing", "default": "Side view: a phone resting on the charging pad of the desk mat" },
     {
       "type": "text",
       "id": "charge_note",
@@ -228,6 +231,10 @@
     { "type": "header", "content": "What you get" },
     { "type": "text", "id": "spec_heading", "label": "Heading", "default": "What you get." },
     { "type": "textarea", "id": "spec_text", "label": "Text", "default": "One mat, powered by USB. You plug it into a USB port or a phone charger you already own." },
+    { "type": "text", "id": "layers_label", "label": "Description of the drawing", "default": "The mat in three parts: cloth top, light edge, rubber base" },
+    { "type": "text", "id": "layer_top", "label": "Drawing: top layer", "default": "Cloth top" },
+    { "type": "text", "id": "layer_edge", "label": "Drawing: edge", "default": "Light edge" },
+    { "type": "text", "id": "layer_base", "label": "Drawing: base", "default": "Rubber base" },
     { "type": "header", "content": "PC checker" },
     { "type": "text", "id": "pc_heading", "label": "Heading", "default": "While you are here: can your PC run GTA 6?" },
     {

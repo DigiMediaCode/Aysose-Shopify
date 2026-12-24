@@ -1,0 +1,42 @@
+{%- doc -%}
+  Drawings for the desk mat page.
+
+  @param {string} kind - 'charge' (side view of a phone charging on the mat) or 'layers' (how the mat is built).
+  @param {string} [label] - Text alternative.
+  @param {string} [top] - Label for the top layer (layers only).
+  @param {string} [edge] - Label for the light edge (layers only).
+  @param {string} [base] - Label for the base (layers only).
+{%- enddoc -%}
+{%- if kind == 'charge' -%}
+  <svg class="gm-art gm-art--charge" viewBox="0 0 480 220" role="img" aria-label="{{ label | escape }}">
+    <defs>
+      <linearGradient id="gm-art-edge" x1="0" x2="1">
+        <stop offset="0" stop-color="#ffb238"/><stop offset="0.5" stop-color="#39e58c"/><stop offset="1" stop-color="#2fd3ff"/>
+      </linearGradient>
+    </defs>
+    <path d="M10 188h460" stroke="#2c303b" stroke-width="2"/>
+    <rect x="40" y="170" width="400" height="14" rx="5" fill="#07080b" stroke="#3a3f4d" stroke-width="2"/>
+    <rect x="40" y="181" width="400" height="3" rx="1.5" fill="url(#gm-art-edge)"/>
+    <rect x="86" y="173" width="110" height="5" rx="2.5" fill="#ffb238"/>
+    <g class="gm-art__waves" fill="none" stroke="#ffb238" stroke-width="3" stroke-linecap="round">
+      <path d="M121 158q20-12 40 0"/>
+      <path d="M109 144q32-20 64 0"/>
+      <path d="M97 130q44-28 88 0"/>
+    </g>
+    <g class="gm-art__phone">
+      <rect x="66" y="92" width="150" height="20" rx="8" fill="#1c2030" stroke="#4a5062" stroke-width="2"/>
+      <circle cx="141" cy="102" r="5" fill="#39e58c"/>
+    </g>
+    <g fill="none" stroke="#3a3f4d" stroke-width="2">
+      <rect x="250" y="150" width="130" height="18" rx="4"/>
+      <path d="M262 150v-6h106v6"/>
+      <rect x="398" y="152" width="30" height="16" rx="8"/>
+    </g>
+  </svg>
+{%- else -%}
+  <div class="gm-art gm-art--layers" role="img" aria-label="{{ label | escape }}">
+    <div class="gm-layer gm-layer--top"><span>{{ top | escape }}</span></div>
+    <div class="gm-layer gm-layer--edge"><span>{{ edge | escape }}</span></div>
+    <div class="gm-layer gm-layer--base"><span>{{ base | escape }}</span></div>
+  </div>
+{%- endif -%}
