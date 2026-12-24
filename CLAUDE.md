@@ -1911,6 +1911,24 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   with Australian markets only); policies still written for cat enclosures; header / footer / logo on the
   other pages are still the cat ones; cat content not hidden (waits for go-live and the owner's yes).
 
+### 24 Dec 2026 — New logo and graphics for the gaming store (on `dev`, NOT live)
+- **Owner asked for graphics and a new logo.** Logo: the desk mat seen from above (rounded outline in the
+  amber-to-coral gradient with the charging-pad dot) beside "AYSOSE" in Bricolage Grotesque. Drawn as vector
+  in `snippets/gm-logo.liquid` (used in the new homepage's top line). Files in `drafts/logo/`:
+  `aysose-mat-logo.png`, `aysose-mat-logo-white.png`, `aysose-mat-favicon.png`. Uploaded to Shopify Files
+  (with `aysose-mat-share.jpg`, a 1200 x 630 sharing image) and set as logo, inverse logo and favicon in
+  `config/settings_data.json` on `dev`. The Dusk cat logo files are still in Files.
+- **Graphics added to the homepage:** side-view drawing of a phone landing on the charging pad, and a
+  three-part drawing of the mat (cloth top, light edge, rubber base) that opens as it scrolls into view
+  (`snippets/gm-art.liquid`). `snippets/meta-tags.liquid` falls back to `assets/gm-share.png`.
+- **Owner only:** the sharing image actually used is the one set in Online Store -> Preferences (still the
+  cat one); pick `aysose-mat-share` there at go-live.
+- **Checked on the `dev` preview at 380px:** new favicon and logo load on the homepage and the PC checker
+  page; one main heading; no sideways scroll; no script errors. Theme Check 50.
+- **Gotchas:** files can be put into Shopify Files without the long staged-upload step: commit them to
+  `assets/` on `dev`, wait for the sync, then `fileCreate` with the theme asset address as the source.
+  `config/settings_data.json` starts with a comment block, so a plain JSON parser rejects it.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
