@@ -14,7 +14,7 @@
         <p>{{ section.settings.size_text | escape }}</p>
       </div>
       <div class="gm-in">
-        {% render 'gm-mat', label: section.settings.size_label, desk: true %}
+        {% render 'gm-mat', label: section.settings.size_heading, desk: true %}
       </div>
       <div class="gm-toggles gm-in">
         <button class="gm-chip" type="button" data-gm-toggle="desk" aria-pressed="true">{{ section.settings.toggle_desk | escape }}</button>
@@ -43,7 +43,7 @@
         <p class="gm-small">{{ section.settings.light_note | escape }}</p>
       </div>
       <div class="gm-in">
-        {% render 'gm-mat', label: section.settings.light_label, desk: false %}
+        {% render 'gm-mat', label: section.settings.light_heading, desk: false %}
       </div>
     </div>
   </section>
@@ -55,7 +55,7 @@
         <p>{{ section.settings.charge_text | escape }}</p>
       </div>
       <div class="gm-in">
-        {% render 'gm-art', kind: 'charge', label: section.settings.charge_label %}
+        {% render 'gm-art', kind: 'charge', label: section.settings.charge_heading %}
         <ul class="gm-watts">
           {% for block in section.blocks %}
             {% if block.type == 'charge' %}
@@ -109,7 +109,7 @@
       <div class="gm-split__words gm-in">
         <h2>{{ section.settings.spec_heading | escape }}</h2>
         <p>{{ section.settings.spec_text | escape }}</p>
-        {% render 'gm-art', kind: 'layers', label: section.settings.layers_label, top: section.settings.layer_top, edge: section.settings.layer_edge, base: section.settings.layer_base %}
+        {% render 'gm-art', kind: 'layers', label: section.settings.spec_heading, top: section.settings.layer_top, edge: section.settings.layer_edge, base: section.settings.layer_base %}
       </div>
       <dl class="gm-spec gm-in">
         {% for block in section.blocks %}
@@ -170,7 +170,6 @@
       "label": "Text",
       "default": "The drawing is to scale, with a full-size keyboard, a mouse and a phone on it. The mouse has the whole right side to move in."
     },
-    { "type": "text", "id": "size_label", "label": "Description of the drawing", "default": "The desk mat to scale with a full-size keyboard, a mouse and a phone" },
     { "type": "text", "id": "toggle_desk", "label": "Button: keyboard and mouse", "default": "Keyboard and mouse" },
     { "type": "text", "id": "toggle_phone", "label": "Button: phone", "default": "Phone on the pad" },
     { "type": "text", "id": "fact_1", "label": "Figure 1", "default": "80 cm" },
@@ -198,7 +197,6 @@
       "label": "Note",
       "default": "This is a demonstration. The modes and colours on the mat itself may differ."
     },
-    { "type": "text", "id": "light_label", "label": "Description of the drawing", "default": "The desk mat with its light edge" },
     { "type": "header", "content": "Charging" },
     { "type": "text", "id": "charge_heading", "label": "Heading", "default": "Set the phone down. It charges." },
     {
@@ -207,7 +205,6 @@
       "label": "Text",
       "default": "The pad on the left is a Qi wireless charger rated up to 15 W. Your phone needs wireless charging built in. How fast it charges depends on the phone."
     },
-    { "type": "text", "id": "charge_label", "label": "Description of the drawing", "default": "Side view: a phone resting on the charging pad of the desk mat" },
     {
       "type": "text",
       "id": "charge_note",
@@ -231,7 +228,6 @@
     { "type": "header", "content": "What you get" },
     { "type": "text", "id": "spec_heading", "label": "Heading", "default": "What you get." },
     { "type": "textarea", "id": "spec_text", "label": "Text", "default": "One mat, powered by USB. You plug it into a USB port or a phone charger you already own." },
-    { "type": "text", "id": "layers_label", "label": "Description of the drawing", "default": "The mat in three parts: cloth top, light edge, rubber base" },
     { "type": "text", "id": "layer_top", "label": "Drawing: top layer", "default": "Cloth top" },
     { "type": "text", "id": "layer_edge", "label": "Drawing: edge", "default": "Light edge" },
     { "type": "text", "id": "layer_base", "label": "Drawing: base", "default": "Rubber base" },
