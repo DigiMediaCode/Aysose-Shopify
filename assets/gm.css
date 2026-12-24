@@ -142,6 +142,7 @@
   font-size: 1rem;
 }
 .gm-bar__links a {
+  white-space: nowrap;
   text-decoration: none;
   color: var(--gm-dim);
   padding-block: 0.6rem;
@@ -152,7 +153,8 @@
   color: var(--gm-text);
 }
 @media (max-width: 479px) {
-  .gm-bar__links .gm-bar__extra {
+  .gm-bar__links .gm-bar__extra,
+  .gm-bar__links li:first-child {
     display: none;
   }
 }
