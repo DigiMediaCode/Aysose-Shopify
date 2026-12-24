@@ -1956,6 +1956,20 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   needs his payment in CJ before it ships. The shipping method is one default; orders to other countries may
   need another method. No order or payment has been made.
 
+### 24 Dec 2026 — Scroll film for the desk mat homepage: stills made (Higgsfield), nothing built yet
+- **Owner's reference:** a video of a scroll-driven "cinematic" site (loader, footage that plays as you scroll,
+  giant wordmark). Agreed plan: loader, short scroll film of the mat, landing on price / Add to cart / PC
+  checker; lighter clip on phones; "Skip to price" link. On `dev` only.
+- **Higgsfield:** 1,802 credits (Ultra plan) on 24 Dec. Quotes: still 0.75, 8 s wide clip 56, 5 s tall clip 35.
+  **Owner approved up to 350 credits (stop-loss), stills first.** Spent so far: 16 stills = 12 credits.
+- **Mistake, corrected:** the first 8 stills showed a round charging spot at the top right. The real mat has a
+  glossy charging panel across the LEFT end with a round touch key at its top (as in the supplier photo and in
+  `snippets/gm-mat.liquid`). Those 8 are discarded; 8 new ones match. Reference media id in Higgsfield:
+  `aeda1019-72a1-4fc0-b0f2-f8379f0ac8a9`.
+- Picks in `drafts/film/`: `start-A` (job 31122636-f594-457f-ac7a-45da3edd47ab), `start-B` (2e170d73-...),
+  `end-A` (1dfcfa05-0fa8-4f36-aaf8-b693281dd8e8), `end-B` (02734c0d-...). Waiting for the owner's pick.
+- **Rule:** a take that changes the product (shape, panel position, light anywhere but the edge) is not used.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
