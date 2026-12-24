@@ -1,0 +1,266 @@
+{% comment %}
+  Gaming homepage, part 2: size, light, charging, desk fit, what you get, and the PC checker lists.
+  Styles are in assets/gm.css, behaviour in assets/gm.js. Every figure here is a setting: keep it in step
+  with the supplier's listing.
+{% endcomment %}
+
+{{ 'gm.css' | asset_url | stylesheet_tag }}
+
+<div class="gm gm-no-js">
+  <section class="gm__block" id="mat" data-gm-stage>
+    <div class="gm__wrap gm-scale">
+      <div class="gm__head gm-in">
+        <h2>{{ section.settings.size_heading | escape }}</h2>
+        <p>{{ section.settings.size_text | escape }}</p>
+      </div>
+      <div class="gm-in">
+        {% render 'gm-mat', label: section.settings.size_label, desk: true %}
+      </div>
+      <div class="gm-toggles gm-in">
+        <button class="gm-chip" type="button" data-gm-toggle="desk" aria-pressed="true">{{ section.settings.toggle_desk | escape }}</button>
+        <button class="gm-chip" type="button" data-gm-toggle="phone" aria-pressed="true">{{ section.settings.toggle_phone | escape }}</button>
+      </div>
+      <dl class="gm-scale__facts gm-in">
+        <div><dt>{{ section.settings.fact_1 | escape }}</dt><dd>{{ section.settings.fact_1_label | escape }}</dd></div>
+        <div><dt>{{ section.settings.fact_2 | escape }}</dt><dd>{{ section.settings.fact_2_label | escape }}</dd></div>
+        <div><dt>{{ section.settings.fact_3 | escape }}</dt><dd>{{ section.settings.fact_3_label | escape }}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="gm__block gm-panel" data-gm-stage>
+    <div class="gm__wrap gm-split">
+      <div class="gm-split__words gm-in">
+        <h2>{{ section.settings.light_heading | escape }}</h2>
+        <p>{{ section.settings.light_text | escape }}</p>
+        <div class="gm-toggles" role="group" aria-label="{{ section.settings.light_heading | escape }}">
+          <button class="gm-chip" type="button" data-gm-light="flow" aria-pressed="true"><span class="gm-chip__dot" style="background: conic-gradient(#ff3b5c, #ffb238, #39e58c, #2fd3ff, #6f6bff, #ff3b5c);"></span>{{ section.settings.light_1 | escape }}</button>
+          <button class="gm-chip" type="button" data-gm-light="amber" aria-pressed="false"><span class="gm-chip__dot" style="background: #ffb238;"></span>{{ section.settings.light_2 | escape }}</button>
+          <button class="gm-chip" type="button" data-gm-light="ice" aria-pressed="false"><span class="gm-chip__dot" style="background: #2fd3ff;"></span>{{ section.settings.light_3 | escape }}</button>
+          <button class="gm-chip" type="button" data-gm-light="breathe" aria-pressed="false"><span class="gm-chip__dot" style="background: #ff4fd8;"></span>{{ section.settings.light_4 | escape }}</button>
+          <button class="gm-chip" type="button" data-gm-light="off" aria-pressed="false"><span class="gm-chip__dot" style="background: #2c303b;"></span>{{ section.settings.light_5 | escape }}</button>
+        </div>
+        <p class="gm-small">{{ section.settings.light_note | escape }}</p>
+      </div>
+      <div class="gm-in">
+        {% render 'gm-mat', label: section.settings.light_label, desk: false %}
+      </div>
+    </div>
+  </section>
+
+  <section class="gm__block">
+    <div class="gm__wrap gm-split gm-split--flip">
+      <div class="gm-split__words gm-in">
+        <h2>{{ section.settings.charge_heading | escape }}</h2>
+        <p>{{ section.settings.charge_text | escape }}</p>
+      </div>
+      <div class="gm-in">
+        <ul class="gm-watts">
+          {% for block in section.blocks %}
+            {% if block.type == 'charge' %}
+              <li {{ block.shopify_attributes }}>
+                <strong>{{ block.settings.power | escape }}</strong>
+                <span><b>{{ block.settings.device | escape }}</b>{{ block.settings.detail | escape }}</span>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+        <p class="gm-small">{{ section.settings.charge_note | escape }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gm__block gm-panel">
+    <div class="gm__wrap">
+      <div class="gm__head gm-in">
+        <h2>{{ section.settings.fit_heading | escape }}</h2>
+        <p>{{ section.settings.fit_text | escape }}</p>
+      </div>
+      <div class="gm-fit gm-in" data-gm-fit style="background: var(--gm-bg);">
+        <div class="gm-fit__view">
+          <div class="gm-fit__desk" data-gm-fit-desk style="aspect-ratio: 140 / 70; width: 70%;">
+            <div class="gm-fit__mat" data-gm-fit-mat style="width: 57%;"></div>
+          </div>
+        </div>
+        <p class="gm-fit__answer" data-gm-fit-answer aria-live="polite">{{ section.settings.fit_default | escape }}</p>
+        <div class="gm-fit__controls">
+          <label>
+            <span>{{ section.settings.fit_width | escape }} <b data-gm-fit-width-out>140 cm</b></span>
+            <input type="range" min="60" max="200" step="5" value="140" data-gm-fit-width>
+          </label>
+          <label>
+            <span>{{ section.settings.fit_depth | escape }} <b data-gm-fit-depth-out>70 cm</b></span>
+            <input type="range" min="25" max="100" step="5" value="70" data-gm-fit-depth>
+          </label>
+        </div>
+        <script type="application/json" data-gm-fit-text>
+          {
+            "fits": {{ section.settings.fit_yes | json }},
+            "over": {{ section.settings.fit_no | json }}
+          }
+        </script>
+      </div>
+    </div>
+  </section>
+
+  <section class="gm__block">
+    <div class="gm__wrap gm-split">
+      <div class="gm-split__words gm-in">
+        <h2>{{ section.settings.spec_heading | escape }}</h2>
+        <p>{{ section.settings.spec_text | escape }}</p>
+      </div>
+      <dl class="gm-spec gm-in">
+        {% for block in section.blocks %}
+          {% if block.type == 'spec' %}
+            <div {{ block.shopify_attributes }}>
+              <dt>{{ block.settings.name | escape }}</dt>
+              <dd>{{ block.settings.value | escape }}</dd>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </dl>
+    </div>
+  </section>
+
+  <section class="gm__block gm-panel" id="checker">
+    <div class="gm__wrap">
+      <div class="gm__head gm-in">
+        <h2>{{ section.settings.pc_heading | escape }}</h2>
+        <p>{{ section.settings.pc_text | escape }}</p>
+        <div>
+          <a class="gm-btn" href="{{ section.settings.checker_url | escape }}"><span>{{ section.settings.pc_button | escape }}</span></a>
+        </div>
+      </div>
+      <div class="gm-lists gm-in">
+        <details>
+          <summary>{{ section.settings.pc_cards | escape }}</summary>
+          <ul data-gm-cards>
+            {% render 'pc-card-links' %}
+          </ul>
+        </details>
+        <details>
+          <summary>{{ section.settings.pc_cpus | escape }}</summary>
+          <ul>
+            {% render 'pc-cpu-links' %}
+          </ul>
+        </details>
+        <details>
+          <summary>{{ section.settings.pc_guides | escape }}</summary>
+          <ul>
+            {% render 'pc-best-links' %}
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Desk mat: details",
+  "tag": "section",
+  "settings": [
+    { "type": "header", "content": "Size" },
+    { "type": "text", "id": "size_heading", "label": "Heading", "default": "Room for the keyboard, the mouse and the phone." },
+    {
+      "type": "textarea",
+      "id": "size_text",
+      "label": "Text",
+      "default": "The drawing is to scale, with a full-size keyboard, a mouse and a phone on it. The mouse has the whole right side to move in."
+    },
+    { "type": "text", "id": "size_label", "label": "Description of the drawing", "default": "The desk mat to scale with a full-size keyboard, a mouse and a phone" },
+    { "type": "text", "id": "toggle_desk", "label": "Button: keyboard and mouse", "default": "Keyboard and mouse" },
+    { "type": "text", "id": "toggle_phone", "label": "Button: phone", "default": "Phone on the pad" },
+    { "type": "text", "id": "fact_1", "label": "Figure 1", "default": "80 cm" },
+    { "type": "text", "id": "fact_1_label", "label": "Figure 1 label", "default": "wide" },
+    { "type": "text", "id": "fact_2", "label": "Figure 2", "default": "30 cm" },
+    { "type": "text", "id": "fact_2_label", "label": "Figure 2 label", "default": "deep" },
+    { "type": "text", "id": "fact_3", "label": "Figure 3", "default": "3 mm" },
+    { "type": "text", "id": "fact_3_label", "label": "Figure 3 label", "default": "thick, on a rubber base" },
+    { "type": "header", "content": "Light" },
+    { "type": "text", "id": "light_heading", "label": "Heading", "default": "Touch the corner to change the light." },
+    {
+      "type": "textarea",
+      "id": "light_text",
+      "label": "Text",
+      "default": "A touch key on the mat steps through the light modes, and a long press turns the light off. It remembers your choice when it is unplugged."
+    },
+    { "type": "text", "id": "light_1", "label": "Mode 1", "default": "Colour flow" },
+    { "type": "text", "id": "light_2", "label": "Mode 2", "default": "One colour" },
+    { "type": "text", "id": "light_3", "label": "Mode 3", "default": "Another colour" },
+    { "type": "text", "id": "light_4", "label": "Mode 4", "default": "Breathing" },
+    { "type": "text", "id": "light_5", "label": "Mode 5", "default": "Light off" },
+    {
+      "type": "text",
+      "id": "light_note",
+      "label": "Note",
+      "default": "This is a demonstration. The modes and colours on the mat itself may differ."
+    },
+    { "type": "text", "id": "light_label", "label": "Description of the drawing", "default": "The desk mat with its light edge" },
+    { "type": "header", "content": "Charging" },
+    { "type": "text", "id": "charge_heading", "label": "Heading", "default": "Set the phone down. It charges." },
+    {
+      "type": "textarea",
+      "id": "charge_text",
+      "label": "Text",
+      "default": "The pad on the left is a Qi wireless charger rated up to 15 W. Your phone needs wireless charging built in. How fast it charges depends on the phone."
+    },
+    {
+      "type": "text",
+      "id": "charge_note",
+      "label": "Note under the list",
+      "default": "Charging rates are the manufacturer's figures."
+    },
+    { "type": "header", "content": "Desk fit" },
+    { "type": "text", "id": "fit_heading", "label": "Heading", "default": "Will it fit your desk?" },
+    { "type": "textarea", "id": "fit_text", "label": "Text", "default": "Set the sliders to your desk. The mat is drawn on it at the same scale." },
+    { "type": "text", "id": "fit_width", "label": "Slider: desk width", "default": "Desk width" },
+    { "type": "text", "id": "fit_depth", "label": "Slider: desk depth", "default": "Desk depth" },
+    { "type": "text", "id": "fit_default", "label": "Answer before the sliders load", "default": "The mat is 80 cm wide and 30 cm deep." },
+    {
+      "type": "text",
+      "id": "fit_yes",
+      "label": "Answer when it fits",
+      "info": "[side] and [front] are replaced with the spare centimetres.",
+      "default": "It fits, with [side] cm spare on each side and [front] cm of desk behind it."
+    },
+    { "type": "text", "id": "fit_no", "label": "Answer when it does not fit", "default": "This desk is smaller than the mat, which is 80 cm wide and 30 cm deep." },
+    { "type": "header", "content": "What you get" },
+    { "type": "text", "id": "spec_heading", "label": "Heading", "default": "What you get." },
+    { "type": "textarea", "id": "spec_text", "label": "Text", "default": "One mat, powered by USB. You plug it into a USB port or a phone charger you already own." },
+    { "type": "header", "content": "PC checker" },
+    { "type": "text", "id": "pc_heading", "label": "Heading", "default": "While you are here: can your PC run GTA 6?" },
+    {
+      "type": "textarea",
+      "id": "pc_text",
+      "label": "Text",
+      "default": "Our free checker estimates how the PC version would run on your parts. These are our estimates, not official requirements."
+    },
+    { "type": "text", "id": "pc_button", "label": "Button text", "default": "Open the PC checker" },
+    { "type": "text", "id": "checker_url", "label": "Address of the main checker page", "default": "/pages/can-my-pc-run-gta-6" },
+    { "type": "text", "id": "pc_cards", "label": "List name: graphics cards", "default": "Check a graphics card" },
+    { "type": "text", "id": "pc_cpus", "label": "List name: processors", "default": "Check a processor" },
+    { "type": "text", "id": "pc_guides", "label": "List name: upgrade guides", "default": "Upgrade guides" }
+  ],
+  "blocks": [
+    {
+      "type": "charge",
+      "name": "Charging rate",
+      "settings": [
+        { "type": "text", "id": "power", "label": "Rate", "default": "7.5 W" },
+        { "type": "text", "id": "device", "label": "Device", "default": "iPhone" },
+        { "type": "text", "id": "detail", "label": "Detail", "default": "iPhone 8 and later" }
+      ]
+    },
+    {
+      "type": "spec",
+      "name": "Fact",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "Size" },
+        { "type": "text", "id": "value", "label": "Value", "default": "800 x 300 mm" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Desk mat: details" }]
+}
+{% endschema %}

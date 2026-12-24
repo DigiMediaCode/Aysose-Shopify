@@ -1,278 +1,177 @@
 {
   "sections": {
-    "checker": {
-      "type": "cat-checker",
+    "hero": {
+      "type": "gm-hero",
+      "settings": {}
+    },
+    "story": {
+      "type": "gm-story",
       "blocks": {
+        "c1": {
+          "type": "charge",
+          "settings": {
+            "power": "15 W",
+            "device": "Fast wireless charging phones",
+            "detail": "Phones that accept 15 W Qi charging"
+          }
+        },
+        "c2": {
+          "type": "charge",
+          "settings": {
+            "power": "10 W",
+            "device": "Samsung Galaxy",
+            "detail": "Models with fast wireless charging"
+          }
+        },
+        "c3": {
+          "type": "charge",
+          "settings": {
+            "power": "7.5 W",
+            "device": "iPhone",
+            "detail": "iPhone 8 and later"
+          }
+        },
+        "c4": {
+          "type": "charge",
+          "settings": {
+            "power": "5 W",
+            "device": "Earbuds",
+            "detail": "With a wireless charging case"
+          }
+        },
+        "s1": {
+          "type": "spec",
+          "settings": {
+            "name": "Size",
+            "value": "800 x 300 mm, 3 mm thick"
+          }
+        },
+        "s2": {
+          "type": "spec",
+          "settings": {
+            "name": "Surface",
+            "value": "Cloth"
+          }
+        },
+        "s3": {
+          "type": "spec",
+          "settings": {
+            "name": "Base",
+            "value": "Natural rubber, non-slip"
+          }
+        },
+        "s4": {
+          "type": "spec",
+          "settings": {
+            "name": "Charging",
+            "value": "Qi wireless pad, up to 15 W"
+          }
+        },
+        "s5": {
+          "type": "spec",
+          "settings": {
+            "name": "Light",
+            "value": "Edge light with several modes, touch key"
+          }
+        },
+        "s6": {
+          "type": "spec",
+          "settings": {
+            "name": "Power",
+            "value": "USB"
+          }
+        },
+        "s7": {
+          "type": "spec",
+          "settings": {
+            "name": "Colour",
+            "value": "Black"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "settings": {}
+    },
+    "order": {
+      "type": "gm-order",
+      "blocks": {
+        "t1": {
+          "type": "term",
+          "settings": {
+            "title": "Delivery",
+            "text": "Sent tracked from our supplier's warehouse. The delivery cost and estimate for your country are shown at checkout before you pay."
+          }
+        },
+        "t2": {
+          "type": "term",
+          "settings": {
+            "title": "Faulty or not as described",
+            "text": "Tell us and we will replace it or refund you."
+          }
+        },
+        "t3": {
+          "type": "term",
+          "settings": {
+            "title": "Secure checkout",
+            "text": "Payment is handled by Shopify's checkout."
+          }
+        },
         "q1": {
           "type": "question",
           "settings": {
-            "question": "What is a cat curfew?",
-            "answer": "A cat curfew is a council rule that says pet cats must stay on their owner's property during set hours. Some councils set it overnight; others apply it 24 hours a day, which is usually called cat containment."
+            "question": "Which phones charge on it?",
+            "answer": "Phones with Qi wireless charging built in, such as iPhone 8 and later and Samsung Galaxy models with wireless charging. A phone without wireless charging will not charge on the pad."
           }
         },
         "q2": {
           "type": "question",
           "settings": {
-            "question": "Does a cat curfew mean my cat has to stay inside?",
-            "answer": "No. The rule is that the cat stays on your property. Councils generally accept a cat that is indoors or in an enclosed outdoor space it cannot leave, such as a cat enclosure. Check your council's page for exactly what it accepts."
+            "question": "How is it powered?",
+            "answer": "By USB. Plug it into a USB port or a USB charger. A stronger charger gives the pad more power to pass on to the phone."
           }
         },
         "q3": {
           "type": "question",
           "settings": {
-            "question": "Who decides whether there is a cat curfew?",
-            "answer": "It depends on the state or territory. In some, each council can make its own rule, so neighbouring councils can differ. Each council page here links to the council's own source."
+            "question": "Does the light have to be on?",
+            "answer": "No. A long press on the touch key turns the light off."
           }
         },
         "q4": {
           "type": "question",
           "settings": {
-            "question": "How do I check a council that is not listed?",
-            "answer": "Search the council's website for \"cat curfew\" or \"cat containment\", or call its animal management team. We add councils only after reading the rule on the council's own page."
-          }
-        },
-        "q5": {
-          "type": "question",
-          "settings": {
-            "question": "How up to date is this?",
-            "answer": "Each council page shows the date we checked it and links to the council's page. Councils change these rules, so confirm with your council before relying on a summary."
+            "question": "Is the PC checker free?",
+            "answer": "Yes. Checking a single graphics card or processor needs no sign-up. The full-PC result asks for an email."
           }
         }
       },
       "block_order": [
+        "t1",
+        "t2",
+        "t3",
         "q1",
         "q2",
         "q3",
-        "q4",
-        "q5"
-      ],
-      "settings": {
-        "show_head": false
-      }
-    },
-    "catios": {
-      "type": "ay-product-row",
-      "settings": {
-        "heading": "Walk-in cat enclosures",
-        "limit": 4,
-        "link_label": "View all",
-        "collection": "catios"
-      }
-    },
-    "hero": {
-      "type": "cat-hero",
-      "settings": {
-        "collection": "catios"
-      }
-    },
-    "strip": {
-      "type": "cat-marquee",
-      "blocks": {
-        "l1": {
-          "type": "line",
-          "settings": {
-            "text": "Every rule read on the council's own website"
-          }
-        },
-        "l2": {
-          "type": "line",
-          "settings": {
-            "text": "Source link and date on every page"
-          }
-        },
-        "l3": {
-          "type": "line",
-          "settings": {
-            "text": "Enclosures sent from an Australian warehouse"
-          }
-        },
-        "l4": {
-          "type": "line",
-          "settings": {
-            "text": "Australian Consumer Law guarantees apply"
-          }
-        }
-      },
-      "block_order": [
-        "l1",
-        "l2",
-        "l3",
-        "l4"
+        "q4"
       ],
       "settings": {}
-    },
-    "steps": {
-      "type": "cat-steps",
-      "blocks": {
-        "s1": {
-          "type": "step",
-          "settings": {
-            "icon": "search",
-            "title": "Find your council",
-            "text": "Search the list and open your council's page. It takes a few seconds and needs no sign-up."
-          }
-        },
-        "s2": {
-          "type": "step",
-          "settings": {
-            "icon": "clock",
-            "title": "Read the rule",
-            "text": "See the curfew hours, when the rule started and what the council allows, with a link to the council's own page."
-          }
-        },
-        "s3": {
-          "type": "step",
-          "settings": {
-            "icon": "home",
-            "title": "Keep your cat on your property",
-            "text": "Indoors, cat-proof fencing or a cat enclosure. Check your council's page for exactly what it accepts."
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3"
-      ],
-      "settings": {
-        "heading": "Three steps to a cat that stays home"
-      }
-    },
-    "feature": {
-      "type": "cat-feature",
-      "blocks": {
-        "p1": {
-          "type": "point",
-          "settings": {
-            "title": "Room to climb",
-            "text": "Platforms, ramps and room to climb. The walk-in model is tall enough to step inside."
-          }
-        },
-        "p2": {
-          "type": "point",
-          "settings": {
-            "title": "Sent from Australia",
-            "text": "Flat-packed and sent from an Australian warehouse. You assemble it at home."
-          }
-        },
-        "p3": {
-          "type": "point",
-          "settings": {
-            "title": "Your rights are protected",
-            "text": "Faulty, damaged or not as described? You get a remedy under the Australian Consumer Law."
-          }
-        }
-      },
-      "block_order": [
-        "p1",
-        "p2",
-        "p3"
-      ],
-      "settings": {
-        "collection": "catios",
-        "heading": "Outdoor time, on your property",
-        "text": "A cat enclosure gives your cat fresh air and sun without leaving your property."
-      }
-    },
-    "guides": {
-      "type": "cat-guides",
-      "blocks": {
-        "what": {
-          "type": "guide",
-          "settings": {
-            "page": "what-is-a-cat-curfew",
-            "label": "The basics",
-            "title": "What is a cat curfew?",
-            "text": "Overnight and 24-hour rules, who sets them and how they are enforced."
-          }
-        },
-        "melb": {
-          "type": "guide",
-          "settings": {
-            "page": "cat-curfew-greater-melbourne",
-            "label": "City guide",
-            "title": "Cat curfew in Melbourne",
-            "text": "Council by council across Greater Melbourne."
-          }
-        },
-        "keep": {
-          "type": "guide",
-          "settings": {
-            "page": "keep-cat-on-property-australia",
-            "label": "How to",
-            "title": "Keep a cat on your property",
-            "text": "Fencing, netting, rollers and enclosures compared."
-          }
-        },
-        "approval": {
-          "type": "guide",
-          "settings": {
-            "page": "catio-council-approval-australia",
-            "label": "Before you build",
-            "title": "Do you need council approval for a catio?",
-            "text": "Size and height limits by state."
-          }
-        },
-        "neighbour": {
-          "type": "guide",
-          "settings": {
-            "page": "neighbours-cat-in-yard-australia",
-            "label": "Neighbours",
-            "title": "A neighbour's cat in your yard",
-            "text": "What works, and what each state lets you do."
-          }
-        },
-        "cruel": {
-          "type": "guide",
-          "settings": {
-            "page": "are-cat-enclosures-cruel",
-            "label": "Welfare",
-            "title": "Are cat enclosures cruel?",
-            "text": "What RSPCA Australia and vets say a contained cat needs."
-          }
-        },
-        "plan": {
-          "type": "guide",
-          "settings": {
-            "page": "outdoor-cat-to-curfew-plan",
-            "label": "Step by step",
-            "title": "Moving an outdoor cat to a curfew",
-            "text": "A staged plan: nights first, then dawn and dusk, then days."
-          }
-        },
-        "cost": {
-          "type": "guide",
-          "settings": {
-            "page": "catio-cost-australia",
-            "label": "Buying guide",
-            "title": "How much does a catio cost?",
-            "text": "Price ranges we read on Australian sellers' own pages."
-          }
-        }
-      },
-      "block_order": [
-        "what",
-        "melb",
-        "keep",
-        "approval",
-        "neighbour",
-        "cruel",
-        "plan",
-        "cost"
-      ],
-      "settings": {
-        "heading": "Guides for cat owners",
-        "intro": "Plain answers, with the council, RSPCA and legal sources linked on every page."
-      }
     }
   },
   "order": [
     "hero",
-    "strip",
-    "checker",
-    "steps",
-    "guides",
-    "feature",
-    "catios"
+    "story",
+    "order"
   ]
 }

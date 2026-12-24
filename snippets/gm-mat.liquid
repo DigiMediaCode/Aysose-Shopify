@@ -1,0 +1,34 @@
+{%- doc -%}
+  Draws the desk mat to scale (1 unit = 1 mm, 800 x 300) with a phone on the charging pad and,
+  optionally, a keyboard and mouse for scale. The light edge and the touch key are driven by assets/gm.js.
+
+  @param {string} [label] - Text alternative for the drawing.
+  @param {boolean} [desk] - Show the keyboard and mouse outlines.
+  @param {string} [key_label] - Accessible name of the touch key button.
+{%- enddoc -%}
+<div class="gm-mat" data-gm-mat data-light="flow" data-phone="on" data-desk="{% if desk %}on{% else %}off{% endif %}">
+  <span class="gm-mat__light" aria-hidden="true"></span>
+  <span class="gm-mat__surface" aria-hidden="true"></span>
+  <svg viewBox="0 0 800 300" role="img" aria-label="{{ label | default: 'Desk mat seen from above' | escape }}" preserveAspectRatio="none">
+    <rect x="14" y="14" width="92" height="272" rx="14" fill="#07080b"/>
+    <circle cx="60" cy="45" r="12" fill="none" stroke="#3a3f4d" stroke-width="2"/>
+    <circle cx="60" cy="45" r="5" fill="#3a3f4d"/>
+    <circle cx="60" cy="170" r="30" fill="none" stroke="#2c303b" stroke-width="3"/>
+    <path d="M64 152l-14 22h10l-4 16 14-22H60z" fill="#2c303b"/>
+    <circle class="gm-ring" cx="60" cy="170" r="52" fill="none" stroke="#ffb238" stroke-width="2"/>
+    <g class="gm-desk" fill="none" stroke="#3a3f4d" stroke-width="2">
+      <rect x="250" y="92" width="440" height="135" rx="10"/>
+      <path d="M266 118h408M266 144h408M266 170h408M266 196h408" stroke-dasharray="20 6"/>
+      <rect x="716" y="118" width="62" height="112" rx="31"/>
+      <path d="M747 118v38"/>
+    </g>
+    <g class="gm-phone">
+      <rect x="24" y="96" width="72" height="148" rx="11" fill="#1c2030" stroke="#4a5062" stroke-width="2"/>
+      <rect x="29" y="101" width="62" height="138" rx="7" fill="#0d1019"/>
+      <circle cx="60" cy="160" r="18" fill="none" stroke="#39e58c" stroke-width="3"/>
+      <path d="M63 149l-9 14h7l-3 10 9-14h-7z" fill="#39e58c"/>
+      <rect x="44" y="194" width="32" height="5" rx="2.5" fill="#39e58c" opacity="0.7"/>
+    </g>
+  </svg>
+  <button class="gm-mat__key" type="button" data-gm-key aria-label="{{ key_label | default: 'Change the light' | escape }}"></button>
+</div>

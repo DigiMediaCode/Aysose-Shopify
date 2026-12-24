@@ -1,0 +1,131 @@
+{% comment %}
+  Gaming homepage, part 1: top line, heading, the desk mat drawn to scale, and the PC checker card.
+  Styles are in assets/gm.css, behaviour in assets/gm.js.
+{% endcomment %}
+
+{{ 'gm.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'gm.js' | asset_url }}" type="module"></script>
+
+{% style %}
+  @font-face {
+    font-family: 'Bricolage Grotesque';
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+    src: url('{{ "gm-bricolage.woff2" | asset_url }}') format('woff2');
+  }
+  {% if section.settings.own_chrome %}
+    .shopify-section-group-header-group,
+    .shopify-section-group-footer-group {
+      display: none;
+    }
+
+    body {
+      background: #0c0f16;
+    }
+  {% endif %}
+{% endstyle %}
+
+<div class="gm gm-hero gm-no-js" data-gm-hero data-gm-stage>
+  <div class="gm__wrap">
+    {% if section.settings.own_chrome %}
+      <nav class="gm-bar" aria-label="{{ shop.name | escape }}">
+        <a class="gm-bar__brand" href="{{ routes.root_url }}" rel="home">{{ shop.name | upcase | escape }}</a>
+        <ul class="gm-bar__links">
+          <li><a href="#order">{{ section.settings.nav_mat | escape }}</a></li>
+          <li><a href="{{ section.settings.checker_url | escape }}">{{ section.settings.nav_checker | escape }}</a></li>
+          <li class="gm-bar__extra"><a href="{{ routes.root_url }}pages/contact">{{ section.settings.nav_contact | escape }}</a></li>
+          <li><a href="{{ routes.cart_url }}">{{ section.settings.nav_cart | escape }}</a></li>
+        </ul>
+      </nav>
+    {% endif %}
+
+    <div class="gm-hero__grid">
+      <div class="gm-hero__words">
+        <h1 class="gm-rise">{{ section.settings.heading | escape }}</h1>
+        <p class="gm-rise" style="--gm-d: 90ms;">{{ section.settings.text | escape }}</p>
+        <div class="gm-hero__actions gm-rise" style="--gm-d: 150ms;">
+          <a class="gm-btn" href="#order"><span>{{ section.settings.button | escape }}</span></a>
+        </div>
+      </div>
+
+      <aside class="gm-check gm-rise" style="--gm-d: 220ms;" data-gm-check aria-labelledby="gm-check-title-{{ section.id }}">
+        <h2 id="gm-check-title-{{ section.id }}">{{ section.settings.checker_heading | escape }}</h2>
+        <p>{{ section.settings.checker_text | escape }}</p>
+        <div class="gm-check__row">
+          <label class="visually-hidden" for="gm-check-card-{{ section.id }}">{{ section.settings.checker_label | escape }}</label>
+          <select class="gm-select" id="gm-check-card-{{ section.id }}" disabled>
+            <option value="">{{ section.settings.checker_label | escape }}</option>
+          </select>
+          <button class="gm-btn gm-btn--ghost gm-btn--wide" type="button" data-gm-go><span>{{ section.settings.checker_button | escape }}</span></button>
+        </div>
+        <a class="gm-check__more" href="{{ section.settings.checker_url | escape }}">{{ section.settings.checker_more | escape }}</a>
+      </aside>
+
+      <div class="gm-hero__stage gm-rise" style="--gm-d: 300ms;">
+        {% render 'gm-mat', label: section.settings.drawing_label, desk: true, key_label: section.settings.key_label %}
+        <p class="gm-stage__note">
+          <span>{{ section.settings.stage_note | escape }}</span>
+          <span>{{ section.settings.stage_size | escape }}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Desk mat: opening",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "own_chrome",
+      "label": "Use this page's own top line",
+      "info": "Hides the store header and footer on the page showing this section and shows a slim top line instead.",
+      "default": true
+    },
+    { "type": "text", "id": "heading", "label": "Main heading", "default": "A desk mat that charges your phone." },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Introduction",
+      "default": "80 by 30 cm of room for keyboard and mouse, a light edge you change with a touch, and a 15 W wireless charging pad built into the left side."
+    },
+    { "type": "text", "id": "button", "label": "Button text", "default": "See price and order" },
+    { "type": "header", "content": "Top line" },
+    { "type": "text", "id": "nav_mat", "label": "Link to the order part", "default": "Desk mat" },
+    { "type": "text", "id": "nav_checker", "label": "Link to the PC checker", "default": "PC checker" },
+    { "type": "text", "id": "nav_contact", "label": "Link to the contact page", "default": "Contact" },
+    { "type": "text", "id": "nav_cart", "label": "Link to the cart", "default": "Cart" },
+    { "type": "header", "content": "PC checker card" },
+    { "type": "text", "id": "checker_heading", "label": "Heading", "default": "Can your PC run GTA 6?" },
+    {
+      "type": "textarea",
+      "id": "checker_text",
+      "label": "Text",
+      "default": "Pick your graphics card for our estimate. Free, and no sign-up for a single card."
+    },
+    { "type": "text", "id": "checker_label", "label": "List label", "default": "Choose a graphics card" },
+    { "type": "text", "id": "checker_button", "label": "Button text", "default": "Check this card" },
+    { "type": "text", "id": "checker_more", "label": "Link text to the full checker", "default": "Check a whole PC instead" },
+    {
+      "type": "text",
+      "id": "checker_url",
+      "label": "Address of the main checker page",
+      "default": "/pages/can-my-pc-run-gta-6"
+    },
+    { "type": "header", "content": "Drawing" },
+    {
+      "type": "text",
+      "id": "drawing_label",
+      "label": "Description of the drawing",
+      "default": "The desk mat seen from above with a phone on its charging pad, a keyboard and a mouse"
+    },
+    { "type": "text", "id": "key_label", "label": "Name of the touch key button", "default": "Change the light" },
+    { "type": "text", "id": "stage_note", "label": "Note under the drawing, left", "default": "Tap the round key on the mat to change the light." },
+    { "type": "text", "id": "stage_size", "label": "Note under the drawing, right", "default": "Drawn to scale: 800 x 300 mm" }
+  ],
+  "presets": [{ "name": "Desk mat: opening" }]
+}
+{% endschema %}
