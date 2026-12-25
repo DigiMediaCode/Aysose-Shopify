@@ -2203,6 +2203,20 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - **Rule: after a change of store direction, check every page type** (home, product, collection, cart,
   search, contact, policies, 404), not only the ones that were rebuilt.
 
+### 25 Dec 2026 — Collection, contact and cart pages in the dark gaming look (on `dev`, NOT live)
+- **Owner said "go ahead, restyle them in the dark gaming look, do the same theme to cart page".**
+- New sections `gm-collection`, `gm-contact`, `gm-cart`, used by `templates/collection.json`,
+  `page.contact.json` and `cart.json` (the stock Horizon cart section is no longer used). Styles are at the
+  end of `assets/gm.css`; new snippet `gm-head` loads the stylesheet and heading font. All text is editable.
+- **Cart:** quantity buttons and Remove are plain links that reload the page (no script). Summary shows
+  "Delivery: Free" and "Tracked delivery, 7 to 18 days. Sales tax, where it applies, is added at checkout."
+  (settings; keep in step with the shipping policy). No express-pay buttons on the cart page.
+- Contact page says "We reply within 2 business days" (same promise as the policies).
+- Footer: the white strip above it is gone (`margin-top` removed in `gm-footer`).
+- **Checked on the `dev` preview at 380px and 1280px:** all three pages, empty cart, add / plus / remove
+  work, one main heading each, no sideways scroll, no script errors. Theme Check 1 error (app file), 50 warnings.
+  Contact form not submitted. The cat sections are still in the theme, unused.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
