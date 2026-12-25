@@ -2164,6 +2164,13 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - **Owner only:** Online Store -> Preferences still has the cat homepage title, description and sharing image.
 - Expect Search Console to report the 99 cat addresses as "not found"; that is intended.
 
+### 25 Dec 2026 — Homepage title, description and sharing image updated by the owner (verified)
+- First "done" had not reached the store (saved setting still the cat text). After a second save, read on
+  aysose.com: title "AYSOSE | Desk Mat with Wireless Charging + GTA 6 PC Checker", description about the
+  desk mat and the PC checker (130 characters), sharing image `aysose-mat-share`.
+- **Amazon Seller US registration:** Amazon rejected the owner's IRS letter as older than 180 days. Advice
+  given: ask the IRS for an EIN verification letter (147C), which carries the date it is issued.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
