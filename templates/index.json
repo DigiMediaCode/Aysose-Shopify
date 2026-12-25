@@ -186,14 +186,14 @@
           "settings": {
             "text": "Lit along the edge.",
             "from": 35,
-            "to": 62
+            "to": 60
           }
         },
         "l3": {
           "type": "line",
           "settings": {
             "text": "Put your phone down. It charges.",
-            "from": 68,
+            "from": 70,
             "to": 100
           }
         }
