@@ -1022,7 +1022,7 @@
   padding: 0.5rem 0;
 }
 
-.gm-film__word {
+.gm .gm-film__word {
   position: absolute;
   inset: 14% 0 auto;
   margin: 0;
@@ -1032,6 +1032,7 @@
   font-size: 21vw;
   max-width: none;
   white-space: nowrap;
+  text-wrap: nowrap;
   line-height: 0.85;
   letter-spacing: -0.05em;
   text-transform: uppercase;
@@ -1051,7 +1052,7 @@
   display: grid;
 }
 
-.gm-film__line {
+.gm .gm-film__line {
   grid-area: 1 / 1;
   margin: 0;
   max-width: 16ch;
@@ -1094,7 +1095,7 @@
   color: var(--gm-dim, #a7adba);
 }
 
-.gm-film__foot p {
+.gm .gm-film__foot p {
   margin: 0;
 }
 
