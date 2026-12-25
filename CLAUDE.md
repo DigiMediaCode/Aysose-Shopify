@@ -2233,6 +2233,16 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   and has no FCC paperwork, so listing it risks late-dispatch penalties. Do not enter the Claymont office
   address as the warehouse. Recommended pausing TikTok Shop until there is US stock.
 
+### 25 Dec 2026 — CJ searched for a US-warehouse desk mat: none
+- **Owner said "go ahead, search CJ for a US-warehouse version of the mat".** Four US-warehouse searches
+  (194 different listings read from the top results): no desk mat with wireless charging is stocked in the
+  United States. Our mat (pid `2510220239101639400`) has 6,594 units, all in the supplier's China factory
+  stock, none in a CJ warehouse.
+- Nearest US-stocked items are not substitutes: a 5Core RGB mouse pad, 30 x 25 cm, no charging (US$8.02,
+  459 in US stock, shipped by the supplier from Ohio) and plain wireless charging pads.
+- So TikTok Shop US stays paused. The only route is paying to place our own batch in CJ's US warehouse,
+  after a sample passes; cost not quoted.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
