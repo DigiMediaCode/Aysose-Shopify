@@ -1,22 +1,22 @@
 {
   "sections": {
     "main": {
-      "type": "cat-collection",
+      "type": "gm-collection",
       "blocks": {
         "c1": {
-          "type": "chip",
+          "type": "fact",
           "settings": {
             "text": "Free tracked delivery"
           }
         },
         "c2": {
-          "type": "chip",
+          "type": "fact",
           "settings": {
             "text": "Allow 7 to 18 days"
           }
         },
         "c3": {
-          "type": "chip",
+          "type": "fact",
           "settings": {
             "text": "Sales tax added at checkout where it applies"
           }
@@ -28,7 +28,6 @@
         "c3"
       ],
       "settings": {
-        "eyebrow": "Shop",
         "card_button": "View",
         "card_note": "Free tracked delivery",
         "help_heading": "A question before you order?",
@@ -36,10 +35,7 @@
         "help_button": "Ask a question",
         "help_link": "shopify://pages/contact",
         "help_button_2": "Can my PC run GTA 6?",
-        "help_link_2": "shopify://pages/can-my-pc-run-gta-6",
-        "help_button_3": "",
-        "help_only_3": "",
-        "show_cat": false
+        "help_link_2": "shopify://pages/can-my-pc-run-gta-6"
       }
     }
   },

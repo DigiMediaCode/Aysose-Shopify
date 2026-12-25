@@ -1,0 +1,98 @@
+{% comment %}
+  Cart page in the dark gaming look. Plain links and a plain form: quantity buttons and Remove reload
+  the page, so it works without scripts. The summary's promises are settings; keep them in step with
+  the shipping policy.
+{% endcomment %}
+{% render 'gm-head' %}
+
+<div class="gm gm-pg">
+  <header class="gm__wrap gm-pg__top">
+    <h1>{{ section.settings.heading | escape }}</h1>
+  </header>
+
+  <div class="gm__wrap gm-pg__body">
+    {% if cart.item_count == 0 %}
+      <div class="gm-buy gm-cart__empty">
+        <p>{{ section.settings.empty_text | escape }}</p>
+        <a class="gm-btn" href="{{ section.settings.empty_link | default: routes.root_url }}">
+          {{- section.settings.empty_button | escape -}}
+        </a>
+      </div>
+    {% else %}
+      <form class="gm-cart" action="{{ routes.cart_url }}" method="post">
+        <ul class="gm-cart__items">
+          {% for item in cart.items %}
+            {% assign less = item.quantity | minus: 1 %}
+            {% assign more = item.quantity | plus: 1 %}
+            <li class="gm-cart__item">
+              <a class="gm-cart__media" href="{{ item.url }}">
+                {% if item.image %}
+                  {{ item.image | image_url: width: 400 | image_tag: loading: 'lazy', alt: item.image.alt | default: item.product.title }}
+                {% endif %}
+              </a>
+              <div class="gm-cart__info">
+                <a class="gm-cart__name" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                {% unless item.product.has_only_default_variant %}
+                  <span class="gm-cart__variant">{{ item.variant.title | escape }}</span>
+                {% endunless %}
+                <div class="gm-cart__row">
+                  <div class="gm-cart__qty" role="group" aria-label="Quantity">
+                    <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&amp;quantity={{ less }}" aria-label="One fewer">&minus;</a>
+                    <span>{{ item.quantity }}</span>
+                    <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&amp;quantity={{ more }}" aria-label="One more">+</a>
+                  </div>
+                  <b class="gm-cart__price">{{ item.final_line_price | money }}</b>
+                </div>
+                <a class="gm-cart__remove" href="{{ routes.cart_change_url }}?line={{ forloop.index }}&amp;quantity=0">
+                  {{- section.settings.remove | escape -}}
+                </a>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+
+        <div class="gm-buy gm-cart__sum">
+          <div class="gm-cart__line">
+            <span>{{ section.settings.subtotal | escape }}</span>
+            <b>{{ cart.total_price | money }}</b>
+          </div>
+          {% if section.settings.delivery_value != blank %}
+            <div class="gm-cart__line">
+              <span>{{ section.settings.delivery_label | escape }}</span>
+              <b>{{ section.settings.delivery_value | escape }}</b>
+            </div>
+          {% endif %}
+          {% if section.settings.note != blank %}
+            <p class="gm-small">{{ section.settings.note | escape }}</p>
+          {% endif %}
+          <button class="gm-btn gm-btn--wide" type="submit" name="checkout"><span>{{ section.settings.button | escape }}</span></button>
+          <a class="gm-cart__back" href="{{ section.settings.empty_link | default: routes.root_url }}">
+            {{- section.settings.back | escape -}}
+          </a>
+        </div>
+      </form>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Store cart page",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your cart." },
+    { "type": "text", "id": "remove", "label": "Remove link text", "default": "Remove" },
+    { "type": "header", "content": "Summary" },
+    { "type": "text", "id": "subtotal", "label": "Subtotal label", "default": "Subtotal" },
+    { "type": "text", "id": "delivery_label", "label": "Delivery label", "default": "Delivery" },
+    { "type": "text", "id": "delivery_value", "label": "Delivery value", "info": "Keep it in step with the shipping policy. Leave empty to hide the line." },
+    { "type": "textarea", "id": "note", "label": "Small text under the totals" },
+    { "type": "text", "id": "button", "label": "Checkout button", "default": "Checkout" },
+    { "type": "text", "id": "back", "label": "Link back to the store", "default": "Keep looking" },
+    { "type": "header", "content": "Empty cart" },
+    { "type": "text", "id": "empty_text", "label": "Text", "default": "Your cart is empty." },
+    { "type": "text", "id": "empty_button", "label": "Button text", "default": "See the desk mat" },
+    { "type": "url", "id": "empty_link", "label": "Button link" }
+  ]
+}
+{% endschema %}

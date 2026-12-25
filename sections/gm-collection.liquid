@@ -1,0 +1,140 @@
+{% comment %}
+  Collection page in the dark gaming look: heading, short facts (blocks), product cards, help panel.
+  Never shows a crossed-out price unless the product really has a higher compare-at price.
+{% endcomment %}
+{% render 'gm-head' %}
+
+{% paginate collection.products by 24 %}
+  {% assign ld_origin = request.origin | default: shop.url %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ ld_origin | append: routes.root_url | json }} },
+        { "@type": "ListItem", "position": 2, "name": {{ collection.title | json }} }
+      ]
+    }
+  </script>
+
+  <div class="gm gm-pg">
+    <header class="gm__wrap gm-pg__top">
+      <h1>{{ collection.title | escape }}</h1>
+      {% if collection.description != blank %}
+        <div class="gm-pg__intro">{{ collection.description }}</div>
+      {% elsif section.settings.text != blank %}
+        <p>{{ section.settings.text | escape }}</p>
+      {% endif %}
+      {% if section.blocks.size > 0 %}
+        <ul class="gm-pg__facts">
+          {% for block in section.blocks %}
+            <li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </header>
+
+    <div class="gm__wrap gm-pg__body">
+      {% if collection.products.size > 0 %}
+        <ul class="gm-cards">
+          {% for product in collection.products %}
+            <li>
+              <a class="gm-card" href="{{ product.url }}">
+                <span class="gm-card__media">
+                  {% if product.featured_media != blank %}
+                    {{
+                      product.featured_media
+                      | image_url: width: 1200
+                      | image_tag:
+                        widths: '360, 540, 720, 960, 1200',
+                        sizes: '(min-width: 900px) 34rem, 100vw',
+                        loading: 'lazy',
+                        alt: product.featured_media.alt
+                        | default: product.title
+                    }}
+                  {% endif %}
+                </span>
+                <span class="gm-card__text">
+                  <span class="gm-card__name">{{ product.title | escape }}</span>
+                  <span class="gm-card__row">
+                    <span class="gm-card__price">
+                      {% if product.available %}
+                        {{ product.price | money }}
+                        {% if product.compare_at_price > product.price %}
+                          <s>{{ product.compare_at_price | money }}</s>
+                        {% endif %}
+                      {% else %}
+                        {{ section.settings.sold_out | escape }}
+                      {% endif %}
+                    </span>
+                    <span class="gm-btn gm-card__go">{{ section.settings.card_button | escape }}</span>
+                  </span>
+                  {% if section.settings.card_note != blank %}
+                    <span class="gm-card__note">{{ section.settings.card_note | escape }}</span>
+                  {% endif %}
+                </span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+        {% if paginate.pages > 1 %}
+          <nav class="gm-pg__pages" aria-label="Pages">
+            {% if paginate.previous %}<a href="{{ paginate.previous.url }}">Previous</a>{% endif %}
+            <span>Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+            {% if paginate.next %}<a href="{{ paginate.next.url }}">Next</a>{% endif %}
+          </nav>
+        {% endif %}
+      {% else %}
+        <p>{{ section.settings.empty_text | escape }}</p>
+      {% endif %}
+
+      {% if section.settings.help_heading != blank %}
+        <aside class="gm-buy gm-pg__help">
+          <h2>{{ section.settings.help_heading | escape }}</h2>
+          <p>{{ section.settings.help_text | escape }}</p>
+          <div class="gm-pg__links">
+            {% if section.settings.help_button != blank %}
+              <a class="gm-btn" href="{{ section.settings.help_link | default: routes.root_url }}">
+                {{- section.settings.help_button | escape -}}
+              </a>
+            {% endif %}
+            {% if section.settings.help_button_2 != blank %}
+              <a class="gm-btn gm-btn--ghost" href="{{ section.settings.help_link_2 | default: routes.root_url }}">
+                {{- section.settings.help_button_2 | escape -}}
+              </a>
+            {% endif %}
+          </div>
+        </aside>
+      {% endif %}
+    </div>
+  </div>
+{% endpaginate %}
+
+{% schema %}
+{
+  "name": "Store collection page",
+  "tag": "section",
+  "settings": [
+    { "type": "textarea", "id": "text", "label": "Text under the name", "info": "Used when the collection has no description of its own." },
+    { "type": "text", "id": "card_button", "label": "Button on each product", "default": "View" },
+    { "type": "text", "id": "card_note", "label": "Small line under each price", "info": "Keep it in step with the shipping policy." },
+    { "type": "text", "id": "sold_out", "label": "Text when a product is sold out", "default": "Sold out" },
+    { "type": "text", "id": "empty_text", "label": "Text when there are no products", "default": "Nothing here yet." },
+    { "type": "header", "content": "Help panel" },
+    { "type": "text", "id": "help_heading", "label": "Heading", "default": "A question before you order?" },
+    { "type": "textarea", "id": "help_text", "label": "Text" },
+    { "type": "text", "id": "help_button", "label": "Button text" },
+    { "type": "url", "id": "help_link", "label": "Button link" },
+    { "type": "text", "id": "help_button_2", "label": "Second button text" },
+    { "type": "url", "id": "help_link_2", "label": "Second button link" }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Fact",
+      "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "Free tracked delivery" }]
+    }
+  ],
+  "max_blocks": 4
+}
+{% endschema %}

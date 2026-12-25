@@ -4,7 +4,7 @@
   Never shows a crossed-out price unless the product really has a higher compare-at price.
 {% endcomment %}
 
-{{ 'gm.css' | asset_url | stylesheet_tag }}
+{% render 'gm-head' %}
 
 {% liquid
   assign on_product_page = false
