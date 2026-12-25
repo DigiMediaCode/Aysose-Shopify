@@ -172,7 +172,7 @@ function initFilm(film) {
   const tick = () => {
     const p = progress();
     for (const line of lines) {
-      line.el.toggleAttribute('data-on', p >= line.from && p < line.to);
+      line.el.toggleAttribute('data-on', p >= line.from && (p < line.to || line.to >= 1));
     }
     if (word) {
       const k = Math.min(p / 0.3, 1);
