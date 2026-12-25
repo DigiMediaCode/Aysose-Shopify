@@ -2020,6 +2020,24 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   delivery rules are retired.
 - A first attempt to create a "Desk mats" collection was refused by the API before it ran; nothing was created.
 
+### 25 Dec 2026 — Owner moved the store to a US business (Delaware LLC); verified on Aysose
+- **Owner:** the store now operates under his LLC registered in Delaware.
+- **Verified (store check first, alone: Aysose):** country United States, address Claymont, Delaware 19703,
+  store currency **USD** (was AUD), timezone still Sydney, prices still set as tax-included.
+- **Side effect: every price is now in USD.** The desk mat (Draft) reads US$69 (it was meant to be about
+  US$45). The cat products are still Active and now show USD on the live site (checked: 180 cm cat tree
+  US$150); their numbers also differ from the AUD prices set on 5-6 Dec (walk-in enclosure 1,176, second
+  enclosure 742), cause not known (currency change or the Dropshipzone app). Dropshipzone costs are in AUD.
+  Market delivery rates set in AUD ($149 WA / NT) need re-reading.
+- **Now out of step with a US business:** the ABN line in the footer and the policies (AYSOSE under the
+  ABN, Campbelltown NSW, GST, Dropshipzone delivery terms); tax-included pricing (US shoppers expect tax
+  added at checkout); the Australia market as the home market; the Draft "International" market (US should
+  be the home market). Australian Consumer Law still applies to sales to Australians.
+- **Not known, owner only:** whether Shopify Payments is set up for the LLC (EIN, US bank account); the
+  LLC's exact legal name and public address for the policies. US sales tax: Delaware has none; other states
+  only after passing their thresholds (general reading, not tax advice).
+- Nothing in the store was changed in this check.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
