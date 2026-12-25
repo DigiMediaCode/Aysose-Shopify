@@ -2121,6 +2121,17 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   - Mat before go-live: sample not ordered; FCC mark not shown by CJ; US import duty on the CJ line not
     confirmed; CJ processing time not confirmed.
 
+### 25 Dec 2026 — Cat content list prepared; desk mat has no UPC
+- **List of cat content to hide:** `drafts/cat-content-to-hide.md` (read from the store): 99 pages (83 councils,
+  9 checker / state / law pages, 7 guides), 2 collections, the main-menu link and the `popular-councils`
+  menu; About to be rewritten. Nothing hidden yet; waiting for the owner's yes.
+- **Found while listing:** the cat footer (`cat-footer`) is still used on contact, policy and About pages
+  on `dev`; a plain footer is needed before the gaming homepage goes live.
+- **UPC:** CJ's barcode for the mat is `1600008543434`, a CJ internal number (its check digit does not
+  validate), not a GS1 UPC. Shopify barcode field is empty. Amazon needs a GS1 UPC licensed to the brand
+  owner or a GTIN exemption. Advice given: open the Amazon account if wanted, but do not buy a UPC or list
+  the mat yet (no US stock, 7-18 day delivery, FCC paperwork for a wireless charger not available).
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
