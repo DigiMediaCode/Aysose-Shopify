@@ -1995,6 +1995,31 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   makes Shopify silently reject the whole template; the old one stays. (2) `.gm p` in `gm.css` sets colour,
   `max-width` and `text-wrap`, and beats a single-class rule; write `.gm .my-class` for paragraphs.
 
+### 25 Dec 2026 — International market created as a DRAFT (not switched on)
+- **Owner said "go ahead, set up the international market and flat delivery rate".** Store check first, alone:
+  Aysose.
+- **Market "International"**, id 40731279444, handle `international`, **status DRAFT**, countries United States,
+  Canada, New Zealand, prices shown in the visitor's own currency, one delivery option "Tracked delivery"
+  **$0** (option id 777516548180), shown as 7 to 18 days. Read back and correct.
+- **Why free:** the mat sells for about US$41 elsewhere; ours is $69 AUD (about US$45). A delivery charge on
+  top would price it out, so delivery is inside the price.
+- **Why it is a draft:** a market applies to every product. Switched on today it would offer the cat
+  enclosures (a $1,299 item) to the United States with free delivery. **Switch it to Active only at go-live,
+  after the cat products are hidden.** Rates in a draft market could not be tested in a cart.
+- **Freight for one mat (CJ, 25 Dec, US$):** UK 13.08-15.63 (4-9 days), Canada 14.94-15.35 (4-15 days),
+  Germany 16.16-18.95 (4-20 days), New Zealand 13.16 (4-9 days); United States 15.94-16.56 and Australia 17.20
+  from 24 Dec. CJ's processing time before dispatch is not known, so "7 to 18 days" is an estimate to confirm.
+- **Left out on purpose:** United Kingdom (an overseas seller must register for UK VAT from the first sale of
+  goods under 135 pounds) and the EU (VAT through IOSS, and an EU-based responsible person is required for
+  products; the mat shows no CE mark). Not legal advice; revisit if sales justify it.
+- **Not checked:** United States import duty on a parcel from China (the low-value exemption ended in 2025).
+  CJ quoted no tax, which does not prove none is charged. Ask CJ whether the US line is delivered duty paid
+  before the first US order.
+- **Australia is still wrong for the mat:** the Australia market shows "Free delivery, 3 to 9 days" (the mat
+  takes 6-14 days plus processing) and WA / NT buyers would be charged $149. Fix at go-live when the cat
+  delivery rules are retired.
+- A first attempt to create a "Desk mats" collection was refused by the API before it ran; nothing was created.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
