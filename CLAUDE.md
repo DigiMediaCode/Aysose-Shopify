@@ -2217,6 +2217,12 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   work, one main heading each, no sideways scroll, no script errors. Theme Check 1 error (app file), 50 warnings.
   Contact form not submitted. The cat sections are still in the theme, unused.
 
+### 25 Dec 2026 — LIVE: dark collection, contact and cart pages
+- **Owner said "go ahead, merge it to main".** `dev` merged to `main` (fast-forward, commit dde0031).
+- **Verified on aysose.com at 380px:** collection, contact and cart pages load in the dark look, one main
+  heading each, no sideways scroll, no script errors; add to cart, plus and Remove work (cart left empty).
+  Contact form not submitted; checkout not entered.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
