@@ -2059,6 +2059,9 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   The store's policies are still the cat-enclosure ones.
 - **Owner only:** LLC legal name; Settings -> Taxes and duties: untick "include sales tax in product price";
   Settings -> Payments under the LLC; Settings -> General timezone; remove or pause the Dropshipzone app.
+- **Sync not confirmed:** eight minutes after the push the `dev` theme still held the old
+  `sections/footer-group.json` and `templates/index.json` (both files are valid JSON). Re-check before relying
+  on the preview; if still stale, the owner checks the theme's GitHub connection in Online Store -> Themes.
 - The live homepage is still the cat checker and still has lines about enclosures "sent from an Australian
   warehouse" (product row and buttons hide themselves with no products).
 
