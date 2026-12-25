@@ -6,38 +6,44 @@
         "c1": {
           "type": "chip",
           "settings": {
-            "text": "Sent from Australian stock"
+            "text": "Free tracked delivery"
           }
         },
         "c2": {
           "type": "chip",
           "settings": {
-            "text": "Free delivery to six states"
+            "text": "Allow 7 to 18 days"
           }
         },
         "c3": {
           "type": "chip",
           "settings": {
-            "text": "GST included"
+            "text": "Sales tax added at checkout where it applies"
           }
         }
       },
-      "block_order": ["c1", "c2", "c3"],
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
       "settings": {
         "eyebrow": "Shop",
         "card_button": "View",
-        "card_note": "Free delivery to NSW, VIC, ACT, QLD, SA and TAS",
-        "help_heading": "Not sure it will fit?",
-        "help_text": "Measure your space and compare it with the sizes on each product page. If you have a question about a model, send it to us before you order.",
+        "card_note": "Free tracked delivery",
+        "help_heading": "A question before you order?",
+        "help_text": "Send it to us and we will reply within 2 business days.",
         "help_button": "Ask a question",
         "help_link": "shopify://pages/contact",
-        "help_button_2": "Check your council's cat rule",
-        "help_link_2": "/",
-        "help_button_3": "How much does a catio cost?",
-        "help_link_3": "shopify://pages/catio-cost-australia",
-        "help_only_3": "catios"
+        "help_button_2": "Can my PC run GTA 6?",
+        "help_link_2": "shopify://pages/can-my-pc-run-gta-6",
+        "help_button_3": "",
+        "help_only_3": "",
+        "show_cat": false
       }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }

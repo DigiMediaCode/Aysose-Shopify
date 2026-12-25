@@ -15,13 +15,15 @@
           <p class="cat-contact__lead">{{ section.settings.text | escape }}</p>
         {% endif %}
       </div>
-      <div
-        class="cat-contact__art"
-        aria-hidden="true"
-      >
-        <span class="cat-contact__bubble">{{ section.settings.bubble | escape }}</span>
-        {% render 'cat-mascot', pose: 'sit' %}
-      </div>
+      {% if section.settings.show_cat %}
+        <div
+          class="cat-contact__art"
+          aria-hidden="true"
+        >
+          <span class="cat-contact__bubble">{{ section.settings.bubble | escape }}</span>
+          {% render 'cat-mascot', pose: 'sit' %}
+        </div>
+      {% endif %}
     </div>
   </header>
 
@@ -483,6 +485,12 @@
       "id": "text",
       "label": "Introduction",
       "default": "A question about an enclosure, an order or a council rule we should add? Send it here."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cat",
+      "label": "Show the cat drawing",
+      "default": true
     },
     {
       "type": "text",

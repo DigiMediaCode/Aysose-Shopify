@@ -52,6 +52,7 @@
             </ul>
           {% endif %}
         </div>
+        {% if section.settings.show_cat %}
         <div
           class="cat-coll__art"
           aria-hidden="true"
@@ -62,6 +63,7 @@
           {% endfor %}
           {% render 'cat-mascot', pose: 'sit' %}
         </div>
+        {% endif %}
       </div>
     </header>
 
@@ -146,7 +148,7 @@
           class="cat-coll__help"
           data-reveal
         >
-          <div class="cat-coll__help-cat">{% render 'cat-mascot', pose: 'head' %}</div>
+          {% if section.settings.show_cat %}<div class="cat-coll__help-cat">{% render 'cat-mascot', pose: 'head' %}</div>{% endif %}
           <div>
             <h2>{{ section.settings.help_heading | escape }}</h2>
             <p>{{ section.settings.help_text | escape }}</p>
@@ -621,6 +623,12 @@
   "tag": "section",
   "class": "cat-section",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_cat",
+      "label": "Show the cat drawings",
+      "default": true
+    },
     {
       "type": "text",
       "id": "eyebrow",

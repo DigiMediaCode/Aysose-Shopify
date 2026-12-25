@@ -19,26 +19,28 @@
             "dark": false
           }
         },
-        "council": {
-          "type": "card",
-          "settings": {
-            "title": "Spotted a council rule that changed?",
-            "text": "<p>Tell us the council and send the link to its page. We only publish what the council's own page says. <a href=\"/\">Open the cat curfew checker</a></p>",
-            "dark": false
-          }
-        },
         "business": {
           "type": "card",
           "settings": {
             "title": "Who we are",
-            "text": "<p>AYSOSE, an Australian online store based in Campbelltown, NSW.</p><p>ABN 88 998 902 729</p>",
+            "text": "<p>AYSOSE is run by DigiMedia Code LLC, a company registered in Delaware, United States. Our address is on the <a href=\"/policies/contact-information\">contact information</a> page.</p>",
             "dark": false
           }
         }
       },
-      "block_order": ["email", "order", "council", "business"],
-      "settings": {}
+      "block_order": [
+        "email",
+        "order",
+        "business"
+      ],
+      "settings": {
+        "show_cat": false,
+        "text": "A question about the desk mat, an order or the PC checker? Send it here.",
+        "topics": "A question before I buy\nMy order\nThe PC checker\nSomething else"
+      }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }
