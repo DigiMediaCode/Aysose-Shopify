@@ -2243,6 +2243,18 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - So TikTok Shop US stays paused. The only route is paying to place our own batch in CJ's US warehouse,
   after a sample passes; cost not quoted.
 
+### 25 Dec 2026 — Marketplace Connect installed (Walmart, eBay); nothing listed from here
+- Store check first, alone: AYSOSE. **Marketplace Connect** (Shopify's app) is installed; this explains the
+  three eBay files on the theme. Installed apps now: Claude connector, Messaging, Flow, DSers, CJdropshipping,
+  Marketplace Connect (Dropshipzone is gone). A TikTok sales channel exists and the mat is published to it.
+- **The connector cannot see or create marketplace listings:** Marketplace Connect keeps its connected
+  accounts and listings inside the app, not in the Admin API. Listing is the owner's taps in the app.
+- **Advice given (marketplace rules from memory, not re-read on their pages):** eBay first (no UPC needed,
+  item location must say China, handling and delivery times must match 7 to 18 days). Walmart not yet: it
+  needs a real GS1 UPC (the mat has none) and its delivery standards do not fit a China-shipped item.
+- The connector cannot unpublish from a channel; to keep TikTok paused the owner unticks the TikTok channel
+  on the product (or leaves the TikTok Shop setup unfinished).
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
