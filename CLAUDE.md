@@ -1970,6 +1970,31 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   `end-A` (1dfcfa05-0fa8-4f36-aaf8-b693281dd8e8), `end-B` (02734c0d-...). Waiting for the owner's pick.
 - **Rule:** a take that changes the product (shape, panel position, light anywhere but the edge) is not used.
 
+### 25 Dec 2026 — Scroll film built on the desk mat homepage (on `dev`, NOT live)
+- **Footage:** Higgsfield's "Unlimited" allowance is not available through the connector (everything
+  generated from here costs credits), so the owner made four 8-second Seedance takes in the Higgsfield app
+  with Unlimited on, from stills Start A + End A. Credits spent from here stay at 12 of the approved 350.
+  Used: wide take `...be4b948f...` (16:9) and tall take `...78d857ec...` (9:16). Not used: `...badbcb93...`
+  (panel looks like a phone before the phone arrives) and `...361ee911...` (edge light drifts to pink, key
+  looks like a raised button). All four keep the real layout (glossy panel at the left end, round key, light
+  on the edge only). The phone floats down with no hand: acceptable for a film, not a product photo.
+- **Still unverified against a real unit:** the amber light colour (supplier photo shows rainbow) and how
+  glossy / raised the panel is. A sample would settle both.
+- **New section `sections/gm-film.liquid`**, first on the homepage: the clip's time follows the scroll (three
+  screens of scrolling, setting "Length of the film"), big AYSOSE word that fades as you start, three caption
+  lines (blocks, with "shows from / hides at" in steps of 5%), "Skip to price" link from the first moment, a
+  small loading counter drawn as the mat's edge. Phones get the tall clip (1 MB), wider screens the wide one
+  (1.5 MB): `assets/gm-film-wide.mp4 / -tall.mp4` plus a still of each. With reduced motion, data saver or no
+  scripts the section is one still picture with the first caption. Code is in `assets/gm.js` (`initFilm`).
+- The clips were re-encoded with a key picture every 4 frames so scrubbing is smooth:
+  `ffmpeg -i in.mp4 -an -vf scale=1280:720 -c:v libx264 -crf 27 -g 4 -bf 0 -movflags +faststart out.mp4`.
+- **Checked on the `dev` preview at 380px and 1280px:** clip follows the scroll start to end, one main
+  heading, no sideways scroll, no script errors. Theme Check 50. Not checked on a real iPhone (Safari seeks
+  video more slowly than Chrome); owner to try it on his phone.
+- **Gotchas:** (1) a `range` value in a JSON template that is not on the setting's step (62 with step 5)
+  makes Shopify silently reject the whole template; the old one stays. (2) `.gm p` in `gm.css` sets colour,
+  `max-width` and `text-wrap`, and beats a single-class rule; write `.gm .my-class` for paragraphs.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
