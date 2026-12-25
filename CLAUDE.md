@@ -2223,6 +2223,16 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   heading each, no sideways scroll, no script errors; add to cart, plus and Remove work (cart left empty).
   Contact form not submitted; checkout not entered.
 
+### 25 Dec 2026 — Header stays white; TikTok Shop setup started by the owner
+- **Owner: keep the store header white.** Do not restyle it dark.
+- Owner is connecting TikTok Shop to Shopify and is stuck at "Add warehouse". His screen shows "1 product
+  synced ... 21 TikTok Shop product loaded": the TikTok Shop account already holds 21 products that are not
+  from Aysose (possibly another of his stores). Not looked at from here.
+- **Advice given (from memory of TikTok Shop US rules, not re-read on TikTok's pages):** TikTok Shop US expects
+  stock in a US warehouse and dispatch within a few business days; the mat ships from China in 7 to 18 days
+  and has no FCC paperwork, so listing it risks late-dispatch penalties. Do not enter the Claymont office
+  address as the warehouse. Recommended pausing TikTok Shop until there is US stock.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
