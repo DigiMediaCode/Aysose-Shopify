@@ -2146,6 +2146,24 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   that changes at go-live with the menu.
 - `main` is unchanged: the live site still has the cat footer and bar.
 
+### 25 Dec 2026 — LIVE: gaming homepage, mat logo, plain footer; cat content hidden
+- **Owner said "go ahead, go live with steps 1 to 4"** (the desk mat stays Draft). Store check first, alone: AYSOSE.
+- **Theme:** `main` had a new Shopify commit (c9fce42: three eBay listing-template files added by an app,
+  `assets/ebay-bootstrap.css`, `assets/ebay-styles.css`, `snippets/ebay-default.liquid`); merged, then the
+  working branch pushed to `dev` and `main` (93567ef). Sync to the live theme confirmed before store changes.
+  Theme Check now shows 1 error, in the app's `snippets/ebay-default.liquid` (not ours, left alone), and 50 warnings.
+- **Store data:** 99 cat pages unpublished (not deleted; list in `drafts/cat-content-to-hide.md`). Main menu is
+  Desk mat (homepage), PC checker, About, Contact. Menu `popular-councils` deleted. About page rewritten for
+  the gaming store ("About Aysose", no person named); its button now reads "Back to the homepage".
+- **Collections `catios` and `cat-trees`:** the connector refuses to unpublish collections, so both are
+  hidden from search engines and the sitemap with `seo.hidden` = 1. Their addresses still open (empty).
+  Owner can remove them from the Online Store channel in admin, or say the word to delete them.
+- **Verified on aysose.com at 380px:** homepage is the desk mat page with "Not on sale yet"; About, Contact,
+  the PC checker and a card page (RTX 3050) load with the new footer and logo; a council page returns 404;
+  no sideways scroll; no script errors.
+- **Owner only:** Online Store -> Preferences still has the cat homepage title, description and sharing image.
+- Expect Search Console to report the 99 cat addresses as "not found"; that is intended.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
