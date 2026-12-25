@@ -2072,6 +2072,18 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - **`drafts/policies-us.md`** now holds the complete shipping, refund, terms and contact text for the US
   business, with `[LLC LEGAL NAME]` and `[STREET ADDRESS]` to fill in. Not in the store until the owner pastes it.
 
+### 25 Dec 2026 — US policies pasted by the owner; checked on Aysose
+- Store check first, alone: Aysose. Shipping, refund, terms and contact policies all hold the new US text
+  (updated 25 Dec 02:47-02:51 UTC). No ABN, GST, Campbelltown or Dropshipzone wording left.
+- **Legal entity (from the pasted policies): DigiMedia Code LLC**, 2803 Philadelphia Pike, Suite 1503,
+  Claymont, Delaware 19703, trading as Aysose. The owner accepted the proposed terms by pasting them: 30-day
+  change-of-mind returns (buyer pays postage), resend or refund after 30 days, replies within 2 business days.
+- **Small faults, owner to fix in Settings -> Policies:** "Suit 1503" should read "Suite 1503" (contact and
+  terms); in the contact policy "Trade name" and "Legal name" run together on one line.
+- **Still not done:** "include sales tax in product price" is still on (`taxesIncluded` true).
+- Footer line on `dev` now reads "DigiMedia Code LLC · Claymont, Delaware, USA"; `main` still shows
+  "Claymont, Delaware, USA".
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds

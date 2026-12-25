@@ -4,8 +4,8 @@ Complete text, ready to paste into **Settings -> Policies** in the Aysose admin.
 These replace the cat-enclosure policies.
 
 Before pasting:
-- Replace `[LLC LEGAL NAME]` everywhere with the exact registered name of the LLC.
-- Replace `[STREET ADDRESS]` with the LLC's public address line.
+- Replace `DigiMedia Code LLC` everywhere with the exact registered name of the LLC.
+- Replace `2803 Philadelphia Pike, Suite 1503` with the LLC's public address line.
 - This is plain-English policy text, not legal advice.
 - The privacy policy is Shopify's automatic one. Leave it as it is.
 
@@ -101,7 +101,7 @@ Email support@aysose.com.
 
 **About us**
 
-This website, aysose.com, is run by [LLC LEGAL NAME], a limited liability company registered in the State of Delaware, United States, trading as Aysose ("we", "us", "our").
+This website, aysose.com, is run by DigiMedia Code LLC, a limited liability company registered in the State of Delaware, United States, trading as Aysose ("we", "us", "our").
 
 By using this website or placing an order, you agree to these terms. If you do not agree, please do not use the website.
 
@@ -183,8 +183,8 @@ We may update these terms from time to time. The version on this page at the tim
 
 **Contact**
 
-[LLC LEGAL NAME], trading as Aysose
-[STREET ADDRESS], Claymont, Delaware 19703, United States
+DigiMedia Code LLC, trading as Aysose
+2803 Philadelphia Pike, Suite 1503, Claymont, Delaware 19703, United States
 Email: support@aysose.com
 
 ---
@@ -192,8 +192,8 @@ Email: support@aysose.com
 ## 4. Contact information
 
 Trade name: Aysose
-Legal name: [LLC LEGAL NAME]
-Address: [STREET ADDRESS], Claymont, Delaware 19703, United States
+Legal name: DigiMedia Code LLC
+Address: 2803 Philadelphia Pike, Suite 1503, Claymont, Delaware 19703, United States
 Email: support@aysose.com
 
 We reply to emails within 2 business days.
