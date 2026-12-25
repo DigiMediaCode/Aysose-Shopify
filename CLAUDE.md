@@ -2189,6 +2189,20 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   auto-pay is off, so each order must be paid in CJ by the owner before it ships. No ads are running.
 - **Any new product must not use the default product template** until it is replaced.
 
+### 25 Dec 2026 — LIVE: collection and contact pages fixed for the US store
+- **Owner's phone screenshots of `/collections/all`:** it still showed "Sent from Australian stock", "Free
+  delivery to six states", "GST included", the six-state line under the mat, Dusk and "Check your council's
+  cat rule". Missed in the go-live check (only the homepage, product, About and PC pages were looked at).
+- **Also found:** the contact page still showed the ABN, Campbelltown and a council-rule card.
+- **Fixed (a1b9ae1, on `dev` and `main`):** `templates/collection.json` now says free tracked delivery, 7 to
+  18 days, sales tax added at checkout, with a link to the PC checker; `templates/page.contact.json` names
+  DigiMedia Code LLC and has no council card. New setting "Show the cat drawing(s)" on both sections, off.
+  The pages keep the cream layout (not the dark gaming look).
+- **Verified on aysose.com at 380px:** collection, contact, cart and search pages: none of the old wording,
+  no cat drawings, no sideways scroll, no script errors.
+- **Rule: after a change of store direction, check every page type** (home, product, collection, cart,
+  search, contact, policies, 404), not only the ones that were rebuilt.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
