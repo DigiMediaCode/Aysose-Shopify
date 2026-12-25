@@ -2065,6 +2065,13 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - The live homepage is still the cat checker and still has lines about enclosures "sent from an Australian
   warehouse" (product row and buttons hide themselves with no products).
 
+### 25 Dec 2026 — LIVE: footer shows the US business; full US policies written
+- **Owner said "push the footer fix to main".** One-line commit on `main` (283d2c9): the footer line reads
+  "Claymont, Delaware, USA". Seen on aysose.com: the ABN is gone. `main` was then merged back into the
+  working branch and `dev`, so `dev` can still be merged to `main` later.
+- **`drafts/policies-us.md`** now holds the complete shipping, refund, terms and contact text for the US
+  business, with `[LLC LEGAL NAME]` and `[STREET ADDRESS]` to fill in. Not in the store until the owner pastes it.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
