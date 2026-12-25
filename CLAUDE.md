@@ -2084,6 +2084,43 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - Footer line on `dev` now reads "DigiMedia Code LLC · Claymont, Delaware, USA"; `main` still shows
   "Claymont, Delaware, USA".
 
+### 25 Dec 2026 — LIVE: LLC name in the footer; store audit for the US business
+- **Owner said "push the footer line to main and do a store audit again".** `main` (57cbfd3): footer reads
+  "DigiMedia Code LLC · Claymont, Delaware, USA"; seen on aysose.com. Merged back into the working branch / `dev`.
+- **Owner's fixes verified:** store name now "AYSOSE"; "Suite 1503" and the contact layout corrected;
+  "include sales tax in product price" is off (`taxesIncluded` false). Store address 2803 Philadelphia Pike,
+  Claymont DE 19703; the Suite number is not in the store address field.
+- **Fault found and fixed: no delivery option for the United States, Canada or New Zealand.** The market's
+  rate had no stock location attached. Checkout rates need the product's stock location in the rate's
+  "origin locations"; the mat's stock (6,594) sits on the app location `cjdropshipping`
+  (id 83480346708), not "Shop location". Added both locations to the US / CA / NZ rate and `cjdropshipping`
+  to the Australia rate. Tested with `draftOrderAvailableDeliveryOptions`: Austin, Toronto, Auckland and
+  Perth each get "Tracked delivery" $0; London gets nothing (intended). **Gotcha: a new market rate, or a
+  new dropship app location, needs this link or checkout shows no delivery.**
+- The store uses market-driven shipping: the General delivery profile no longer affects checkout (API
+  notice). A US / CA / NZ zone was added to it anyway and `cjdropshipping` assigned; harmless.
+- **Desk mat (Draft):** weight set to 0.74 kg (was 0), country of origin China. Stock is tracked and synced
+  by CJ. It is not published to any sales channel yet and has only 2 photos.
+- **About page** (id 116970094676) rewritten where it was wrong: no ABN, no Campbelltown, no "we sell cat
+  enclosures", no "Australian warehouses"; now names DigiMedia Code LLC, Delaware.
+- **Gotcha repeated:** `templates/index.json` did not sync on the first push and went through when sent
+  again with a trivial change. Always read the file's date back.
+- **Still open after the audit:**
+  - Live homepage is the cat checker and still says "Enclosures sent from an Australian warehouse" (three
+    lines); homepage title, description and sharing image in Preferences are the cat ones. All go when
+    `dev` is merged and the owner updates Preferences.
+  - Collections `catios` and `cat-trees` are public and empty; the catio cost guide still quotes "our"
+    enclosure prices. Part of the cat content to hide at go-live.
+  - "Shop location" is still an address in Australia with no city (Settings -> Locations, owner).
+  - Timezone is still Sydney (owner's choice). Store phone is a US number (+1 712 ...).
+  - Only USD is enabled as a display currency, so Australian, Canadian and New Zealand visitors see USD.
+  - No Facebook / Google sales channels. AdSense code still loads on every page. Dropshipzone and DSers
+    apps still installed (their locations exist).
+  - Not checkable from here: Shopify Payments set up under the LLC; US sales tax settings.
+  - 582 customers (email signups) on 25 Dec, up from 105 on 27 Nov.
+  - Mat before go-live: sample not ordered; FCC mark not shown by CJ; US import duty on the CJ line not
+    confirmed; CJ processing time not confirmed.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
