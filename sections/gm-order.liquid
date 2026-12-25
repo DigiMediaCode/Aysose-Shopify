@@ -7,7 +7,17 @@
 {{ 'gm.css' | asset_url | stylesheet_tag }}
 
 {% liquid
-  assign product = section.settings.product
+  assign on_product_page = false
+  if section.settings.product != blank
+    assign product = section.settings.product
+  elsif template.name == 'product'
+    assign on_product_page = true
+  else
+    assign product = section.settings.product
+  endif
+  if template.name == 'product'
+    assign on_product_page = true
+  endif
   assign variant = product.selected_or_first_available_variant
   assign on_sale = false
   if product != blank and product.available
@@ -58,7 +68,11 @@
       </div>
 
       <div class="gm-buy gm-in" style="background: var(--gm-bg);">
-        <h3>{% if product != blank %}{{ product.title | escape }}{% else %}{{ section.settings.fallback_title | escape }}{% endif %}</h3>
+        {% if on_product_page %}
+          <h1 class="gm-buy__title">{{ product.title | escape }}</h1>
+        {% else %}
+          <h3>{% if product != blank %}{{ product.title | escape }}{% else %}{{ section.settings.fallback_title | escape }}{% endif %}</h3>
+        {% endif %}
         {% if on_sale %}
           <p class="gm-buy__price">
             {{ variant.price | money }}
@@ -78,6 +92,18 @@
       </div>
     </div>
   </section>
+
+  {% if on_product_page and product.description != blank %}
+    <section class="gm__block">
+      <div class="gm__wrap gm-split">
+        <div class="gm-split__words gm-in">
+          <h2>{{ section.settings.details_heading | escape }}</h2>
+        </div>
+        <div class="gm-details gm-in">{{ product.description }}</div>
+      </div>
+    </section>
+    <script type="application/ld+json">{{ product | structured_data }}</script>
+  {% endif %}
 
   <section class="gm__block">
     <div class="gm__wrap gm-split">
@@ -116,6 +142,29 @@
   {% endif %}
 </div>
 
+{% stylesheet %}
+  .gm .gm-buy__title {
+    font-size: 1.35rem;
+    line-height: 1.2;
+    margin: 0 0 0.75rem;
+  }
+
+  .gm .gm-details {
+    color: inherit;
+  }
+
+  .gm .gm-details p,
+  .gm .gm-details li {
+    max-width: 38rem;
+    margin: 0 0 0.6rem;
+  }
+
+  .gm .gm-details ul {
+    padding-left: 1.2rem;
+    margin: 0 0 1rem;
+  }
+{% endstylesheet %}
+
 {% schema %}
 {
   "name": "Desk mat: order",
@@ -135,6 +184,7 @@
     { "type": "textarea", "id": "photos_text", "label": "Text", "default": "Photos of the product you receive." },
     { "type": "range", "id": "photos_limit", "label": "How many photos", "min": 2, "max": 10, "step": 1, "default": 6 },
     { "type": "header", "content": "Questions" },
+    { "type": "text", "id": "details_heading", "label": "Heading above the product details (product page only)", "default": "Details." },
     { "type": "text", "id": "faq_heading", "label": "Heading", "default": "Questions." },
     { "type": "header", "content": "Footer line" },
     { "type": "checkbox", "id": "show_foot", "label": "Show the footer line", "default": true },

@@ -1,0 +1,75 @@
+{
+  "sections": {
+    "main": {
+      "type": "gm-order",
+      "blocks": {
+        "t1": {
+          "type": "term",
+          "settings": {
+            "title": "Delivery",
+            "text": "Free tracked delivery to the United States, Canada, Australia and New Zealand, sent from our supplier's warehouse. Allow 7 to 18 days."
+          }
+        },
+        "t2": {
+          "type": "term",
+          "settings": {
+            "title": "Faulty or not as described",
+            "text": "Tell us and we will replace it or refund you."
+          }
+        },
+        "t3": {
+          "type": "term",
+          "settings": {
+            "title": "Secure checkout",
+            "text": "Payment is handled by Shopify's checkout."
+          }
+        },
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Which phones charge on it?",
+            "answer": "Phones with Qi wireless charging built in, such as iPhone 8 and later and Samsung Galaxy models with wireless charging. A phone without wireless charging will not charge on the pad."
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "How is it powered?",
+            "answer": "By USB. Plug it into a USB port or a USB charger. A stronger charger gives the pad more power to pass on to the phone."
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Does the light have to be on?",
+            "answer": "No. A long press on the touch key turns the light off."
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Is the PC checker free?",
+            "answer": "Yes. Checking a single graphics card or processor needs no sign-up. The full-PC result asks for an email."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {
+        "price_note": "Free tracked delivery. Sales tax, where it applies, is added at checkout.",
+        "show_foot": false,
+        "heading": "Order the desk mat."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
