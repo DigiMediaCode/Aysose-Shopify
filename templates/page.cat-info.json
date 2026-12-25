@@ -4,7 +4,7 @@
       "type": "cat-page",
       "settings": {
         "eyebrow": "About",
-        "button_label": "Check your council"
+        "button_label": "Back to the homepage"
       }
     }
   },
