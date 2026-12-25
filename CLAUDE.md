@@ -2171,6 +2171,24 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
 - **Amazon Seller US registration:** Amazon rejected the owner's IRS letter as older than 180 days. Advice
   given: ask the IRS for an EIN verification letter (147C), which carries the date it is issued.
 
+### 25 Dec 2026 — ON SALE: the desk mat is Active
+- **Owner said "go ahead, set the desk mat Active and publish it".** Store check first, alone: AYSOSE.
+- **Found before activating:** the default product template (`templates/product.json`) is still the cat
+  enclosure layout (six-state delivery, GST, Australian stock). New template `templates/product.mat.json`
+  uses `sections/gm-order.liquid`, which now also works on a product page (uses the page's own product when
+  none is chosen, product name as the main heading, a "Details" part with the description, Product data for
+  search engines). Pushed to `dev` and `main` (c245aaa); sync to the live theme confirmed.
+- **Product 10605204635732:** Active, template `mat`, published to Online Store and Shop, US$44.99.
+- **Verified on aysose.com at 380px:** product page loads in the gaming look with price and Add to cart, no
+  cat wording, one main heading, no sideways scroll, no script errors; Add to cart puts one mat in the cart
+  (US$44.99); the homepage shows the price and Add to cart. Delivery options (Admin API): Austin and
+  Campbelltown NSW get "Tracked delivery" $0; London gets none (intended).
+- **Not done:** no real paid test order; a thin white strip shows between the product page and the footer.
+- **Risks the owner accepted by going on sale:** no sample seen; no FCC mark shown by CJ; US import duty on
+  the CJ line unconfirmed; CJ processing time unconfirmed (page says 7 to 18 days); only 2 photos; CJ
+  auto-pay is off, so each order must be paid in CJ by the owner before it ships. No ads are running.
+- **Any new product must not use the default product template** until it is replaced.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
