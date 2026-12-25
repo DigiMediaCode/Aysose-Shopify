@@ -2132,6 +2132,20 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   owner or a GTIN exemption. Advice given: open the Amazon account if wanted, but do not buy a UPC or list
   the mat yet (no US stock, 7-18 day delivery, FCC paperwork for a wireless charger not available).
 
+### 25 Dec 2026 — Plain store footer on `dev` (NOT live)
+- **Owner said "go ahead, build the plain footer on the preview theme".** New section
+  `sections/gm-footer.liquid` ("Store footer"): dark panel with an amber top line, white logo, one line of
+  text, support email, main menu column (with the PC checker link added at its end), policies column,
+  business line, a note that the PC checker is unofficial, payment icons. All editable in the theme editor.
+  `sections/footer-group.json` on `dev` now uses it instead of `cat-footer` (the cat footer file stays).
+- **Also removed on `dev`:** the cat announcement bar (`cat_bar` in `sections/header-group.json`: "83
+  councils checked ..." with Dusk's face). Not asked for by name; same reason as the footer.
+- **Checked on the `dev` preview at 380px and 1280px** (contact page, shipping policy): new footer shows, no
+  cat footer or bar, one main heading, no sideways scroll, no script errors. Theme Check 50.
+- The footer's first column still lists "Cat curfew checker" because it prints the main menu (store data);
+  that changes at go-live with the menu.
+- `main` is unchanged: the live site still has the cat footer and bar.
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
