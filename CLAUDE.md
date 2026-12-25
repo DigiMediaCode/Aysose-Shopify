@@ -2038,6 +2038,30 @@ homepage. Do not redirect old product pages to the homepage. Remove the `shop` D
   only after passing their thresholds (general reading, not tax advice).
 - Nothing in the store was changed in this check.
 
+### 25 Dec 2026 — Cat products removed from sale; store set up for the US business
+- **Owner:** "remove every cat product" and "change my store as per US business, update everything needed".
+- **Products:** all 11 cat products set to **Archived** (not deleted, so they can be restored; delete on the
+  owner's word). 0 Active products. The Dropshipzone app is still installed and may re-push them.
+- **Main menu** is now Cat curfew checker, About, Contact (the two collection links are gone). The
+  collections `catios` and `cat-trees` still exist, empty. Council pages and guides untouched.
+- **Desk mat** (Draft): price US$44.99.
+- **Markets:** "WA and NT" deleted. "International" renamed "United States, Canada and New Zealand", now
+  **Active**, tax added at checkout, "Tracked delivery" $0, 7 to 18 days. Australia: option renamed "Tracked
+  delivery", $0, 7 to 18 days (its currency setting stayed AUD; changing it was refused; $0 either way).
+  Not tested in a cart (no Active product).
+- **Theme on `dev` (NOT live):** footer line reads "Claymont, Delaware, USA" (was the ABN and Campbelltown);
+  desk mat page says free tracked delivery, 7 to 18 days, sales tax added at checkout where it applies.
+  A push of the footer line alone to `main` was blocked by the permission system, so **the live footer
+  still shows the ABN** until the owner allows it or `dev` is merged.
+- **Policy drafts for the US business:** `drafts/policies-us.md` (shipping, refund, terms lines, contact).
+  The connector cannot write policies; the owner pastes them. Proposed in the draft and awaiting his yes:
+  30-day change-of-mind returns (buyer pays postage), resend or refund if not arrived after 30 days.
+  The store's policies are still the cat-enclosure ones.
+- **Owner only:** LLC legal name; Settings -> Taxes and duties: untick "include sales tax in product price";
+  Settings -> Payments under the LLC; Settings -> General timezone; remove or pause the Dropshipzone app.
+- The live homepage is still the cat checker and still has lines about enclosures "sent from an Australian
+  warehouse" (product row and buttons hide themselves with no products).
+
 ### Open items
 - **Owner:** decide WA / NT delivery for small items and
   change-of-mind returns for indoor products; one real checkout test (NSW and WA); whether Dropshipzone adds
