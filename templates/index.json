@@ -169,9 +169,47 @@
       "settings": {
         "product": "desk-mat-wireless-charging-light-edge-80cm"
       }
+    },
+    "film": {
+      "type": "gm-film",
+      "blocks": {
+        "l1": {
+          "type": "line",
+          "settings": {
+            "text": "Eighty centimetres of desk.",
+            "from": 0,
+            "to": 30
+          }
+        },
+        "l2": {
+          "type": "line",
+          "settings": {
+            "text": "Lit along the edge.",
+            "from": 35,
+            "to": 62
+          }
+        },
+        "l3": {
+          "type": "line",
+          "settings": {
+            "text": "Put your phone down. It charges.",
+            "from": 68,
+            "to": 100
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l2",
+        "l3"
+      ],
+      "settings": {
+        "length": 3
+      }
     }
   },
   "order": [
+    "film",
     "hero",
     "story",
     "order"

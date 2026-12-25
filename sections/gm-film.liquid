@@ -1,0 +1,104 @@
+{% comment %}
+  Gaming homepage, opening film: a short clip of the desk mat that plays forward and back as the visitor
+  scrolls. Without scripts, with reduced motion or on a data-saver connection it stays a still picture.
+  The clips are theme assets (gm-film-wide / gm-film-tall). Styles in assets/gm.css, behaviour in assets/gm.js.
+{% endcomment %}
+
+{{ 'gm.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'gm.js' | asset_url }}" type="module"></script>
+
+<div
+  class="gm gm-film"
+  data-gm-film
+  data-wide="{{ 'gm-film-wide.mp4' | asset_url }}"
+  data-tall="{{ 'gm-film-tall.mp4' | asset_url }}"
+  style="--gm-film-len: {{ section.settings.length }};"
+>
+  <div class="gm-film__stage">
+    <picture class="gm-film__poster">
+      <source media="(max-aspect-ratio: 4/5)" srcset="{{ 'gm-film-tall.jpg' | asset_url }}" width="540" height="960">
+      <img
+        src="{{ 'gm-film-wide.jpg' | asset_url }}"
+        width="1280"
+        height="720"
+        alt="{{ section.settings.alt | escape }}"
+        fetchpriority="high"
+      >
+    </picture>
+    <video class="gm-film__video" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div class="gm-film__shade" aria-hidden="true"></div>
+
+    <div class="gm-film__top">
+      <a class="gm-bar__brand" href="{{ routes.root_url }}" rel="home" aria-label="{{ shop.name | escape }}">
+        {%- render 'gm-logo', id: '-film' -%}
+      </a>
+      {% if section.settings.skip != blank %}
+        <a class="gm-film__skip" href="{{ section.settings.skip_target | escape }}">{{ section.settings.skip | escape }}</a>
+      {% endif %}
+    </div>
+
+    <p class="gm-film__word" aria-hidden="true" data-gm-film-word>{{ shop.name | escape }}</p>
+
+    <div class="gm-film__lines">
+      {% for block in section.blocks %}
+        <p
+          class="gm-film__line"
+          data-gm-film-line
+          data-from="{{ block.settings.from }}"
+          data-to="{{ block.settings.to }}"
+          {{ block.shopify_attributes }}
+        >
+          {{ block.settings.text | escape }}
+        </p>
+      {% endfor %}
+    </div>
+
+    <div class="gm-film__foot">
+      <p class="gm-film__load" data-gm-film-load hidden>
+        <svg viewBox="0 0 44 18" width="44" height="18" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="41" height="15" rx="4" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
+          <rect class="gm-film__load-edge" x="1.5" y="1.5" width="41" height="15" rx="4" fill="none" stroke="#ffb238" stroke-width="1.5" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+        </svg>
+        <span data-gm-film-count>0</span>
+      </p>
+      <p class="gm-film__hint">{{ section.settings.hint | escape }}</p>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Desk mat: scroll film",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "length",
+      "label": "Length of the film in screens of scrolling",
+      "min": 2,
+      "max": 5,
+      "step": 0.5,
+      "default": 3
+    },
+    { "type": "text", "id": "alt", "label": "Description of the picture", "default": "Black desk mat with a lit edge on a dark wooden desk" },
+    { "type": "text", "id": "hint", "label": "Small line at the bottom", "default": "Scroll" },
+    { "type": "text", "id": "skip", "label": "Skip link text", "default": "Skip to price" },
+    { "type": "text", "id": "skip_target", "label": "Skip link target", "default": "#order" }
+  ],
+  "blocks": [
+    {
+      "type": "line",
+      "name": "Line of text",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Eighty centimetres of desk." },
+        { "type": "range", "id": "from", "label": "Shows from (% of the film)", "min": 0, "max": 100, "step": 5, "default": 0 },
+        { "type": "range", "id": "to", "label": "Hides at (% of the film)", "min": 0, "max": 100, "step": 5, "default": 30 }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    { "name": "Desk mat: scroll film" }
+  ]
+}
+{% endschema %}
