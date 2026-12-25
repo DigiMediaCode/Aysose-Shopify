@@ -111,7 +111,7 @@
           "type": "term",
           "settings": {
             "title": "Delivery",
-            "text": "Sent tracked from our supplier's warehouse. The delivery cost and estimate for your country are shown at checkout before you pay."
+            "text": "Free tracked delivery to the United States, Canada, Australia and New Zealand, sent from our supplier's warehouse. Allow 7 to 18 days."
           }
         },
         "t2": {
@@ -167,7 +167,8 @@
         "q4"
       ],
       "settings": {
-        "product": "desk-mat-wireless-charging-light-edge-80cm"
+        "product": "desk-mat-wireless-charging-light-edge-80cm",
+        "price_note": "Free tracked delivery. Sales tax, where it applies, is added at checkout."
       }
     },
     "film": {
