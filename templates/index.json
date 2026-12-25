@@ -204,7 +204,8 @@
         "l3"
       ],
       "settings": {
-        "length": 3
+        "length": 3,
+        "hint": "Scroll"
       }
     }
   },
