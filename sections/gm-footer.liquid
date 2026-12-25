@@ -1,0 +1,245 @@
+{% comment %}
+  Plain store footer for the gaming store: dark panel, logo, a line of text, one or two menu columns,
+  the store policies, business details and payment icons. Everything is editable in the theme editor.
+{% endcomment %}
+
+<div class="gm-ft">
+  <div class="gm-ft__inner">
+    <div class="gm-ft__brand">
+      <a class="gm-ft__logo" href="{{ routes.root_url }}">
+        {% if settings.logo_inverse != blank %}
+          {{
+            settings.logo_inverse
+            | image_url: width: 480
+            | image_tag: widths: '240, 480', sizes: '180px', loading: 'lazy', alt: shop.name
+          }}
+        {% else %}
+          {{ shop.name | escape }}
+        {% endif %}
+      </a>
+      {% if section.settings.text != blank %}
+        <p>{{ section.settings.text | escape }}</p>
+      {% endif %}
+      {% if section.settings.email != blank %}
+        <p>
+          <a href="mailto:{{ section.settings.email | escape }}">{{ section.settings.email | escape }}</a>
+        </p>
+      {% endif %}
+    </div>
+
+    <nav class="gm-ft__columns" aria-label="{{ section.settings.nav_label | default: 'Footer' | escape }}">
+      {% for index in (1..2) %}
+        {% liquid
+          if index == 1
+            assign menu = section.settings.menu_1
+            assign menu_heading = section.settings.heading_1
+          else
+            assign menu = section.settings.menu_2
+            assign menu_heading = section.settings.heading_2
+          endif
+        %}
+        {% if menu != blank and menu.links.size > 0 %}
+          <div>
+            <h2>{{ menu_heading | default: menu.title | escape }}</h2>
+            <ul>
+              {% for link in menu.links %}
+                <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+              {% endfor %}
+              {% if index == 1 and section.settings.extra_label != blank and section.settings.extra_link != blank %}
+                <li><a href="{{ section.settings.extra_link }}">{{ section.settings.extra_label | escape }}</a></li>
+              {% endif %}
+            </ul>
+          </div>
+        {% endif %}
+      {% endfor %}
+      {% if section.settings.show_policies and shop.policies.size > 0 %}
+        <div>
+          <h2>{{ section.settings.heading_3 | default: 'Help' | escape }}</h2>
+          <ul>
+            {% for policy in shop.policies %}
+              <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    </nav>
+  </div>
+
+  <div class="gm-ft__base">
+    <p>
+      &copy; {{ 'now' | date: '%Y' }}
+      {{ shop.name | escape }}
+      {%- if section.settings.business_line != blank %} &middot; {{ section.settings.business_line | escape }}{% endif %}
+    </p>
+    {% if section.settings.note != blank %}
+      <p>{{ section.settings.note | escape }}</p>
+    {% endif %}
+    {% if section.settings.show_payments and shop.enabled_payment_types.size > 0 %}
+      <ul class="gm-ft__pay">
+        {% for type in shop.enabled_payment_types %}
+          <li>{{ type | payment_type_svg_tag }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .gm-ft {
+    margin-top: 4rem;
+    background: #0c0f16;
+    color: #f3f1ec;
+    border-top: 2px solid #ffb238;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .gm-ft a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .gm-ft__inner {
+    display: grid;
+    gap: 2.25rem;
+    max-width: 76rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 2rem;
+  }
+
+  .gm-ft__logo {
+    display: inline-block;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .gm-ft__logo img {
+    display: block;
+    width: auto;
+    height: 2.25rem;
+  }
+
+  .gm-ft__brand p {
+    max-width: 26rem;
+    margin: 0.9rem 0 0;
+    color: #a7adba;
+  }
+
+  .gm-ft__brand p a {
+    color: #f3f1ec;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .gm-ft__columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+  }
+
+  .gm-ft__columns h2 {
+    margin: 0 0 0.75rem;
+    color: #a7adba;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .gm-ft__columns ul,
+  .gm-ft__pay {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gm-ft__columns li a {
+    display: inline-block;
+    padding: 0.4rem 0;
+  }
+
+  .gm-ft__base {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 76rem;
+    margin: 0 auto;
+    padding: 1.25rem 1.25rem 2rem;
+    border-top: 1px solid rgb(255 255 255 / 10%);
+    color: #a7adba;
+    font-size: 0.85rem;
+  }
+
+  .gm-ft__base p {
+    margin: 0;
+  }
+
+  .gm-ft__pay {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .gm-ft__pay svg {
+    display: block;
+    width: 2.4rem;
+    height: auto;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .gm-ft__columns li a:hover {
+      color: #ffb238;
+    }
+  }
+
+  @media (min-width: 750px) {
+    .gm-ft__inner {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr);
+      padding: 4rem 2rem 2.5rem;
+    }
+
+    .gm-ft__columns {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .gm-ft__base {
+      padding-inline: 2rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Store footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text under the logo",
+      "info": "Only write what is true for the store today.",
+      "default": "Desk gear for PC players, and a free checker for whether your PC can run GTA 6."
+    },
+    { "type": "text", "id": "email", "label": "Contact email" },
+    { "type": "header", "content": "Link columns" },
+    { "type": "text", "id": "heading_1", "label": "First column heading", "default": "Store" },
+    { "type": "link_list", "id": "menu_1", "label": "First column menu", "default": "main-menu" },
+    {
+      "type": "text",
+      "id": "extra_label",
+      "label": "Extra link text",
+      "info": "Added at the end of the first column. Shown only when both boxes are filled."
+    },
+    { "type": "url", "id": "extra_link", "label": "Extra link" },
+    { "type": "text", "id": "heading_2", "label": "Second column heading" },
+    { "type": "link_list", "id": "menu_2", "label": "Second column menu" },
+    { "type": "checkbox", "id": "show_policies", "label": "Show the store policies as a column", "default": true },
+    { "type": "text", "id": "heading_3", "label": "Policies column heading", "default": "Help" },
+    { "type": "header", "content": "Bottom line" },
+    { "type": "text", "id": "business_line", "label": "Business details" },
+    { "type": "text", "id": "note", "label": "Small note" },
+    { "type": "checkbox", "id": "show_payments", "label": "Show payment icons", "default": true }
+  ],
+  "presets": [{ "name": "Store footer" }]
+}
+{% endschema %}

@@ -11,35 +11,6 @@
   "type": "header",
   "name": "t:names.header",
   "sections": {
-    "cat_bar": {
-      "type": "cat-announcement",
-      "blocks": {
-        "a1": {
-          "type": "line",
-          "settings": {
-            "text": "83 councils checked against council websites"
-          }
-        },
-        "a2": {
-          "type": "line",
-          "settings": {
-            "text": "Every rule links to the council's own page"
-          }
-        },
-        "a3": {
-          "type": "line",
-          "settings": {
-            "text": "Free to use, no sign-up needed"
-          }
-        }
-      },
-      "block_order": [
-        "a1",
-        "a2",
-        "a3"
-      ],
-      "settings": {}
-    },
     "header_section": {
       "type": "header",
       "blocks": {
@@ -101,7 +72,6 @@
     }
   },
   "order": [
-    "cat_bar",
     "header_section"
   ]
 }
